@@ -83,3 +83,26 @@ retained only in the internal audit trail, not distributed.
 
 ## Interpretive note (M4): multiplicity families were preregistered
 The main text previously described family 1 (78 r_g pairs) and family 2 (ten primary MR pairs, Bonferroni alpha=0.005) as 'analysis-defined'. This understated the design: the independent preregistration (`docs/118_OSF预注册_OA_BMD_fracture.md`, section 8 'Statistical thresholds') prospectively specified 'FDR < 0.05, with Bonferroni reported for pairwise contrasts' and 'nominal p reported with Bonferroni alpha = 0.005 for the ten pairwise contrasts'. Section 2 of that register further fixes LDSC across 78 pairs and MR across ten pairs as the confirmatory analyses, with P1-P6/F1-F10 declared as derived predictions and registered tests. The two correction families are therefore preregistered, not selected after seeing the results. Colocalisation (31 tests), the PRESSO distortion tests and the MVMR grids remain explicitly exploratory / sensitivity diagnostics in the same register and are not absorbed into either confirmatory family; the '2/5 under random effects' figure is reported for both families rather than presented as a family-2 pass. No reported beta/SE/p/OR/CI is changed.
+
+## Interpretive note (D1-D3): three dispositions, full-text consistency
+
+This revision addresses three Q1-level disclosure/boundary items from the
+design-dimension re-review, applied consistently across the main text, its
+embedded legends, and this dual-copy supplement set:
+
+1. **F6 cross-site homogeneity (D1).** Homogeneity among five strongly
+   inter-correlated, instrument- and outcome-sharing sites (Q=6.92, p=0.14,
+   τ²=0) is a consistency check, not independent evidence for a systemic over
+   site-specific architecture. Phrasings "favouring a systemic over a
+   site-specific explanation/architecture" were removed from the Discussion
+   and Limitations; the F6 register row now reads "passed (consistency, not
+   independent confirmation)".
+2. **Falsification "9/10" denominator (D2).** The verdict counts executed
+   tests only; F2 volumetric arm unexecuted, F5 public-data surrogate, F10
+   within-outcome ancestry-composition proxy. The framework paragraph now says
+   "supported among executed tests only" and names the three weak arms; the
+   S23 legend explicitly lists them. MRlap/PRESSO "9/10" statistics untouched.
+3. **"Causal direction" wording (D3).** Abstract Objective changed from
+   "quantified genetic sharing and causal direct-
+   ion" to "quantified genetic sharing and MR effect estimates", matching the "associated with" title and
+   the underpowered reverse MR (0.14–0.26). No reported beta/SE/p/OR/CI changed.
