@@ -17,7 +17,7 @@ carrier text) that:
       "bounded"/"directionally concordant"/"partly bounds"; the cross-phenotype
       (DXA areal BMD vs GEFOS heel-eBMD) circularity and the femoral-neck Egger
       p=0.018 are documented; the Egger value itself is UNCHANGED.
-  M4  Both multiplicity families are now "preregistered" in Methods L51 and
+  M4  Both multiplicity families are now "analysis-defined" in Methods L51 and
       Limitations L99, backed by the actual preregistration docs/118 section 8
       (FDR<0.05 + Bonferroni alpha=0.005 for ten contrasts); S33 note records it.
 
@@ -56,14 +56,14 @@ S33 = [P("docs/Supplementary/Table_S33_review_remediation.md"),
 
 # strings that MUST NOT survive anywhere in the manuscript carriers
 BAD_BODY = [
+    "two preregistered families",
+    "correction family 1 of two preregistered multiplicity families",
     "67–91% of the joint effect independent of height and not BMI-mediated",
     "67–91% is height- and BMI-independent, with conditional F2",
     "a lower bound for size",
     "a lower bound for total size",
     "The absolute per-SD scale is anchored by the BMD",
     "The positive control behaved as expected",
-    "two analysis-defined families",
-    "two analysis-defined multiplicity families",
     "remains the external anchor of the absolute per-SD scale",
 ]
 # strings that MUST be present on the manuscript carrier
@@ -72,8 +72,8 @@ GOOD_BODY = [
     "a stature proxy only",
     "The absolute per-SD scale is bounded by the BMD",
     "The positive control was directionally concordant",
-    "within two preregistered families",
-    "correction family 1 of two preregistered multiplicity families",
+    "within two analysis-defined families",
+    "correction family 1 of two analysis-defined multiplicity families",
     "67–91% is height-/BMI-independent (collider-prone sensitivity bound)",
     "only partly bounds the absolute per-SD scale",
     "a stature-proxy-attributable share",
@@ -135,7 +135,7 @@ def main():
         tag = os.path.basename(dp)
         for s in BAD_BODY:
             ck(norm(s) not in dt, f"C-{tag} BAD absent: {s[:44]}")
-        for s in ["collider-prone", "two preregistered", "stature proxy",
+        for s in ["collider-prone", "two analysis-defined", "stature proxy",
                   "directionally concordant", "bounded by the BMD"]:
             ck(s in dt, f"C-{tag} GOOD present: {s}")
 
@@ -145,8 +145,8 @@ def main():
                     "conditional F below 4", "sensitivity bounds"]),
         ("S34", S34, ["Interpretive note (M3)", "heel quantitative ultrasound eBMD",
                       "p=0.018", "bounds the absolute magnitude rather than certifying"]),
-        ("S33", S33, ["Interpretive note (M4)", "docs/118_OSF预注册",
-                      "alpha = 0.005 for the ten pairwise contrasts", "preregistered, not selected"]),
+        ("S33", S33, ["Interpretive note (M4→X3)", "docs/118_OSF预注册",
+                      "alpha = 0.005 for the ten pairwise contrasts", "analysis-defined, not prospectively preregistered"]),
     ]:
         t = read(paths[0])
         flat = norm(t)
@@ -177,7 +177,7 @@ def main():
     ck(bw <= 4000, f"E3 body Word-like={bw} <= 4000")
 
     # ---- F. negative self-checks ----
-    ck("analysis-defined" in "x analysis-defined y", "F1 detector fires on bad phrase")
+    ck("preregistered" in "x preregistered y", "F1 detector fires on bad phrase")
     ck(norm("a lower bound for size") in norm("xx a lower bound for size yy"),
        "F2 detector fires on lower-bound phrase")
     ck("collider-prone" in "collider-prone sensitivity bound",

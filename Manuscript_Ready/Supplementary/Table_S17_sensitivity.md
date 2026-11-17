@@ -84,3 +84,19 @@ The reverse analysis uses 69 OA instruments versus 16–31 per forward BMD site,
 
 **(iii) MDE, exclusion limit and post-hoc power are distinct (N6).** MDE is design sensitivity at 80% power; the exclusion limit of a null result is the 95% CI upper bound; achieved power is post-hoc and circular as an explanation of non-significance. These are quantified in the Table 3 note and §S17-f. No reported β/SE/p/OR/CI was changed by this remediation.
 
+
+## Interpretive note (X5): weighted-median bootstrap-CI asymmetry
+
+S17-e discloses that the percentile bootstrap intervals for the weighted median
+are right-skewed (point estimate near the lower bound, e.g. arms +0.026 with
+0.019-0.217; legs interval crossing zero). The inferential boundary is now
+stated: with 16-31 instruments the Bowden weights (beta_exposure/SE_outcome)^2
+are highly uneven, so a few instruments dominate and the percentile bootstrap
+distribution acquires a long right tail; a point estimate lying near the lower
+bound is a small-instrument-number property, not evidence of a second effect
+direction. The asymmetry is a property of the bootstrap distribution, so the
+intervals are reported as computed and are not forced to symmetry. Because the
+legs interval includes zero while IVW is significant, direction agreement across
+estimators establishes only that no estimate reverses sign; it establishes
+neither magnitude nor significance stability and is not offered as robustness
+evidence. These intervals are not re-computed here and no reported value changes.

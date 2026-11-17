@@ -51,7 +51,7 @@ PRED = [
     ("P4", "Size a separable\npartial component",
         ["67-91% non-size;", "volume arm", "untested"], AMBER, AMBER_F),
     ("P5", "Constitutional\nasymmetry", ["Reverse null;", "underpowered", "(0.14-0.26)"], AMBER, AMBER_F),
-    ("P6", "Site-pathway\ndominance", ["Restored by F1;", "cross-site t2=0"], GREEN, GREEN_F),
+    ("P6", "Site-pathway\ndominance", ["F1 refutes P6;", "cross-site t2=0"], AMBER, AMBER_F),
 ]
 
 # ---- falsifying tests F1-F10 ----------------------------------------------
@@ -67,7 +67,7 @@ TOP = [
     ("F2", "Mass-geometry decomposition", "tests P4",
         ["Knee-OA cond. +;", "volume arm", "untested"], AMBER, AMBER_F, 3),
     ("F1", "Hip-OA replication", "tests P6",
-        ["b=+0.097;", "OR 1.102", "(1.068-1.136)"], GREEN, GREEN_F, 5),
+        ["b=+0.097 >= knee;", "OR 1.102", "(1.068-1.136)"], AMBER, AMBER_F, 5),
 ]
 BOT = [
     ("F9", "Site-gradient ordering", "tests P2/P4",
@@ -183,7 +183,7 @@ def main():
     # 2026-11-08 (R1 theory rectification): state the discriminating kernel explicitly
     # and replace "SOS survives 9/10" with the weaker, non-completeness claim.
     verdict_lines = [
-        "Verdict: 9/10 executed tests do not refute SOS (F2 partial \u2014 volume arm untested; "
+        "Verdict: 9/10 falsifying tests do not refute the SOS kernel (F2 partial \u2014 volume arm untested; "
         "F9 non-discriminating; F10 registered test unexecuted, ancestry-composition proxy in S32).",
         "Kernel: one inherited variant set must fix opposite signs at whole-bone and joint endpoints; "
         "distinct variant sets or concordant signs refute it.",

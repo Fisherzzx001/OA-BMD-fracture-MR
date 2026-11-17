@@ -234,7 +234,7 @@ BODY_NEW = {
     "P1-3 EUR-only 方向复制指针": "an EUR-only knee-OA GWAS preserves the positive r_g at all five sites",
     "P1-3 EUR-only MR(FinnGen) 复刻指针": "A EUR-only knee-OA MR (FinnGen) confirmed the direction at all five sites",
     "P2-6 GDF5 腰椎反例进正文": "one lumbar GDF5 locus reverses this endpoint split",
-    "P2-5 hip 改 cross-site 同研究": "restoring P6's pre-registered direction",
+    "X1 F1 hits registered falsification rule -> P6 fails": "so P6 fails",
     "P2-3 阳性对照 only partly calibrates": "the control only partly calibrates the pipeline",
     "P2-3 directional pleiotropy flagged": "carries directional pleiotropy",
     "P2-1 Highlights 因果降调(2/5 sites)": "raises knee-OA risk (2/5 sites) and lowers fracture",

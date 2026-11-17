@@ -4,7 +4,7 @@
 
 ## Supplementary Table S29. Osteophyte-stratified public-data surrogate for falsifying test F5: site-stratified MR of BMD on osteophyte-dominant versus cartilage-dominant OA, with F4-style Bayesian colocalisation
 
-F5 was pre-registered as a hip-osteophyte-stratified outcome. The hip-osteophyte GWAS exists only as a conference abstract without public summary statistics, so the registered test could not be run. As a public-data surrogate we substitute site-stratified OA outcomes in which spinal and hand OA are osteophyte-dominant (bone-forming) while knee OA is cartilage-loss-dominant, and ask whether the BMD→OA effect is stronger where osteophyte formation dominates — the formation-side prediction of the Systemic Osteogenic Set-point (SOS). The same 31 BMD_total instruments and the same pipeline as Table 2 are used; ORs are per SD higher genetically determined areal BMD (total femur).
+F5 was pre-registered as a hip-osteophyte-stratified outcome. The hip-osteophyte GWAS exists only as a conference abstract without public summary statistics, so the registered test could not be run. As a public-data surrogate we substitute site-stratified OA outcomes in which spinal and hand OA are osteophyte-dominant (bone-forming) while knee OA is cartilage-loss-dominant, and ask whether the BMD→OA effect is stronger where osteophyte formation dominates — the formation-side prediction of the Systemic Osteogenic Set-point (SOS). The same 31 BMD_total instruments and the same pipeline as Table 2 are used; ORs are per SD higher genetically determined areal BMD (total body).
 
 **Part A. Site-stratified two-sample MR (BMD_total → OA).**
 
