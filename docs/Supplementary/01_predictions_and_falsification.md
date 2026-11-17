@@ -117,3 +117,13 @@ limitations now say so explicitly.
 **X6 - S29 exposure label (2026-11-17).** The 31 instruments are total-body BMD;
 the "total femur" label was a phenotype mislabel and is corrected to total body.
 No estimate changes.
+
+
+## Interpretive note (P2): survival count versus a derived prediction
+
+The "9/10" figure counts falsifying tests that did not refute the discriminating
+kernel; it is a survival tally over executed tests, not a vote on any single
+derived prediction.  P6 is one such prediction and is scored as failing under
+F1's registered rule.  A high survival tally and a failed P6 are therefore not
+contradictory: they quantify different things at different levels of the
+framework.  No reported value or test count is changed by this note.

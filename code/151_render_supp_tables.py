@@ -134,7 +134,7 @@ s9_md = md_block(
     "number that survived harmonisation, not the requested cap; n_BMD is 27/23/19/15/21 of 31/25/21/16/24 "
     "because six instruments are absent from the height GWAS. Attenuation = 100×(β_uni − β_MVMR)/β_uni. "
     "θ_H is the MVMR direct effect of height; Fc(BMD) and Fc(H) are Sanderson–Smith conditional F (≥10). "
-    "β per 1 SD on the N-corrected scale.",
+    "β per 1 SD on the as-deposited scale.",
     h9, d9)
 with open(os.path.join(SUP, "Table_S9_mvmr_height.md"), "w", encoding="utf-8") as f:
     f.write(s9_md)

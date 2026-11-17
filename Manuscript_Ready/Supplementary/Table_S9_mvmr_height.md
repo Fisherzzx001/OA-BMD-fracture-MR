@@ -1,6 +1,6 @@
 # Supplementary Table S9. Multivariable MR of BMD → knee OA and BMD → fracture, conditioning on height
 
-Primary configuration n_h=100 (EUR height; Yengo et al. 2022). n_H as tabulated (49–50) is the number that survived harmonisation, not the requested cap; n_BMD is 27/23/19/15/21 of 31/25/21/16/24 because six instruments are absent from the height GWAS. Attenuation = 100×(β_uni − β_MVMR)/β_uni. θ_H is the MVMR direct effect of height; Fc(BMD) and Fc(H) are Sanderson–Smith conditional F (≥10). β per 1 SD on the N-corrected scale.
+Primary configuration n_h=100 (EUR height; Yengo et al. 2022). n_H as tabulated (49–50) is the number that survived harmonisation, not the requested cap; n_BMD is 27/23/19/15/21 of 31/25/21/16/24 because six instruments are absent from the height GWAS. Attenuation = 100×(β_uni − β_MVMR)/β_uni. θ_H is the MVMR direct effect of height; Fc(BMD) and Fc(H) are Sanderson–Smith conditional F (≥10). β per 1 SD on the as-deposited scale.
 
 | Exposure → Outcome | n_BMD (of primary) | n_H used | β_uni (Table 2) | MVMR β_BMD | Atten. % vs Table 2 | θ_H | θ_H p | Fc(BMD) | Fc(H) | Egger p | I² |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

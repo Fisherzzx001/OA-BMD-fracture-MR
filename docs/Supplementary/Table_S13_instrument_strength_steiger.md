@@ -1,6 +1,6 @@
 # Supplementary Table S13. Univariate instrument strength and Steiger directionality (ten MR pairs)
 
-F_min = min(β_e²/se_e²) per SNP; F_agg = Σβ_e²/Σse_e²; R²_exposure = Σ2·EAF(1−EAF)·β_e² on the N-corrected standardised scale; Steiger z and one-sided p test BMD as the causally prior trait (binary outcomes corrected to liability scale with prevalence K: OA_knee 0.12, fracture 0.143). 'Yes' = Steiger supports the designated exposure direction (p<0.05); 'No' = non-significant (inconclusive), as expected for the underpowered reverse pairs.
+F_min = min(β_e²/se_e²) per SNP; F_agg = Σβ_e²/Σse_e²; R²_exposure = Σ2·EAF(1−EAF)·β_e² on the as-deposited per-SD scale; Steiger z and one-sided p test BMD as the causally prior trait (binary outcomes corrected to liability scale with prevalence K: OA_knee 0.12, fracture 0.143). 'Yes' = Steiger supports the designated exposure direction (p<0.05); 'No' = non-significant (inconclusive), as expected for the underpowered reverse pairs.
 
 
 | pair | n_snp | F_min | F_agg | R2_exposure | Steiger_z | Steiger_p | direction_supported |

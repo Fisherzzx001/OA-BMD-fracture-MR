@@ -52,3 +52,14 @@ F1 was pre-registered as a prospective cross-site test of the BMD->OA finding at
 | rs930900 | +0.0556 | 0.0086 | +0.0139 | 0.0068 | 1.014 | 925,856 |
 | rs9515218 | -0.0464 | 0.0081 | -0.0044 | 0.0056 | 0.996 | 1,108,931 |
 | rs9594759 | +0.0585 | 0.0080 | +0.0123 | 0.0056 | 1.012 | 1,099,288 |
+
+
+## Interpretive note (P2): F1 verdict is rule-driven, not significance-driven
+
+F1 is scored by the pre-registered point-estimate rule (hip positive AND at
+least as large as knee), not by a significance test of the hip-minus-knee
+contrast.  The point estimates lie within each other's sampling error (hip beta
++0.097 versus knee +0.078; difference z=0.94, p=0.35), so the falsification is a
+criterion-directed decision under a rule fixed before execution.  This does not
+assert a statistically reliable hip-over-knee superiority; the registered rule
+alone determines that P6 fails.  No reported value is changed by this note.

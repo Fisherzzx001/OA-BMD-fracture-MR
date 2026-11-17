@@ -97,3 +97,19 @@ This preregistration governs *only* the OA–BMD–fracture triangulation study.
 ---
 
 **Author note.** Declaring P1–P6 as *derived* and F1–F5 as *registered extensions* is the honest position given the analysis preceded registration. The value of this document is to (i) fix the F1–F5 designs before they are performed, (ii) make the SOS scaffolding's post-hoc origin explicit to reviewers, and (iii) provide a citable, version-controlled protocol distinct from the comorbidity-network registration.
+
+
+## Adjudication note (P0-2): G6/G7 scale factors superseded
+
+The G6 and G7 addenda above are retained as the historical record of the
+revision-time scale investigation; their statements that the factors 3.3887
+(log-OR liability factor) and 3.5428 (placeholder-N correction) were applied
+describe that intermediate state, not the final deposited analysis.  The final
+adjudication (locked from v2.4; validation in Table S34 and manuscript §Effect-
+scale reconstruction) is that the deposited BMD β/SE are already on the true
+per-SD scale: the variant-level GEFOS comparison gave median(GEFOS/deposited β)
+= 0.79 rather than the 0.28 that a 3.543x rescaling would imply, and the per-SNP
+SE diagnostic matches N=31,873 to within 0.1%.  Accordingly neither factor was
+applied to any β, SE, p, OR or CI reported in the submitted manuscript or in the
+public deposit, and all reported MR estimates are on the as-deposited scale.
+The addenda above stand as provenance; this note is the controlling scale ruling.

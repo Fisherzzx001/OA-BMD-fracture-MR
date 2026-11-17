@@ -80,7 +80,7 @@ NEW_NOTES = (
     "abstract 346/350, body 3992/4000 / 149b SAFE / 182 79/79 / 310 99/99 / "
     "331 31/31 / 334 18/18 / 336 docx 3997 / 448 141/141 / 450 65/65). Manuscript "
     "SHA256 " + SHA + ". Concept DOI: https://doi.org/10.5281/zenodo.23400860 "
-    "(always resolves to the most recent version; v2.7 archive 24248841 and earlier "
+    "(archive is a versioned snapshot, not the submitted text; v2.7 archive 24248841 and earlier "
     "versions remain available)."
 )
 

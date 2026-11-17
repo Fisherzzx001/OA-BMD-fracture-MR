@@ -382,7 +382,7 @@ def fig3():
         ax.set_ylim(-0.7, len(dat) - 0.1)
         ax.set_title(ti, fontsize=8.5, pad=6)
         panel_label(ax, lab, x=-0.22, y=1.12)
-    axs[2].set_xlabel("IVW β (N-corrected scale) ± 95% CI", fontsize=8)
+    axs[2].set_xlabel("IVW β (as-deposited per-SD scale) ± 95% CI", fontsize=8)
 
     PLOTTED["Figure3"] = {
         "a_positive_control": [{"pair": d[0], "beta": d[1], "se": d[2], "p": d[3], "K": d[4]} for d in ra],

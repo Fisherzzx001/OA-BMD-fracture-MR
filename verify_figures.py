@@ -275,9 +275,9 @@ for e, o, claim in [("BMD_total", "fracture", "OR 1.40 (1.34–1.46)"),
         f"  {e} 复算 OR={orl:.4f} 与 CSV 列 OR_per_SD_lower={float(r.OR_per_SD_lower):.4f} 一致")
     chk(abs(lo - 1.34) < 0.006 and abs(hi - (1.46 if e == "BMD_total" else 1.51)) < 0.006,
         f"  {e} 复算 CI ({lo:.2f}–{hi:.2f}) 与稿件标签 {claim} 一致")
-# 面板 b "all positively causal"
+# 面板 b "all positive MR-directed effects"
 sig_pos = all(float(mr_idx[(e, o)].beta) > 0 and float(mr_idx[(e, o)].p) < 0.05 for e, o in panels3[1][1])
-chk(sig_pos, "图注称面板 b 五个 BMD 暴露对膝 OA 'all positively causal'，实测全部 β>0 且 p<0.05")
+chk(sig_pos, "图注称面板 b 五个 BMD 暴露对膝 OA 均为正向 MR-directed effect，实测全部 β>0 且 p<0.05")
 # 面板 c 全部不显著
 chk(all(float(mr_idx[(e, o)].p) > 0.05 for e, o in panels3[2][1]),
     "图注称面板 c 为无效对，实测全部 p>0.05")
