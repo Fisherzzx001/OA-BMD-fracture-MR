@@ -35,3 +35,6 @@ Tissue specificity of the 13-phenotype genetic architecture was tested by a comp
 | fracture | skeletal_system_development | bone | 42 | 1.825 | 1.455 | 0.370 | 5.42e-04 |
 | fracture | skeletal_joint_morphogenesis | cartilage | 82 | 1.902 | 1.454 | 0.448 | 1.36e-06 |
 | fracture | bone_remodeling | other | 1 | 1.445 | 1.455 | -0.010 | NA |
+
+## Interpretive note (Y3): multiplicity context for permutation tests
+The competitive gene-set permutation tests form a third, exploratory family and are not part of the two confirmatory multiplicity families declared in the main text. Across the 23 permutation-calibrated tests, Benjamini-Hochberg FDR q<0.05 holds for 14 and Bonferroni correction for 6; the central cartilage-minus-bone contrast for knee OA (permutation p=0.0013) survives both (BH q≈0.005). These counts are context for an exploratory diagnostic, not a new confirmatory claim; no reported p value is changed.
