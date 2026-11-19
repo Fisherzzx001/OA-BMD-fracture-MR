@@ -103,6 +103,21 @@ def main():
         ["git", "show", "HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],
         cwd=ROOT).decode("utf-8")
 
+    # Pre-remediation snapshot for the non-vacuity negative self-test: walk the
+    # file's history newest-first and take the newest revision still carrying
+    # Z1_OLD. Robust to however many commits follow the remediation.
+    pre_remed = None
+    commits = subprocess.check_output(
+        ["git", "rev-list", "HEAD", "--", "docs/08_投稿稿_OA_BMD_fracture.md"],
+        cwd=ROOT).decode().split()
+    for c in commits:
+        blob = subprocess.check_output(
+            ["git", "show", f"{c}:docs/08_投稿稿_OA_BMD_fracture.md"],
+            cwd=ROOT).decode("utf-8")
+        if Z1_OLD in blob:
+            pre_remed = blob
+            break
+
     print("\n[A. Z1 - embedded S14 note three-denominator labelling]")
     for lab, t in [("MD", src), ("MIRROR", mir)]:
         ck(Z1_NEW in t, f"A-{lab} correct three-denominator wording landed")
@@ -149,24 +164,31 @@ def main():
     for i, d in enumerate(dtexts):
         ck("so P6 fails." in d, f"D DOCX{i+1} still carries locked P6 verdict")
 
-    print("\n[E. numeric + word + locked invariants vs HEAD]")
-    ck(stats_nums(src) == stats_nums(pre), "E numeric multiset unchanged (n=3776)",
+    print("\n[E. numeric + word + locked invariants vs HEAD and vs pre-remediation]")
+    # vs HEAD: proves no uncommitted drift (meaningful while worktree is dirty;
+    # trivially true after commit, so also compare against the pre-remed snapshot).
+    ck(stats_nums(src) == stats_nums(pre), "E numeric multiset == HEAD",
        f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre)))}")
-    pa, pb = body_zones(pre); ca, cb = body_zones(src)
-    ck(pa == ca, "E abstract zone byte-identical")
-    ck(pb == cb, "E counted-body zone byte-identical")
+    if pre_remed is not None:
+        ck(stats_nums(src) == stats_nums(pre_remed),
+           "E numeric multiset == PRE-REMEDIATION (n=3776, real invariant)",
+           f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre_remed)))}")
+        pra, prb = body_zones(pre_remed); ca, cb = body_zones(src)
+        ck(pra == ca, "E abstract zone byte-identical to pre-remediation")
+        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation")
+        ck(src.count("9/10") == pre_remed.count("9/10"),
+           "E 9/10 count preserved vs pre-remediation",
+           f"pre={pre_remed.count('9/10')} worktree={src.count('9/10')}")
     for s in LOCK:
         ck(s in src, f"E lock kept: {s[:44]}")
-    ck(src.count("9/10") == pre.count("9/10"), "E 9/10 count preserved",
-       f"HEAD={pre.count('9/10')} worktree={src.count('9/10')}")
     ck(stats_nums(Z1_OLD) == stats_nums(Z1_NEW), "E Z1 rewrite itself multiset-neutral")
 
     print("\n[F. negative self-tests (detectors must fire on probes / pre-state)]")
     ck(Z1_OLD in ("pad " + Z1_OLD + " pad"), "F1 Z1-old detector fires on injected probe")
     ck(squash(N8 + " " + N8).count(N8) == 2, "F2 Z2 duplicate detector fires on probe")
-    ck(sum(squash(t).count("~12% on the 70%-of-BMD basis")
-           for t in [pre]) >= 1,
-       "F3 generic invariant detector FIRES on pre-remediation HEAD (prove non-vacuous)")
+    ck(pre_remed is not None and
+       squash(pre_remed).count("~12% on the 70%-of-BMD basis") >= 1,
+       "F3 generic invariant detector FIRES on pre-remediation snapshot (prove non-vacuous)")
     ck(all(squash(t).count("~12% on the 70%-of-BMD basis") == 0
            for _, t in [("MD", src), ("MIRROR", mir)]),
        "F4 same detector is SILENT on remediated carriers")
