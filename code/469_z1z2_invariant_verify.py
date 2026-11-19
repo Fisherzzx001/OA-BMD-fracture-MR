@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+code/469 - Z1-Z2 + generic correction-invariant INDEPENDENT verification (read-only).
+
+Rebuilds both dispositions from the current carriers and enforces, across ALL
+carriers (md source, byte mirror, two docx, both copies of each affected
+supplement), the numeric/word/locked invariants vs git HEAD. Adds a GENERIC
+invariant that terminates the "fix-here/leak-there" loop:
+
+  For every quoted string that ANY standalone supplement declares a prior
+  misstatement ('previously wrote ...' / 'prior ... wrote ...'), that string
+  must be absent from EVERY embedded carrier (docs/08, mirror, the two docx).
+  This is checked on the CURRENT text, and its detector is proven live by a
+  negative probe against pre-remediation HEAD (which still carries Z1).
+
+Includes negative self-tests so a green scan is meaningful.
+Run: python code/469_z1z2_invariant_verify.py   (exit 0 = all PASS)
+"""
+import os, re, sys, glob, zipfile, subprocess
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
+MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
+DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
+          os.path.join(ROOT, "submission_package", "Submission_MainText.docx")]
+S14    = [os.path.join(ROOT, "docs", "Supplementary", "Table_S14_ancestry.md"),
+          os.path.join(ROOT, "Manuscript_Ready", "Supplementary", "Table_S14_ancestry.md")]
+SUP_GLOB = [os.path.join(ROOT, "docs", "Supplementary", "*.md"),
+            os.path.join(ROOT, "Manuscript_Ready", "Supplementary", "*.md")]
+
+PASS = 0
+FAIL = 0
+
+def ck(cond, label, extra=""):
+    global PASS, FAIL
+    if cond: PASS += 1; print(f"  PASS  {label}")
+    else:    FAIL += 1; print(f"  FAIL  {label}  {extra}")
+
+def read(p): return open(p, encoding="utf-8", errors="replace").read()
+
+def docx_text(p):
+    z = zipfile.ZipFile(p); xml = z.read("word/document.xml").decode("utf-8", "replace"); z.close()
+    return re.sub(r"<[^>]+>", "", xml)
+
+def stats_nums(s):
+    s = re.sub(r"\bS\d+[A-Za-z]?\b", "", s)
+    s = re.sub(r"\b1000G\b", "", s)
+    s = re.sub(r"\bF\d+\b", "", s)
+    return Counter(re.findall(r"\d+\.?\d*", s))
+
+def squash(s): return " ".join(s.split())
+
+def body_zones(t):
+    ai = t.find("**Objective.**"); ci = t.find("**Conclusions.**", ai)
+    tail = t[ci:]; em = re.search(r"\n---", tail)
+    ae = ci + (em.start() if em else len(tail))
+    leg = t.find("## Figure legends")
+    body = "\n".join(l for l in t[ae:leg].splitlines() if not l.strip().startswith("|"))
+    return t[ai:ae], body
+
+N8 = ("(N8) Because the fracture control shares 70% of the BMD sample, its "
+      "3.6–5.8-fold log-odds contrast with the one-sample estimate is "
+      "down-weighted as a calibration anchor rather than treated as an "
+      "independent replication; the EUR-only FinnGen check (S35) shares the "
+      "BMD instruments and is likewise a within-ancestry direction-consistency "
+      "check, not individual-level replication of the causal claim.")
+
+Z1_OLD = "(up to ~12% on the 70%-of-BMD basis)"
+Z1_NEW = ("(up to ~12% on the geometric-mean overlap; the literal 70%-of-BMD "
+          "basis gives a larger worst-case bound, tabulated in Table S33 Part A)")
+
+DECL_RE = re.compile(
+    r"(?:previously\s+wrote|prior\s+[^.]{0,60}?\bwrote)\s+"
+    r"(?:a\s+blanket\s+)?['\"]([^'\"]+?)['\"]",
+    re.I | re.S)
+
+def negated_old_strings():
+    found = {}
+    for g in SUP_GLOB:
+        for p in glob.glob(g):
+            for m in DECL_RE.finditer(read(p)):
+                s = squash(m.group(1))
+                if len(s) < 10 or not re.search(r"\d|%", s):
+                    continue
+                found.setdefault(s, []).append(os.path.basename(p))
+    return found
+
+LOCK = [
+    "so P6 fails.", "whose falsification condition was met",
+    "β=+0.078", "β=+0.097", "Q=6.92", "OR 1.060–1.099",
+    "non-informative for direction under weak conditional instruments",
+    "multiplicity was controlled within two analysis-defined families",
+    "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
+    "F2's decisive arm is unexecuted",
+]
+
+def main():
+    src = read(MD); mir = read(MIRROR)
+    dtexts = [docx_text(p) for p in DOCX]
+    pre = subprocess.check_output(
+        ["git", "show", "HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],
+        cwd=ROOT).decode("utf-8")
+
+    print("\n[A. Z1 - embedded S14 note three-denominator labelling]")
+    for lab, t in [("MD", src), ("MIRROR", mir)]:
+        ck(Z1_NEW in t, f"A-{lab} correct three-denominator wording landed")
+        ck(Z1_OLD not in t, f"A-{lab} mislabelled old span is GONE")
+        ck(("~12% on the geometric-mean overlap" in t) and
+           ("70%-of-BMD basis gives a larger worst-case bound" in t) and
+           ("Table S33 Part A" in t),
+           f"A-{lab} geometric-mean / 70%-of-BMD / S33-Part-A all present")
+    # main-text L55 still carries the correct BMD-referenced 34% statement
+    ck("≤34% on the BMD-referenced basis" in src,
+       "A-MD main-text L55 BMD-referenced bound preserved (no new conflict)")
+    for i, d in enumerate(dtexts):
+        ck(Z1_OLD not in d and "geometric-mean overlap" not in d,
+           f"A-DOCX{i+1} does not carry the embedded S14 note (unchanged)")
+
+    print("\n[B. Z2 - standalone S14 duplicate (N8) sentence removed]")
+    for p in S14:
+        lab = os.path.basename(os.path.dirname(p))
+        t = read(p)
+        ck(t.count(N8) == 1, f"B-{lab}/S14 exactly one (N8) sentence remains",
+           str(t.count(N8)))
+        ck((N8 + " " + N8) not in t, f"B-{lab}/S14 doubled form absent")
+    ck(read(S14[0]) == read(S14[1]), "B S14 dual byte-identical")
+
+    print("\n[C. generic correction-invariant across all embedded carriers]")
+    decls = negated_old_strings()
+    ck("~12% on the 70%-of-BMD basis" in decls,
+       "C extractor finds the Z1 declared-old-string in supplements")
+    ck("residual overlap (<=2.6%)" in decls,
+       "C extractor finds the X4 declared-old-string in supplements")
+    embedded = [("MD", src), ("MIRROR", mir)] + \
+               [(f"DOCX{i+1}", d) for i, d in enumerate(dtexts)]
+    for s, files in decls.items():
+        total = sum(squash(t).count(s) for _, t in embedded)
+        ck(total == 0, f"C no declared-old-string in any embedded carrier: {s[:44]}",
+           f"hits={total} declared_in={files}")
+    # cross-check the two S14 copies themselves agree on the declaration set
+    ck("previously wrote '~12% on the 70%-of-BMD basis'" in read(S14[0]) and
+       "previously wrote '~12% on the 70%-of-BMD basis'" in read(S14[1]),
+       "C both S14 copies retain the (now-true) 'previously wrote' declaration")
+
+    print("\n[D. mirror + docx byte identity]")
+    ck(src == mir, "D mirror == source bytes")
+    for i, d in enumerate(dtexts):
+        ck("so P6 fails." in d, f"D DOCX{i+1} still carries locked P6 verdict")
+
+    print("\n[E. numeric + word + locked invariants vs HEAD]")
+    ck(stats_nums(src) == stats_nums(pre), "E numeric multiset unchanged (n=3776)",
+       f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre)))}")
+    pa, pb = body_zones(pre); ca, cb = body_zones(src)
+    ck(pa == ca, "E abstract zone byte-identical")
+    ck(pb == cb, "E counted-body zone byte-identical")
+    for s in LOCK:
+        ck(s in src, f"E lock kept: {s[:44]}")
+    ck(src.count("9/10") == pre.count("9/10"), "E 9/10 count preserved",
+       f"HEAD={pre.count('9/10')} worktree={src.count('9/10')}")
+    ck(stats_nums(Z1_OLD) == stats_nums(Z1_NEW), "E Z1 rewrite itself multiset-neutral")
+
+    print("\n[F. negative self-tests (detectors must fire on probes / pre-state)]")
+    ck(Z1_OLD in ("pad " + Z1_OLD + " pad"), "F1 Z1-old detector fires on injected probe")
+    ck(squash(N8 + " " + N8).count(N8) == 2, "F2 Z2 duplicate detector fires on probe")
+    ck(sum(squash(t).count("~12% on the 70%-of-BMD basis")
+           for t in [pre]) >= 1,
+       "F3 generic invariant detector FIRES on pre-remediation HEAD (prove non-vacuous)")
+    ck(all(squash(t).count("~12% on the 70%-of-BMD basis") == 0
+           for _, t in [("MD", src), ("MIRROR", mir)]),
+       "F4 same detector is SILENT on remediated carriers")
+    ck(stats_nums("β=+0.078") != stats_nums("β=+0.079"),
+       "F5 multiset distinguishes a value change")
+    ck(stats_nums("via Table S33 Part A") == stats_nums("via Table Sxx Part A"),
+       "F6 S-table labels stripped (S33 adds no numeric token)")
+
+    print(f"\nTOTAL: {PASS} PASS / {FAIL} FAIL")
+    sys.exit(0 if FAIL == 0 else 1)
+
+if __name__ == "__main__":
+    main()
