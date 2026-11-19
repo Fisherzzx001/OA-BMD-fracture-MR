@@ -15,7 +15,7 @@ carrier text) that:
       and that F2 is non-informative (conditional F<4).
   M3  The positive control is no longer an "anchor": Methods/Results/legend use
       "bounded"/"directionally concordant"/"partly bounds"; the cross-phenotype
-      (DXA areal BMD vs GEFOS heel-eBMD) circularity and the femoral-neck Egger
+      (DXA areal BMD vs GEFOS femoral-neck DXA-BMD) site mismatch and the femoral-neck Egger
       p=0.018 are documented; the Egger value itself is UNCHANGED.
   M4  Both multiplicity families are now "analysis-defined" in Methods L51 and
       Limitations L99, backed by the actual preregistration docs/118 section 8
@@ -143,7 +143,7 @@ def main():
     for name, paths, markers in [
         ("S9", S9, ["Interpretive note (M1-M2)", "stature", "collider conditioning",
                     "conditional F below 4", "sensitivity bounds"]),
-        ("S34", S34, ["Interpretive note (M3)", "heel quantitative ultrasound eBMD",
+        ("S34", S34, ["Interpretive note (M3)", "femoral-neck DXA-BMD estimate from a different consortium",
                       "p=0.018", "bounds the absolute magnitude rather than certifying"]),
         ("S33", S33, ["Interpretive note (M4→X3)", "docs/118_OSF预注册",
                       "alpha = 0.005 for the ten pairwise contrasts", "analysis-defined, not prospectively preregistered"]),

@@ -60,6 +60,36 @@ def body_zones(t):
     body = "\n".join(l for l in t[ae:leg].splitlines() if not l.strip().startswith("|"))
     return t[ai:ae], body
 
+
+# W-round (round-13 pre-submission) is the FIRST remediation since this gate was
+# written to legitimately EDIT counted-body text (W3 CI-overlap wording, W5
+# prespecified/a-priori timing).  To keep the pre-remediation body-byte invariant
+# meaningful rather than vacuously broken, advance the historical snapshot by
+# exactly these authorized substitutions before comparing (code/470 + code/471
+# are the locking gates for the substitutions themselves).  Any OTHER body drift
+# is still caught byte-for-byte.
+W_CANON = [
+    ("(OR 1.40; femoral-neck 1.42) lying 8–23% below the independent GEFOS fracture estimate (1.55) with overlapping CIs — a cross-site approximation, not a reconstruction error",
+     "(OR 1.40; femoral-neck 1.42) lying 8–23% below the independent GEFOS fracture estimate (1.55): site-matched CIs intersect, cross-site not — directionally consistent, magnitude-bounded, not interchangeable"),
+    ("these agree with the published GEFOS estimate (OR 1.55, 1.48–1.63) [17]",
+     "site-matched agree with GEFOS; cross-site directionally consistent (OR 1.55, 1.48–1.63) [17]"),
+    ("The BMD exposure set followed a prespecified rule:",
+     "The BMD exposure set followed an analysis-stage rule:"),
+    ("was excluded a priori, leaving ten canonical DXA regions",
+     "was excluded before clumping, leaving ten canonical DXA regions"),
+    ("Five of ten prespecified sites entered MR",
+     "Five of ten analysis-stage sites entered MR"),
+    ("the a priori cranial-head exclusion",
+     "the instrument-selection cranial-head exclusion"),
+]
+
+def canon_w_round(t):
+    for old, new in W_CANON:
+        if old in t:
+            t = t.replace(old, new)
+    return t
+
+
 N8 = ("(N8) Because the fracture control shares 70% of the BMD sample, its "
       "3.6–5.8-fold log-odds contrast with the one-sample estimate is "
       "down-weighted as a calibration anchor rather than treated as an "
@@ -173,9 +203,9 @@ def main():
         ck(stats_nums(src) == stats_nums(pre_remed),
            "E numeric multiset == PRE-REMEDIATION (n=3776, real invariant)",
            f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre_remed)))}")
-        pra, prb = body_zones(pre_remed); ca, cb = body_zones(src)
+        pra, prb = body_zones(canon_w_round(pre_remed)); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation")
-        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation")
+        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W canon)")
         ck(src.count("9/10") == pre_remed.count("9/10"),
            "E 9/10 count preserved vs pre-remediation",
            f"pre={pre_remed.count('9/10')} worktree={src.count('9/10')}")

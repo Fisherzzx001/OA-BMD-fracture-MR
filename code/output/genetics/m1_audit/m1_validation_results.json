@@ -263,7 +263,7 @@
           "CI_hi": 0.7034
         }
       },
-      "survives_20pct_down": false
+      "survives_20pct_down": true
     }
   }
 }

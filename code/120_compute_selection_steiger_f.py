@@ -58,7 +58,7 @@ sites = {
     "BMD_femur_total": "Femoral total", "BMD_lumbar": "Lumbar spine",
     "BMD_spine": "Spine (total)", "BMD_arms": "Arms", "BMD_leg": "Legs",
     "BMD_pelvis": "Pelvis", "BMD_rib": "Rib", "BMD_trunk": "Trunk",
-    "BMD_head": "Head (excluded a priori)",
+    "BMD_head": "Head (excluded at instrument selection)",
 }
 # strict clump summary (only 5 BMD sites + OA_knee were clumped)
 clump = {}
@@ -72,7 +72,7 @@ for key, label in sites.items():
     base = key
     if base == "BMD_head":
         # The head site never entered clumping; count its genome-wide-significant SNPs
-        # from the deposited top-hits file to document that the a priori exclusion is
+        # from the deposited top-hits file to document that the instrument-selection exclusion is
         # principled (not instrument-driven).
         gws = count_gws_from_tophits(os.path.join(GEN, "tophits_head_BMD.csv"))
     else:
@@ -88,7 +88,7 @@ for key, label in sites.items():
     elif base == "BMD_head":
         n_kept = "NA"
         entered = "No"
-        reason = ("Excluded a priori: not a load-bearing skeletal region; head BMD is "
+        reason = ("Excluded at instrument selection: not a load-bearing skeletal region; head BMD is "
                   "genetically correlated with intracranial aneurysm in the source GWAS "
                   "(Qian et al. 2025), a non-skeletal pleiotropy risk. Genome-wide signal "
                   f"was present ({gws} SNPs at p<5e-8), so the exclusion is principled "

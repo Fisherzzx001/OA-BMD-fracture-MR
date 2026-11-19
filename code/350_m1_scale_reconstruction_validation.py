@@ -43,6 +43,7 @@ import json
 import gzip
 import csv
 import numpy as np
+from scipy.stats import norm
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEN = os.path.join(HERE, "code", "output", "genetics")
@@ -153,7 +154,10 @@ def main():
         # direction/significance survival under -20% scale
         b_down = 0.8 * b0
         se_down = 0.8 * s0
-        p_down = 2 * (1 - 0.5 * (1 + np.sign(b_down) * (1 - 2 * (1 - _norm_cdf(abs(b_down / se_down))))))
+        p_down = 2 * norm.sf(abs(b_down / se_down))
+        if b_down < 0:
+            assert p_down < 0.05 and np.exp(b_down) < 1.0, (
+                f"W1 negative self-check failed for {exp}->{out}")
         sens[f"{exp}->{out}"] = dict(K=d["K"],
                                     OR_per_SD_f1=round(float(np.exp(b0)), 4),
                                     CI_f1=[round(float(np.exp(b0 - 1.96 * s0)), 4),
@@ -191,9 +195,9 @@ def main():
             y += 1
         ax.axvline(1.0, color="red", ls=":", lw=1)
         ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=8)
-        ax.set_xlabel("OR per SD of BMD (reconstructed ×3.543 scale); dashed = ±20% sensitivity band")
+        ax.set_xlabel("OR per SD of BMD (as-deposited per-SD scale); dashed = ±20% sensitivity band")
         ax.set_title("M1.iii  Scale sensitivity of BMD→outcome effects\n"
-                     "(reconstructed β_e × {0.8, 0.9, 1.0, 1.1, 1.2})")
+                     "(reported effect scaled × {0.8, 0.9, 1.0, 1.1, 1.2})")
         ax.set_xscale("log")
         fig.tight_layout()
         figpath = os.path.join(OUTDIR, "Fig_M1_scale_sensitivity.png")
@@ -216,7 +220,8 @@ def main():
 
 
 def _norm_cdf(x):
-    return 0.5 * (1 + np.sign(x) * (1 - 2 * (1 - (1 / (1 + np.exp(-1.702 * abs(x)))))))
+    """Standard-normal CDF (retained for compatibility; p-values use norm.sf)."""
+    return float(norm.cdf(x))
 
 
 if __name__ == "__main__":
