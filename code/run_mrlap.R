@@ -22,10 +22,13 @@
 # This is a known MRlap limitation and is documented in the manuscript (Sec 2.8).
 # ---------------------------------------------------------------------------
 
-.libPaths("H:/R/R-4.6.1/library")
+# P2-8 (docs/157): portable paths. R_LIBS_USER_CUSTOM and OA_B_PROJECT env vars
+# override the machine-specific defaults so the deposited script runs from any checkout.
+if (nzchar(Sys.getenv("R_LIBS_USER_CUSTOM"))) .libPaths(Sys.getenv("R_LIBS_USER_CUSTOM"))
 suppressMessages({library(MRlap); library(data.table)})
 
-BASE    <- "C:/Users/Administrator/WorkBuddy/2026-09-08-22-17-40/OA_B_PROJECT"
+BASE    <- Sys.getenv("OA_B_PROJECT", unset = ".")
+if (!dir.exists(file.path(BASE, "code", "ref", "mrlap_gwas")) && dir.exists("code/ref/mrlap_gwas")) BASE <- getwd()
 GWASDIR <- file.path(BASE, "code/ref/mrlap_gwas")
 LD      <- file.path(BASE, "code/ref/ldsc_ref/eur_w_ld_chr")   # GenomicSEM expects <ld>/<chr>.l2.ldscore.gz
 HM3     <- file.path(BASE, "code/ref/ldsc_ref/w_hm3.snplist")  # header: SNP A1 A2

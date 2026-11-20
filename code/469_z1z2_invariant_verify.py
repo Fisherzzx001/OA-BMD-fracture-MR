@@ -90,6 +90,28 @@ def canon_w_round(t):
     return t
 
 
+# 2026-11-19 docs/157 P round: the P0-1 scale-semantics split and P1-2 method citation
+# legitimately edit counted-body text (+3 words, numeric multiset unchanged). Advance the
+# historical snapshot by exactly these 4 authorized substitutions before byte comparison.
+# P0-2 prereg ruling and all reported statistics are untouched. Any OTHER drift still caught.
+P_CANON = [
+    ("The reported MR estimates were computed on the as-deposited effect scale and required no reconstruction.",
+     "The reported BMD-exposure MR estimates were computed on the deposited scale and needed no N-reconstruction."),
+    ("the OA reconstruction factor 1/√[K(1−K)] = 3.389 (K=0.0964) is likewise superseded, confirming true scale",
+     "the OA outcome factor 1/√[K(1−K)] = 3.389 (K=0.0964) is a case-control conversion, not N-reconstruction"),
+    ("The knee-OA outcome supplies log-OR and SE directly from the GWAS Catalog, so OA effects are on the as-deposited log-odds scale.",
+     "The knee-OA outcome supplies log-OR and SE from the GWAS Catalog, already converted, so OA effects carry this case-control log-OR scale."),
+    ("weighted median [20] and MR-PRESSO alongside IVW",
+     "weighted median [20] and MR-PRESSO (Verbanck et al.) alongside IVW"),
+]
+
+def canon_p_round(t):
+    for old, new in P_CANON:
+        if old in t:
+            t = t.replace(old, new)
+    return t
+
+
 N8 = ("(N8) Because the fracture control shares 70% of the BMD sample, its "
       "3.6–5.8-fold log-odds contrast with the one-sample estimate is "
       "down-weighted as a calibration anchor rather than treated as an "
@@ -203,9 +225,9 @@ def main():
         ck(stats_nums(src) == stats_nums(pre_remed),
            "E numeric multiset == PRE-REMEDIATION (n=3776, real invariant)",
            f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre_remed)))}")
-        pra, prb = body_zones(canon_w_round(pre_remed)); ca, cb = body_zones(src)
+        pra, prb = body_zones(canon_p_round(canon_w_round(pre_remed))); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation")
-        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W canon)")
+        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P canon)")
         ck(src.count("9/10") == pre_remed.count("9/10"),
            "E 9/10 count preserved vs pre-remediation",
            f"pre={pre_remed.count('9/10')} worktree={src.count('9/10')}")

@@ -116,3 +116,17 @@ SE diagnostic matches N=31,873 to within 0.1%.  Accordingly neither factor was
 applied to any β, SE, p, OR or CI reported in the submitted manuscript or in the
 public deposit, and all reported MR estimates are on the as-deposited scale.
 The addenda above stand as provenance; this note is the controlling scale ruling.
+
+### Semantic refinement (v2.9, docs/157 P0-1) — two factors are not the same
+The controlling ruling above uses "neither factor" for the two **BMD-side N-reconstruction
+candidates** (3.5428 placeholder-N correction; 3.543 = √(400000/31873)); that assertion is
+correct and is retained: the deposited BMD β were already on the true per-SD scale
+(GEFOS median ratio 0.79, not 0.28), so neither BMD N-reconstruction was applied. It does
+**not** refer to the distinct OA-outcome case-control→log-OR conversion
+F = 1/√(K(1−K)) = 3.3887 (K=0.0964), which WAS applied to the OA-outcome β/SE in the
+harmonised files (code/171_g6_apply.py) and is part of the definition of the log-odds scale
+for a binary outcome. The earlier phrase "all reported MR estimates are on the as-deposited
+scale" should therefore be read as: BMD-exposure effects on the deposited per-SD scale, and
+OA-outcome effects on the log-OR scale produced by that conversion. No reported β/SE/p/OR/CI
+is altered by this semantic refinement; it only separates two factors that the v2.4 wording
+conflated (see docs/157 §2, docs/149 §8.21).
