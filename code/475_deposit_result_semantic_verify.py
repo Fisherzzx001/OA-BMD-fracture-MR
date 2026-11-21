@@ -151,16 +151,26 @@ def main():
     probe = {"x": {"conclusion": "P6 restored by F1"}}
     ck(bad_hits(probe), "D3 detector FIRES on embedded 'P6 restored' conclusion")
     ck(any(k in VERDICT_KEYS for k in ["verdict", "conclusion"]), "D4 verdict-key set non-empty")
-    # 对整改前快照的语义探针（若可访问 git HEAD^ 仍带旧串，则必须 FIRE）
+    # 非空洞证明：遍历 git 历史，找到最后一个仍带旧 verdict 的提交（整改前状态），
+    # 对那个快照检测器必须 FIRE。固定 HEAD^ 会在本轮第二次提交后指向已整改版本而假 FAIL。
+    pre_fired = False
+    pre_used = None
     try:
-        pre = subprocess.check_output(
-            ["git", "show", "HEAD^:code/output/genetics/L7_F1_hip_oa_final.json"],
-            cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8")
-        pre_obj = json.loads(pre)
-        ck(bad_hits(pre_obj), "D5 detector FIRES on pre-remediation HEAD verdict (non-vacuous)")
+        commits = subprocess.check_output(
+            ["git", "log", "--format=%H", "--", "code/output/genetics/L7_F1_hip_oa_final.json"],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8").split()
+        for csha in commits:
+            blob = subprocess.check_output(
+                ["git", "show", f"{csha}:code/output/genetics/L7_F1_hip_oa_final.json"],
+                cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8")
+            try: obj = json.loads(blob)
+            except Exception: continue
+            if bad_hits(obj):
+                pre_fired = True; pre_used = csha[:8]; break
     except Exception as e:
-        # 若 HEAD^ 已是整改后（多次提交），退化为构造探针对照，仍证明检测器活
-        print(f"  INFO  pre-remed git probe skipped ({type(e).__name__}); D1/D3 constructive probes stand")
+        print(f"  INFO  git-history probe unavailable ({type(e).__name__})")
+    ck(pre_fired, "D5 detector FIRES on pre-remediation git snapshot (non-vacuous)",
+       f"pre_remed_commit={pre_used}")
 
     print("\n" + "=" * 78)
     print(f"TOTAL: {PASS} PASS / {FAIL} FAIL")
