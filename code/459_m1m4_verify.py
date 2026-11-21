@@ -60,6 +60,10 @@ BAD_BODY = [
     "correction family 1 of two preregistered multiplicity families",
     "67–91% of the joint effect independent of height and not BMI-mediated",
     "67–91% is height- and BMI-independent, with conditional F2",
+    # round-15 P2-2: old BMI-binding wording must never return
+    "67–91% survives height/BMI conditioning as a collider-prone sensitivity bound",
+    "67–91% is height-/BMI-independent (collider-prone sensitivity bound)",
+    "67–91% is neither height- nor BMI-mediated",
     "a lower bound for size",
     "a lower bound for total size",
     "The absolute per-SD scale is anchored by the BMD",
@@ -68,13 +72,13 @@ BAD_BODY = [
 ]
 # strings that MUST be present on the manuscript carrier
 GOOD_BODY = [
-    "67–91% survives height/BMI conditioning as a collider-prone sensitivity bound",
+    "67–91% survives height conditioning; BMI leaves it positive (collider-prone bound).",
     "a stature proxy only",
     "The absolute per-SD scale is bounded by the BMD",
     "The positive control was directionally concordant",
     "within two analysis-defined families",
     "correction family 1 of two analysis-defined multiplicity families",
-    "67–91% is height-/BMI-independent (collider-prone sensitivity bound)",
+    "67–91% is height-independent, not BMI-mediated (collider-prone sensitivity bound)",
     "only partly bounds the absolute per-SD scale",
     "a stature-proxy-attributable share",
 ]

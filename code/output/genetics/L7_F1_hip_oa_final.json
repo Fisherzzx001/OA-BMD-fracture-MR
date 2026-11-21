@@ -137,6 +137,6 @@
     "z": 0.9398351140317048,
     "p_two": 0.3473021442670632,
     "ratio": 1.2409153612378145,
-    "verdict": "F1 PASSES (conjunctive): hip effect positive (p=6.61e-10) and magnitude statistically indistinguishable from knee (difference z=0.94, p=0.35); hip is 24% ABOVE knee, i.e. within the magnitude band spanned by the only prior same-pipeline comparison (Hartley, 27% below)."
+    "verdict": "F1 MET its pre-registered falsification condition (hip effect positive AND >= knee): hip effect positive (p=6.61e-10); hip is 24% ABOVE knee; the conjunctive criterion is met, so P6 fails."
   }
 }

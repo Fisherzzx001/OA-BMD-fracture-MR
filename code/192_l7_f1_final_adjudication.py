@@ -247,10 +247,10 @@ print(f"CI overlap: hip [{h['ivw_fixed']['lo']:.4f},{h['ivw_fixed']['hi']:.4f}] 
 print(f"benchmark in manuscript (Hartley [12], same-pipeline only): hip 0.247 vs knee 0.336 (hip 27% BELOW knee, intervals overlap)")
 print(f"one-sided test H1: beta_hip > 0 -> p = {p_one_greater(h['ivw_fixed']['beta'], h['ivw_fixed']['se']):.3g}")
 
-verdict = ("F1 PASSES (conjunctive): hip effect positive (p=%.3g) and magnitude statistically "
-           "indistinguishable from knee (difference z=%.2f, p=%.2f); hip is %.0f%% ABOVE knee, "
-           "i.e. within the magnitude band spanned by the only prior same-pipeline comparison (Hartley, 27%% below)."
-           % (h['ivw_fixed']['p'], d / se_indep, p_two(d, se_indep), abs(d / k['ivw_fixed']['beta']) * 100))
+verdict = ("F1 MET its pre-registered falsification condition (hip effect positive AND >= knee): "
+           "hip effect positive (p=%.3g); hip is %.0f%% ABOVE knee; the conjunctive criterion is met, "
+           "so P6 fails."
+           % (h['ivw_fixed']['p'], abs(d / k['ivw_fixed']['beta']) * 100))
 print("\nVERDICT: " + verdict)
 
 json.dump(dict(hip=res_hip, knee=res_knee,

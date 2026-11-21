@@ -99,7 +99,7 @@ def main():
     ck("10.17605/OSF.IO/CSMP7" in md, "E7 P2-5 OSF DOI already present (false positive excluded)")
 
     # ---------- invariants ----------
-    ck(words(body_zone(md))==3994, "F1 body words 3994", words(body_zone(md)))
+    ck(words(body_zone(md))==3998, "F1 body words 3998", words(body_zone(md)))
     ck(check_oac(md), "F2 OAC 148 compliant")
     pre=subprocess.check_output(["git","show","HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],cwd=ROOT).decode("utf-8")
     ck(stats_nums(md)==stats_nums(pre), "F3 numeric multiset n=3776 identical to HEAD", f"delta={dict(stats_nums(md)-stats_nums(pre))}")

@@ -80,8 +80,8 @@ def main():
     print("\n[A. carrier integrity + invariants]")
     ck(md == mir, "A mirror == source byte-identical")
     # 2026-11-19 docs/157 P1-2: method-side author citation "Verbanck et al." adds 3 words
-    # (3991 -> 3994); exact-value assertion retained, baseline advanced by 3 authorized words.
-    ck(words(body_zone(md)) == 3994, "A body word count 3994", words(body_zone(md)))
+    # (3991 -> 3994 by round-14; -> 3998 by round-15 P2-1/P2-2; exact-value assertion retained)
+    ck(words(body_zone(md)) == 3998, "A body word count 3998", words(body_zone(md)))
     ck(stats_nums(md) == stats_nums(head), "A numeric multiset unchanged vs HEAD (n=3776)")
     ck(read(S34[0]) == read(S34[1]), "A S34 dual identical")
     ck(read(S12[0]) == read(S12[1]), "A S12 dual identical")

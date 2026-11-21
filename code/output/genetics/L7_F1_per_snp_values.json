@@ -17,9 +17,10 @@
     },
     "ivw_random": {
       "beta": 0.09688375088801561,
-      "se": 0.01568931121842233,
+      "se": 0.028159456856561998,
       "OR_sd": 1.101732290775949,
-      "tau2": 0.0
+      "tau2": 3.221371349772874,
+      "_convention": "multiplicative random effects (Q/df); SE matches L7_F1_hip_oa_final.json"
     },
     "egger": {
       "beta": 0.09711050652363372,
@@ -29,8 +30,9 @@
       "se_int": 0.00112269982777084
     },
     "wmedian": {
-      "beta": 0.15780733630594027,
-      "OR_sd": 1.1709405752372775
+      "beta": 0.09562399930206139,
+      "OR_sd": 1.100345255618649,
+      "_convention": "bootstrap weighted median (10000 draws); authoritative CI in L7_F1_hip_oa_final.json"
     }
   },
   "knee_replication": {
@@ -392,5 +394,9 @@
       "knee_recon": 0.024899999999999606,
       "harm_beta_o": 0.02528858221796324
     }
-  ]
+  ],
+  "_reconciliation": {
+    "status": "superseded_by_L7_F1_hip_oa_final.json",
+    "note": "F1 ivw_random and wmedian fields above were aligned to the authoritative final-adjudication values in L7_F1_hip_oa_final.json. The earlier delta-method tau2=0 and simple weighted-median beta=0.1578 are superseded. No reported manuscript statistic is changed."
+  }
 }

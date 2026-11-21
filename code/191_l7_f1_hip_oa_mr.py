@@ -1,5 +1,8 @@
 #!/usr/bin/env python
 # L7 F1/F2 MR analysis: BMD (exposure) -> hip-OA (F1) and knee-OA (validation/independent replication)
+# DEPOSIT NOTE (round 15): this early implementation writes only to the cache path below. Its
+# delta-method ivw_random (tau2=0) and simple weighted median are SUPERSEDED for the deposited F1
+# record by code/192 -> L7_F1_hip_oa_final.json; see L7_F1_per_snp_values.json::_reconciliation.
 # Orientation: recover BMD exposure effect allele per SNP via knee-OA (== harmonised beta_o reference),
 # then apply identical orientation to hip-OA.
 import csv, math, json
