@@ -85,14 +85,22 @@ def pdf_text(p):
     # reportlab splits long lines across Tj operators; rejoin them so figure labels stay contiguous.
     s = "\n".join(chunks)
     return re.sub(r"\\?\)\s+Tj\s+T\*\s+\\?\(", " ", s)
-def git_head(rel):
-    r = subprocess.run(["git", "show", "HEAD:" + rel.replace("\\", "/")],
-                       cwd=ROOT, capture_output=True)
-    if r.returncode != 0:
-        return ""
-    if rel.endswith(".docx") or rel.endswith(".pdf") or rel.endswith(".png"):
-        return r.stdout.decode("latin-1", "replace")
-    return r.stdout.decode("utf-8", "replace")
+def git_pre_remed(rel, marker):
+    """Newest revision of rel still carrying marker.
+
+    HEAD alone is insufficient: after the remediation commit, HEAD is the
+    post-fix state and every detector would (correctly) stay silent, producing
+    false FAILs. Walk history newest-first and take the last pre-remed state.
+    """
+    rel = rel.replace("\\", "/")
+    commits = subprocess.check_output(["git", "rev-list", "HEAD", "--", rel],
+                                      cwd=ROOT).decode().split()
+    for c in commits:
+        r = subprocess.run(["git", "show", c + ":" + rel], cwd=ROOT, capture_output=True)
+        if r.returncode != 0: continue
+        s = r.stdout.decode("utf-8", "replace")
+        if marker in s: return s
+    return ""
 
 def main():
     print("=" * 78)
@@ -188,13 +196,14 @@ def main():
     ck(read(S27[0]) == read(S27[1]), "G6 S27 double copies identical")
 
     print("\n[H] negative self-test against pre-remediation HEAD")
-    old_md = git_head("docs/08_投稿稿_OA_BMD_fracture.md")
-    old_c263 = git_head("code/263_build_proposed_figs.py")
-    old_strobe = git_head("docs/Supplementary/STROBE-MR_checklist.md")
-    old_cover = git_head("docs/cover_letter_OAC.md")
-    old_subm = git_head("SUBMISSION.md")
-    old_pre = git_head("preprint_package/01_medRxiv_标题页与必填声明.md")
-    old_s27 = git_head("docs/Supplementary/Table_S27_hip_oa_replication.md")
+    old_md = git_pre_remed("docs/08_投稿稿_OA_BMD_fracture.md", "carries an OA OR of 3.00")
+    old_c263 = git_pre_remed("code/263_build_proposed_figs.py", "→ OA OR 3.00")
+    old_strobe = git_pre_remed("docs/Supplementary/STROBE-MR_checklist.md", "Figure 9")
+    old_cover = git_pre_remed("docs/cover_letter_OAC.md", "(§6)")
+    old_subm = git_pre_remed("SUBMISSION.md", "2,375")
+    old_pre = git_pre_remed("preprint_package/01_medRxiv_标题页与必填声明.md", "23400861")
+    old_s27 = git_pre_remed("docs/Supplementary/Table_S27_hip_oa_replication.md",
+                            "as a prospective cross-site test of the BMD->OA finding")
     ck("carries an OA OR of 3.00" in old_md and "carries an OA OR of 3.00" not in md, "H1 P0-1 detector fires")
     ck("Pulit 2019, N≈806,800" in old_md and "Pulit 2019, N≈806,800" not in md, "H2 P1-6 detector fires")
     ck("→ OA OR 3.00" in old_c263 and "→ OA OR 3.00" not in src, "H3 figure-label detector fires")
