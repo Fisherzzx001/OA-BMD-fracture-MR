@@ -132,6 +132,28 @@ def canon_r15_round(t):
     return t
 
 
+# 2026-11-22 docs/159 round-16: three counted-body edits are legitimate semantic
+# corrections (Hardcastle enthesophyte label, BMI-source attribution, Table S11
+# pointer). Numeric multiset and the 149b locked OR string are unchanged, and all
+# reported statistics plus the P6 verdict are untouched. Advance the historical
+# snapshot by exactly these 3 authorized substitutions before byte comparison;
+# any OTHER drift is still caught. Caption/legend edits are outside counted body.
+R16_CANON = [
+    ("high bone mass; OR 3.00, 95% CI 1.96–4.58 [39]",
+     "high bone mass; enthesophyte OR 3.00, 95% CI 1.96–4.58 [39]"),
+    ("conditioned the effect on BMI (GIANT–UK Biobank, Pulit 2019, N≈806,800) [26]",
+     "conditioned on BMI (GIANT–UK Biobank, N≈806,800; Pulit 2019 [26])"),
+    ("not independent evidence for systemic architecture (S11)",
+     "not independent evidence for systemic architecture (Table S11)"),
+]
+
+def canon_r16_round(t):
+    for old, new in R16_CANON:
+        if old in t:
+            t = t.replace(old, new)
+    return t
+
+
 N8 = ("(N8) Because the fracture control shares 70% of the BMD sample, its "
       "3.6–5.8-fold log-odds contrast with the one-sample estimate is "
       "down-weighted as a calibration anchor rather than treated as an "
@@ -245,9 +267,9 @@ def main():
         ck(stats_nums(src) == stats_nums(pre_remed),
            "E numeric multiset == PRE-REMEDIATION (n=3776, real invariant)",
            f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre_remed)))}")
-        pra, prb = body_zones(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))); ca, cb = body_zones(src)
+        pra, prb = body_zones(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15 canon)")
-        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15 canon)")
+        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15+R16 canon)")
         ck(src.count("9/10") == pre_remed.count("9/10"),
            "E 9/10 count preserved vs pre-remediation",
            f"pre={pre_remed.count('9/10')} worktree={src.count('9/10')}")

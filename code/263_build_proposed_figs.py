@@ -300,7 +300,7 @@ def fig_new_c():
 
     # 旁注：Hardcastle + Cui（均指向膝OA/形成侧，避免交叉）
     box(0.2, 0.9, 4.4, 1.5,
-        "Hardcastle triad (osteophytic /\nentheseal ossification, high BMD)\n→ OA OR 3.00 [1.96–4.58]",
+        "Hardcastle triad (osteophytic /\nentheseal ossification, high BMD)\n→ enthesophyte OR 3.00 in HBM vs controls",
         fc="#f2f2f2", tc=OI["black"], fs=7.3)
     box(5.4, 0.9, 4.4, 1.5,
         "Cui: bisphosphonate (antiresorptive)\n→ knee-replacement RR 0.71\nimplicates FORMATION side, not density",

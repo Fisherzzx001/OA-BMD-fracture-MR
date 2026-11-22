@@ -60,7 +60,7 @@ OLD = {
 }
 NEW = ["MR effect estimates across 13 phenotypes",
        "a consistency check, not independent evidence for systemic architecture",
-       "not independent evidence for systemic architecture (S11)",
+       "not independent evidence for systemic architecture (Table S11)",
        "the pattern is supported among executed tests only",
        "F2's decisive arm is unexecuted; F5/F10 are unexecuted too",
        "three decisive arms are weak"]

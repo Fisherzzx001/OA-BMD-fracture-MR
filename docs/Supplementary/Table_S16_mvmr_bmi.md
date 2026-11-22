@@ -1,6 +1,6 @@
 ## Supplementary Table S16. Multivariable MR of BMD → knee OA and BMD → fracture, conditioning on BMI
 
-Primary configuration n_bmi=100 (GIANT–UK Biobank BMI meta-analysis; Pulit et al. 2019 [38]; N≈806,800; summary statistics from Zenodo 1251813). n_BMI as tabulated (61–63) is the number that survived harmonisation, not the requested cap; n_BMD is 30/25/21/15/23 of 31/25/21/16/24. Attenuation = 100×(β_uni − β_MVMR)/β_uni against the Table 2 univariable baseline, the same convention as Table S9. θ_BMI is the MVMR direct effect of BMI; Fc(BMD) and Fc(BMI) are Sanderson–Smith conditional F (≥10). FE = fixed-effect IVW; RE = random-effects IVW.
+Primary configuration n_bmi=100 (GIANT–UK Biobank BMI meta-analysis, N≈806,800, from Zenodo 1251813; Pulit et al. 2019 [26] is a separate WHRadjBMI GWAS with N=694,649 and is cited for the adiposity pathway). n_BMI as tabulated (61–63) is the number that survived harmonisation, not the requested cap; n_BMD is 30/25/21/15/23 of 31/25/21/16/24. Attenuation = 100×(β_uni − β_MVMR)/β_uni against the Table 2 univariable baseline, the same convention as Table S9. θ_BMI is the MVMR direct effect of BMI; Fc(BMD) and Fc(BMI) are Sanderson–Smith conditional F (≥10). FE = fixed-effect IVW; RE = random-effects IVW.
 
 | Exposure → Outcome | n_BMD (of primary) | n_BMI used | β_uni (Table 2) | MVMR β_BMD (FE) | Atten. % vs Table 2 | p_BMD (FE) | p_BMD (RE) | θ_BMI | θ_BMI p (FE) | Fc(BMD) | Fc(BMI) | Egger int p |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

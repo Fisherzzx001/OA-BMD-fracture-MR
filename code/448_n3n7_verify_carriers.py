@@ -172,7 +172,9 @@ def main():
     for p in STROBE:
         t = read_text(p)
         tag = "docs" if os.sep + "docs" + os.sep in p else "ready"
-        ck("multi-estimator comparison grid (Figure S11; direction agreement only)" in t,
+        # Round-16: S11 is the 7-estimator beta matrix; S20 is the direction-agreement
+        # heat map. STROBE item 13 describes direction agreement, so its pointer is S20.
+        ck("multi-estimator comparison grid (Fig. S20; direction agreement only)" in t,
            f"STROBE-NEW comparison grid @ {tag}")
         ck("robustness grid" not in t, f"STROBE-OLD-GONE robustness grid @ {tag}")
 
