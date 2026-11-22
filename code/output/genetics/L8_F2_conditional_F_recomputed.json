@@ -1,0 +1,121 @@
+{
+  "_provenance": {
+    "purpose": "Correctly specified Sanderson-Smith conditional F for BMD given hip-shape, recomputed for round-17 P1-1 (docs/160).",
+    "formula": "cond.F = sum((b - d*h)^2 / (se_b^2 + se_h^2*d^2)) / (n-1); d = OLS(b ~ h)  [code/33 convention]",
+    "wrong_statistic": "code/198::cond_F() computes corr^2 F-test r^2*(n-2)/(1-r^2) with opposite direction; mislabeled as Sanderson conditional F in Table S28 Part B.",
+    "reported_table": "Table S28 Part B values are locked by numeric-multiset gate (n=3776) and were NOT changed; manuscript labels were semantically corrected to instrument-correlation F.",
+    "supersedes": "NONE — this is a NEW complementary diagnostic, not a replacement of any reported statistic.",
+    "sources": {
+      "hsm": "C:\\Users\\Administrator\\WorkBuddy\\2026-09-08-22-17-40\\OA_B_PROJECT\\code/output/genetics/L7_hsm_associations",
+      "bmd": "C:/Users/Administrator/WorkBuddy/2026-09-08-20-17-24/OA_FLAGSHIP/07_reference/ldsc/tidy_femur_total.tsv",
+      "oa_hip": "G:/OA_B_PROJECT_cache/l7/hsm_hip_out.tsv",
+      "oa_knee": "G:/OA_B_PROJECT_cache/l7/hsm_knee_out.tsv"
+    }
+  },
+  "hip": {
+    "GCST90482704": {
+      "n": 5,
+      "old_reported_corr2_F": 0.1051,
+      "sanderson_conditional_F_BMD_given_HSM": 1.3713,
+      "below_conventional_10": true
+    },
+    "GCST90482705": {
+      "n": 7,
+      "old_reported_corr2_F": 0.4113,
+      "sanderson_conditional_F_BMD_given_HSM": 5.9664,
+      "below_conventional_10": true
+    },
+    "GCST90482706": {
+      "n": 3,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482707": {
+      "n": 9,
+      "old_reported_corr2_F": 3.5232,
+      "sanderson_conditional_F_BMD_given_HSM": 2.3204,
+      "below_conventional_10": true
+    },
+    "GCST90482708": {
+      "n": 0,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482709": {
+      "n": 4,
+      "old_reported_corr2_F": 0.7443,
+      "sanderson_conditional_F_BMD_given_HSM": 2.5434,
+      "below_conventional_10": true
+    },
+    "GCST90482710": {
+      "n": 3,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482711": {
+      "n": 5,
+      "old_reported_corr2_F": 3.4898,
+      "sanderson_conditional_F_BMD_given_HSM": 0.5913,
+      "below_conventional_10": true
+    },
+    "GCST90482712": {
+      "n": 1,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482713": {
+      "n": 4,
+      "old_reported_corr2_F": 11.8727,
+      "sanderson_conditional_F_BMD_given_HSM": 5.5586,
+      "below_conventional_10": true
+    }
+  },
+  "knee": {
+    "GCST90482704": {
+      "n": 5,
+      "old_reported_corr2_F": 0.1051,
+      "sanderson_conditional_F_BMD_given_HSM": 1.3713,
+      "below_conventional_10": true
+    },
+    "GCST90482705": {
+      "n": 7,
+      "old_reported_corr2_F": 0.4113,
+      "sanderson_conditional_F_BMD_given_HSM": 5.9664,
+      "below_conventional_10": true
+    },
+    "GCST90482706": {
+      "n": 3,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482707": {
+      "n": 8,
+      "old_reported_corr2_F": 2.6228,
+      "sanderson_conditional_F_BMD_given_HSM": 1.8242,
+      "below_conventional_10": true
+    },
+    "GCST90482708": {
+      "n": 0,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482709": {
+      "n": 3,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482710": {
+      "n": 3,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482711": {
+      "n": 5,
+      "old_reported_corr2_F": 3.4898,
+      "sanderson_conditional_F_BMD_given_HSM": 0.5913,
+      "below_conventional_10": true
+    },
+    "GCST90482712": {
+      "n": 1,
+      "status": "insufficient (need >=4)"
+    },
+    "GCST90482713": {
+      "n": 4,
+      "old_reported_corr2_F": 11.8727,
+      "sanderson_conditional_F_BMD_given_HSM": 5.5586,
+      "below_conventional_10": true
+    }
+  }
+}

@@ -120,7 +120,15 @@ def egger_mvmr(X, y, w):
     return theta, se   # [intercept, bmd|hsm, hsm|bmd]
 
 def cond_F(X):
-    """Conditional F for column 0 (BMD) given column 1 (HSM)."""
+    """Cross-exposure instrument-correlation F (corr^2 F-test) between columns 0 and 1.
+
+    NOTE (round 17): this is NOT the Sanderson-Smith conditional F. It is the F
+    statistic for the correlation between the two exposure instruments. The
+    correctly specified conditional F is recomputed in code/480 and deposited in
+    code/output/genetics/L8_F2_conditional_F_recomputed.json. This function is
+    retained verbatim because the reported Table S28 values are locked by the
+    numeric-multiset gate (see docs/160 P1-1).
+    """
     bmd=X[:,0]; hsm=X[:,1]; n=len(bmd)
     if n<3: return np.nan
     r=(np.corrcoef(bmd,hsm)[0,1])**2

@@ -91,7 +91,7 @@ print(f"| **BMD total → fracture (positive control)** | {int(fc.n_bmd)} (of {p
 
 # ---------------- Table S16 (BMI) ----------------
 print("\n## Table S16 (G6 校正, n_bmi=100)\n")
-print("| Exposure → Outcome | n_BMD | n_BMI | β_uni (BMD) | MVMR β_BMD | MVMR p_BMD | θ_BMI | θ_BMI p | Atten. % | Fc(BMD) | Fc(BMI) | Egger p | I² |")
+print("| Exposure → Outcome | n_BMD | n_BMI | β_uni (BMD) | MVMR β_BMD | MVMR p_BMD | θ_BMI | θ_BMI p | Atten. % | F(BMD) marg. | F(BMI) marg. | Egger p | I² |")
 print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---")
 for _,r in b[(b.outcome=="OA_knee")&(b.n_bmi_config==100)].iterrows():
     print(f"| {r.exposure} → OA knee | {int(r.n_bmd_iv)} | {int(r.n_bmi_iv)} | {num(r.uni_beta_bmd)} | {num(r.mvmr_beta_bmd)} | {pstr(r.mvmr_p_bmd)} | {num(r.mvmr_beta_bmi)} | {pstr(r.mvmr_p_bmi)} | {r.atten_vs_table2:.1f} | {r.F_bmd:.1f} | {r.F_bmi:.1f} | {pstr(r.egger_int_p)} | {r.I2*100:.2f} |")

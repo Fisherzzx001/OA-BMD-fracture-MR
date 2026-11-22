@@ -17,8 +17,8 @@ from reportlab.lib.enums import TA_LEFT
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "docs", "Supplementary")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-STUDY = ("Genetically higher BMD raises knee osteoarthritis risk yet protects "
-         "against fracture on pleiotropy-robust evidence")
+STUDY = ("Genetically higher BMD is associated with higher knee-osteoarthritis risk yet "
+         "lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence")
 GUIDE = ("Reporting guideline: STROBE-MR statement (Skrivankova VW et al. JAMA "
          "2021;326(16):1614-1621, doi:10.1001/jama.2021.18236) - 20 main items, 30 subitems.")
 
@@ -30,7 +30,7 @@ FOOTER = ("Overall: all 20 STROBE-MR items are addressed in the main manuscript 
 # (#, item, status, location)  -- official STROBE-MR numbering, verbatim item titles
 ITEMS = [
     (1, "TITLE and ABSTRACT: Indicate Mendelian randomisation (MR) as the study's design in the title and/or the abstract if that is a main purpose of the study",
-     "Reported", "Title ('...genetic correlation and bidirectional Mendelian randomisation across 13 skeletal phenotypes'); Abstract 'Design' paragraph"),
+     "Reported", "Title ('...Genetically higher BMD is associated with higher knee-osteoarthritis risk yet lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence'); Abstract 'Design' paragraph"),
     (2, "INTRODUCTION - Background: scientific background and rationale; what is the exposure; is a potential causal relationship plausible; justify why MR is a helpful method",
      "Reported", "Section 1, paragraphs 1-2: OA-BMD debate since Foss and Byers 1972, confounding and reverse causation in observational designs, why MR is informative"),
     (3, "INTRODUCTION - Objectives: state specific objectives, including pre-specified causal hypotheses; state that MR intends to estimate causal effects under assumptions",
@@ -40,7 +40,7 @@ ITEMS = [
     (5, "METHODS - Assumptions: explicitly state the three core IV assumptions (relevance, independence and exclusion restriction) as well as assumptions for additional or sensitivity analyses",
      "Reported", "Section 2 MR, opening sentence states all three assumptions verbatim. Assumptions of the added analyses are stated alongside them: MRlap (Section 2 Sample overlap) and MVMR including its no-measurement-error assumption and conditional F (Section 2 MVMR)"),
     (6, "METHODS - Statistical methods: main analysis: (a) scale, units, model; (b) how variants were handled and weighted; (c) MR estimator, covariates, and whether the same covariate set was used in both samples; (d) missing data; (e) multiple testing",
-     "Reported", "Section 2 Effect-scale reconstruction (per-SD BMD exposure; log-odds reconstruction for binary outcomes via 1/sqrt[K(1-K)] = 3.389; no re-centring); Section 2 MR (inverse-variance weighting; random-effects multiplicative convention SE_random = SE_fixed x sqrt[max(1, Q/df)]); Section 2 MVMR (MVMR-IVW and MVMR-Egger; no individual-level covariates, so the covariate set is identical across samples); no missing data were imputed - complete-case harmonisation with attrition reported in Figure S9; multiple testing: Bonferroni alpha = 0.05/78 and Benjamini-Hochberg FDR across the 78-pair matrix, alpha = 0.005 in MR"),
+     "Reported", "Section 2 Effect-scale reconstruction (per-SD BMD exposure; case-control log-odds conversion for binary outcomes; no re-centring of the BMD exposure); Section 2 MR (inverse-variance weighting; random-effects multiplicative convention SE_random = SE_fixed x sqrt[max(1, Q/df)]); Section 2 MVMR (MVMR-IVW and MVMR-Egger; no individual-level covariates, so the covariate set is identical across samples); no missing data were imputed - complete-case harmonisation with attrition reported in Figure S9; multiple testing: Bonferroni alpha = 0.05/78 and Benjamini-Hochberg FDR across the 78-pair matrix, alpha = 0.005 in MR"),
     (7, "METHODS - Assessment of assumptions: describe any methods or prior knowledge used to assess the assumptions or justify their validity",
      "Reported", "Section 2 MR: Steiger directionality, per-SNP and aggregate F, R2_exposure, MR-Egger intercept, weighted median with bootstrap CIs, MR-PRESSO, leave-one-out, conservative 1-Mb clumping sensitivity. Section 2 Sample overlap: Burgess bound (<=2.6% knee OA / 6.9% self-reported OA / 8.4% fracture, all on the referenced-endpoint basis) and MRlap. Section 2 Colocalisation: shared-causal-variant evidence at PP.H4 >= 0.8. Section 4 limitations: residual overlap and ancestry mismatch"),
     (8, "METHODS - Sensitivity analyses and additional analyses: describe any sensitivity analyses or additional analyses performed",
@@ -58,7 +58,7 @@ ITEMS = [
     (14, "DISCUSSION - Key results: summarise key results with reference to study objectives",
      "Reported", "Section 4, paragraph 1"),
     (15, "DISCUSSION - Limitations: taking into account validity of the IV assumptions, other sources of potential bias and imprecision; discuss direction and magnitude of any potential bias",
-     "Reported", "Section 4 Strengths and limitations: ancestry mismatch versus European-only instruments; five prespecified sites deferred on compute; areal versus volumetric BMD; dependence of the significant count on the random-effects convention; reverse and OA-to-fracture power 0.14-0.26; residual overlap bounded at <=2.6% with its bias direction stated explicitly"),
+     "Reported", "Section 4 Strengths and limitations: ancestry mismatch versus European-only instruments; five analysis-stage sites not entering MR (scope decision, panel available); areal versus volumetric BMD; dependence of the significant count on the random-effects convention; reverse and OA-to-fracture power 0.14-0.26; endpoint-specific residual overlap (≤2.6% knee) with its bias direction stated explicitly"),
     (16, "DISCUSSION - Interpretation: (a) meaning - cautious overall interpretation in context and against other studies; (b) mechanism - biological mechanisms that could drive the causal relationship and whether gene-environment equivalence is reasonable; (c) clinical relevance",
      "Reported", "Section 4: Systemic Osteogenic Set-point posed as a testable hypothesis, subchondral bone remodelling within the osteochondral unit, hip-versus-knee site contrast, explicit statement that these estimates do not support changing prescribing practice and that a joint cost requires trials powered for incident OA at the joint of interest; Conclusion"),
     (17, "DISCUSSION - Generalizability: (a) to other populations; (b) across other exposure periods/timings; (c) across other levels of exposure",

@@ -275,7 +275,7 @@ def jaccard(a, b):
 
 # ------------------------------------------------------------------ 主流程
 def analyze(trait, path, label2sym, B=NPERM, seed=20261112):
-    rng = np.random.default_rng(seed + abs(hash(trait)) % 10000)
+    rng = np.random.default_rng(seed + int.from_bytes(__import__('hashlib').sha256(trait.encode()).digest()[:2], 'big') % 10000)
     genes = parse_refgene(REFGENE)
     gwas = load_gwas(path)
     gs = gene_stats(gwas, genes)
