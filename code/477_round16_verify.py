@@ -112,8 +112,8 @@ def main():
 
     print("\n[A] locked invariants")
     ck(md == mir, "A1 md==mirror byte-identical")
-    ck(aw == 347, "A2 abstract 347", aw)
-    ck(bw == 3998, "A3 body 3998", bw)
+    ck(aw == 344, "A2 abstract 344", aw)
+    ck(bw == 3994, "A3 body 3994", bw)
     ck(sum(nums.values()) == 3776, "A4 numeric multiset n=3776", sum(nums.values()))
     ck("OR 3.00, 95% CI 1.96–4.58" in md, "A5 149b locked OR string")
     ck("carries an OA OR of 3.00" not in md, "A6 old OA-OR mislabel gone")
@@ -164,7 +164,7 @@ def main():
 
     print("\n[E] P1-3 SUBMISSION.md")
     sub = read(SUBM)
-    for label, x in [("body", "3,998 / 4,000"), ("abstract", "347 / 350"),
+    for label, x in [("body", "3,994 / 4,000"), ("abstract", "344 / 350"),
                      ("refs", "1–50"), ("doi", "23400860"),
                      ("figures", "Figure 1–5"), ("suppl", "S1–S24")]:
         ck(x in sub, "E1 " + label + " current")
@@ -176,10 +176,12 @@ def main():
         s = read(p)
         ck("(§6)" not in s, f"F1.{i} cover stale section gone")
         ck("Strengths and limitations (§4)" in s, f"F2.{i} cover current section")
-        ck("F1–F3, F5 and F10 prospective in the register;" in s, f"F3.{i} cover prereg tense")
+        ck("F1–F3, F5 and F10 registered as extensions" in s
+           and "prospective in the register" not in s, f"F3.{i} cover retrospective prereg tense")
     cv = docx_text(COVER_DOCX)
     ck("Strengths and limitations (§4)" in cv and "(§6)" not in cv, "F4 cover docx section")
-    ck("prospective in the register" in cv, "F5 cover docx prereg tense")
+    ck("registered as extensions" in cv and "prospective in the register" not in cv,
+       "F5 cover docx retrospective prereg tense")
     pr = read(PREPRINT)
     ck("10.5281/zenodo.23400860" in pr and "10.5281/zenodo.23400861" not in pr, "F6 preprint DOI")
 

@@ -1,7 +1,7 @@
 {
   "source": "docs/08 IMRaD body",
-  "word_like": 3998,
-  "narrow_144_148": 3766,
+  "word_like": 3994,
+  "narrow_144_148": 3762,
   "delta_dropped_numeric_tokens": 232,
   "limit": 4000,
   "numeric_token_multiset": {
@@ -337,7 +337,7 @@
     "−3.7%": 1,
     "46.0%": 1,
     "(46.0%": 1,
-    "13.5%),": 1,
+    "13.5%);": 1,
     "(p=0.027).": 1,
     "0.9%,": 1,
     "(p=0.61)": 1,

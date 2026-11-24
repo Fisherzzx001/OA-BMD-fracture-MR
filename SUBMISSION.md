@@ -1,11 +1,11 @@
 # Submission package — *Osteoarthritis and Cartilage*
 
 This file tracks what is required to submit the manuscript and what has been prepared.
-Values reflect the current submitted text (after the round-16 remediation).
+Values reflect the current submitted text (after the round-18 remediation).
 
 ## Manuscript compliance (verified by `code/148_oac_compliance.py`)
-- IMRaD body: **3,998 / 4,000 words** OK
-- Abstract: **347 / 350 words** OK
+- IMRaD body: **3,994 / 4,000 words** OK
+- Abstract: **344 / 350 words** OK
 - Highlights: **5 bullets**, each <= 85 characters OK
 - References: Vancouver, continuous 1–50 OK
 - Display items: Figure 1–5; Supplementary figures S1–S24
