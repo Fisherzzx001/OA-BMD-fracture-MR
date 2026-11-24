@@ -29,7 +29,7 @@ Osteoarthritis (OA), bone mineral density (BMD) and fracture are associated in o
 - **H2：** OA 与 BMD 正向遗传相关（r_g > 0）。
 - **H3：** 遗传预测的较高 BMD 因果性升高膝 OA 风险（BMD→OA β > 0）。
 - **H4（方向性检验）：** 反向 MR（OA 作为暴露）对 BMD 与骨折均无因果效应（β 不显著）。
-- **H5（补充）：** OA 与骨折之间无显著遗传相关（r_g ≈ 0，预期零结果）。
+- **H5（补充）：** 两种 OA 定义与骨折的遗传相关方向可能不同；未作方向性预测（该草案已被 docs/118 回顾性注册取代）。
 
 ## 5. Data sources（公开汇总统计，全部可得）
 

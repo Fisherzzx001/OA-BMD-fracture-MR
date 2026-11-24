@@ -5,9 +5,9 @@
   "reported_table": "Table S31 θ_BMD|OA β=-0.223 is NOT changed (numeric-multiset gate n=3776); its causal reading is downgraded in the manuscript to 'direction-consistent but not magnitude-matched, not credibly instrumented'.",
   "supersedes": "NONE — NEW complementary diagnostic for S31; distinct from L8_F2_conditional_F_recomputed.json (hip-shape geometry test).",
   "sources": {
-   "oa_fracture": "C:\\Users\\Administrator\\WorkBuddy\\2026-09-08-22-17-40\\OA_B_PROJECT\\code/output/genetics/harmonised/OA_knee__fracture.csv",
-   "oa_bmd": "C:\\Users\\Administrator\\WorkBuddy\\2026-09-08-22-17-40\\OA_B_PROJECT\\code/output/genetics/harmonised/OA_knee__BMD_total.csv",
-   "csv": "C:\\Users\\Administrator\\WorkBuddy\\2026-09-08-22-17-40\\OA_B_PROJECT\\code/output/genetics/mvmr_oa_fracture_bmd.csv"
+   "oa_fracture": "code/output/genetics/harmonised/OA_knee__fracture.csv",
+   "oa_bmd": "code/output/genetics/harmonised/OA_knee__BMD_total.csv",
+   "csv": "code/output/genetics/mvmr_oa_fracture_bmd.csv"
   },
   "note": "Egger-MVMR intercept p=0.20 remains as reported; it is interpreted as a non-detection, not evidence of no pleiotropy."
  },

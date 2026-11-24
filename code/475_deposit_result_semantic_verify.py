@@ -140,6 +140,11 @@ def main():
        "C4 final JSON hip OR/CI match reported S27")
     ck(f"β=+0.097" in md and "1.068–1.136" in md,
        "C5 manuscript S27 reported values retained")
+    # Round-19 P1-C: machine-readable layer must reject physically invalid R2.
+    for side in ("hip", "knee"):
+        re_, ro_ = fj[side]["R2_exposure"], fj[side]["R2_outcome"]
+        ck(0.0 <= re_ <= 1.0 and 0.0 <= ro_ <= 1.0,
+           f"C6 [{side}] F1 deposit R2 values lie in [0,1]", f"{re_:.4f}/{ro_:.4f}")
 
     # ---------- D. 负向自检（检测器活着） ----------
     print("\n[D. negative self-tests — detectors must FIRE on old states]")

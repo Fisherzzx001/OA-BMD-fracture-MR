@@ -150,10 +150,14 @@ def analyse(name, rows):
     for r in rows:
         p = min(max(r["eaf"], 1e-6), 1 - 1e-6)
         v = 2 * p * (1 - p)
-        r2_e = v * r["beta_e"]**2 / (v * r["beta_e"]**2 + r["se_e"]**2)
-        r2_o = v * r["beta_o"]**2 / (v * r["beta_o"]**2 + r["se_o"]**2)
+        # Standard per-SNP variance explained: v=2p(1-p) on the exposure
+        # (per-SD standardized) scale; summing gives R2 in [0,1].  The old
+        # ratio of signal variance to sampling-error variance was NOT R2
+        # and produced impossible values (>1); round-19 P1-C.
+        r2_e = v * r["beta_e"]**2
+        r2_o = v * r["beta_o"]**2
         r2e.append(r2_e); r2o.append(r2_o)
-        Fs.append(r2_e / (1 - r2_e) * n if n > 1 else float("nan"))
+        Fs.append((r["beta_e"] / r["se_e"])**2)
     r2_exp = sum(r2e); r2_out = sum(r2o)
     steiger = (r2_exp - r2_out) / (r2_exp + r2_out)
     return dict(

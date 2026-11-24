@@ -133,7 +133,11 @@ def main():
     for s in n8_new:
         ck(s in md and s in mirror, f"N8 new wording present: {s[:52]}")
     s35_t = "".join(open(p, encoding="utf-8").read() for p in S35)
-    ck("not an independent replication" in s35_t, "N8: S35 interpretation says not independent replication")
+    # R19 P2-2: tightened to "cohort replication" because instruments are shared;
+    # the non-independence disclosure is strengthened, not removed.
+    ck("not an independent cohort replication" in s35_t or
+       "not an independent replication" in s35_t,
+       "N8: S35 interpretation says not independent replication")
     ck("within-ancestry direction consistency" in s35_t, "N8: S35 within-ancestry direction consistency")
     s14_t = "".join(open(p, encoding="utf-8").read() for p in S14)
     ck("down-weighted as a calibration anchor" in s14_t, "N8: fracture control down-weighted in S14")

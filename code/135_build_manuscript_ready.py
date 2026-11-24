@@ -12,7 +12,7 @@
   Manuscript_Ready/
     01_Manuscript.md            稿件正文（含表 1–4、图注、补充材料清单）
     02_Cover_letter.md          投稿信（占位已清零）
-    Figures/Main/               主图 Figure1–10 + Graphical Abstract
+    Figures/Main/               主图 Figure1–5 + Graphical Abstract
     Figures/Supplementary/      SupplFig S1–S12
     Supplementary/              Table S10/S11 + STROBE-MR checklist
     README.md                   清单与校验说明
@@ -50,10 +50,22 @@ def main():
 
     # ---- 主图 ----
     n_main = 0
+    MAIN_FIG_WHITELIST = {
+        "Figure1_rg_heatmap_13.png", "Figure2_MR_forest.png",
+        "Figure3_causal_network.png", "Figure4_MR_scatter.png",
+        "Figure5_MRlap_overlap_correction.png", "GraphicalAbstract.png"}
     for f in sorted(glob.glob(os.path.join(MAIN_FIG_SRC, "*.png"))):
+        if os.path.basename(f) not in MAIN_FIG_WHITELIST:
+            continue
         shutil.copy2(f, os.path.join(OUT, "Figures", "Main"))
         n_main += 1
-    print(f"[OK] main figures: {n_main} PNG")
+    # Prune stale main-figure files left by earlier incremental builds so the
+    # journal-facing set carries only the six figures referenced by the text.
+    _delivered_main = os.path.join(OUT, "Figures", "Main")
+    for _f in os.listdir(_delivered_main):
+        if _f.endswith(".png") and _f not in MAIN_FIG_WHITELIST:
+            os.remove(os.path.join(_delivered_main, _f))
+    print(f"[OK] main figures: {n_main} PNG (stale pruned)")
 
     # ---- 补充图 ----
     # Candidate revision figures S33–S35 (code/335) are NOT in the submitted
@@ -63,6 +75,12 @@ def main():
     # the response-to-reviewers.
     FIG_EXCLUDE_PREFIX = ("SupplFig33_", "SupplFig34_", "SupplFig35_")
     n_supp = 0
+    # R19 follow-up: SupplFig1–8 live in Figures_v17_Nature/ alongside the main
+    # figures.  The main-figure whitelist must not silently drop them from the
+    # package — route them to Supplementary/ where the figure legends expect S1–S8.
+    for f in sorted(glob.glob(os.path.join(MAIN_FIG_SRC, "SupplFig[1-8]_*.png"))):
+        shutil.copy2(f, os.path.join(OUT, "Figures", "Supplementary"))
+        n_supp += 1
     if os.path.isdir(SUPPL_FIG_SRC):
         for f in sorted(glob.glob(os.path.join(SUPPL_FIG_SRC, "*.png"))):
             if os.path.basename(f).startswith(FIG_EXCLUDE_PREFIX):
@@ -138,7 +156,7 @@ def main():
     # ---- README ----
     readme = f"""# Manuscript package — ready for submission
 
-**Title.** Genetically higher BMD raises knee osteoarthritis risk yet protects against fracture on pleiotropy-robust evidence
+**Title.** Genetically higher BMD is associated with higher knee-osteoarthritis risk yet lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence
 
 **Target journal.** *Osteoarthritis and Cartilage* (full-length original article)
 
@@ -155,12 +173,12 @@ The independent OSF preregistration is **<https://doi.org/10.17605/OSF.IO/CSMP7>
 | `02_Cover_letter.md` | Cover letter (no placeholders) |
 | `Figures/Main/` | Figure 1–5 and Graphical Abstract ({n_main_files} files) |
 | `Figures/Supplementary/` | Supplementary Figures S1–S24 ({n_supp_files} files, PNG/PDF/TIF) |
-| `Supplementary/` | Independent supplementary tables S8–S9, S12–S17, S25–S32; Table S10 (MVMR grid); Table S11 (SOS predictions and falsifying tests); STROBE-MR checklist. Internal audit archives are excluded from the journal-facing set. |
+| `Supplementary/` | Independent supplementary tables S8–S9, S12–S17, S25–S36; Table S10 (MVMR grid); Table S11 (SOS predictions and falsifying tests); STROBE-MR checklist. Internal audit archives are excluded from the journal-facing set. |
 
 ## Verification state at build time
 
 - OAC format gate `code/148_oac_compliance.py` + docx-level `code/336_verify_wordcount_docx.py`: **COMPLIANT**
-  (body 3996/4000 words on the Word-compatible count that INCLUDES numerals; abstract 341/350;
+  (body 3994/4000 words on the Word-compatible count that INCLUDES numerals; abstract 344/350;
    references 50/50; display items 8/8; 5 highlights all ≤85 characters)
   NB: the old letter-start regex under-counted the body by 246 numeric tokens (3984 false value); fixed 2026-11-11.
 - Reported-value integrity `code/149b_verify_reported_values.py`: **SAFE** — no reported β/SE/p/OR/CI changed

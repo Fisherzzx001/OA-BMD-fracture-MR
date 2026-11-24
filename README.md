@@ -1,6 +1,6 @@
 # OA-BMD-fracture-MR
 
-**Genetically higher BMD raises knee osteoarthritis risk yet protects against fracture on pleiotropy-robust evidence**
+**Genetically higher BMD is associated with higher knee-osteoarthritis risk yet lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence**
 
 This repository holds the analysis code and reproduction material for the manuscript submitted to *Osteoarthritis and Cartilage* (`docs/08_投稿稿_OA_BMD_fracture.md`).
 
@@ -15,7 +15,7 @@ This repository holds the analysis code and reproduction material for the manusc
   - Multivariable MR conditioning on adult height (Yengo 2022) — grid n_h ∈ {0,100,300,1,000}, EUR and EUR_noUKB
 - `code/output/` — intermediate outputs (clumping logs, MRlap outputs, the MVMR height-grid CSV).
 - `docs/08_投稿稿_OA_BMD_fracture.md` — the OAC-compliant full-length manuscript (IMRaD body 2,359 words; abstract 207 words; 5 Highlights).
-- `docs/Supplementary/` — supplementary tables S8–S11, the STROBE-MR checklist, and the SOS-theory predictions/falsifying tests.
+- `docs/Supplementary/` — supplementary tables S8–S9, S12–S17, S25–S36, the STROBE-MR checklist, and the SOS-theory predictions/falsifying tests.
 - `Figures/` — high-resolution PNGs for figures S1–S8 and the Graphical Abstract (copied from the figure package at submission time).
 
 ## Reproduce
@@ -36,4 +36,4 @@ Code: MIT (see `LICENSE`). Manuscript text is governed by the publisher. Summary
 
 ## Citation
 
-Zheng Z, Chen S, Huang S, Qian C, Yuan H, Bao H, Jiang Q. Genetically higher BMD raises knee osteoarthritis risk yet protects against fracture on pleiotropy-robust evidence. *Osteoarthritis and Cartilage*. (submitted).
+Zheng Z, Chen S, Huang S, Qian C, Yuan H, Bao H, Jiang Q. Genetically higher BMD is associated with higher knee-osteoarthritis risk yet lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence. *Osteoarthritis and Cartilage*. (submitted).

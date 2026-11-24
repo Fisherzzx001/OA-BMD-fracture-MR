@@ -237,7 +237,9 @@ BODY_NEW = {
     "X1 F1 hits registered falsification rule -> P6 fails": "so P6 fails",
     "P2-3 阳性对照 only partly calibrates": "the control only partly calibrates the pipeline",
     "P2-3 directional pleiotropy flagged": "carries directional pleiotropy",
-    "P2-1 Highlights 因果降调(2/5 sites)": "raises knee-OA risk (2/5 sites) and lowers fracture",
+    # R19 P1-B further qualifies the critical 2/5 as nominal in Highlights;
+    # the causal-downgrade assertion is preserved against the new landed string.
+    "P2-1 Highlights 因果降调(2/5 sites)": "raises knee-OA risk (2/5 nominal) and lowers fracture",
     "P2-4 achieved power 标 post-hoc": "achieved power is computed post-hoc",
 }
 def flat(s):

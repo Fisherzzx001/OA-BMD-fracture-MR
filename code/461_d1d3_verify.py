@@ -58,7 +58,10 @@ OLD = {
     "D2-count": ["the directional pattern is supported across tests",
                  "the pattern is supported among executed tests,"],
 }
-NEW = ["MR effect estimates across 13 phenotypes",
+# R19 P1-E: the Objective claim was corrected from "MR effect estimates across
+# 13 phenotypes" to MR in seven phenotypes.  The old phrase must be absent and
+# the historical provenance is checked from git history in section [A].
+NEW = ["genetic sharing across 13 phenotypes, with MR in seven",
        "a consistency check, not independent evidence for systemic architecture",
        "not independent evidence for systemic architecture (Table S11)",
        "the pattern is supported among executed tests only",
@@ -95,16 +98,28 @@ def main():
         except Exception:
             return None
 
-    pre = git_show("HEAD~1")
-    if pre is None or "causal direction across 13 skeletal phenotypes" not in pre:
-        pre = git_show("HEAD")
-    pre = pre or src
+    pre = git_show("HEAD~1") or git_show("HEAD") or src
+    # R19: search the file's history newest-first for the pre-D3 claim so the
+    # provenance detector stays live before AND after the R19 commit.
     has_old = "causal direction across 13 skeletal phenotypes" in pre
-    # A1 is satisfied either by finding the old phrase in the pre-edit commit,
-    # or (if history was squashed) by the new phrase being present in source.
-    ck(has_old or "MR effect estimates across 13 phenotypes" in src,
-       "A1 pre-edit old phrasing documented (HEAD~1 or new phrase in source)",
-       f"old_in_pre={has_old}")
+    try:
+        commits = subprocess.check_output(
+            ["git", "rev-list", "HEAD", "--", "docs/08_投稿稿_OA_BMD_fracture.md"],
+            cwd=ROOT, stderr=subprocess.DEVNULL).decode().split()
+        for c in commits:
+            blob = git_show(c)
+            if blob and "causal direction across 13 skeletal phenotypes" in blob:
+                has_old = True
+                pre = blob
+                break
+    except Exception:
+        pass
+    ck(has_old,
+       "A1 pre-edit D3 claim documented in git history (not vacuously current)",
+       f"old_in_history={has_old}")
+    ck("causal direction across 13 skeletal phenotypes" not in src and
+       "MR effect estimates across 13 phenotypes" not in src,
+       "A1b both old D3 claim variants absent in current source")
     ck("9/10" in pre or "9/10" in src, "A2 framework/statistical 9/10 present in record")
     ck("F6: Q=6.92" in pre or "F6: Q=6.92" in src, "A3 F6 homogeneity statistic present in record")
 
@@ -128,7 +143,8 @@ def main():
         t = docx_text(p)
         nm = os.path.basename(p)
         ck(hits(t) == [], f"D2 old phrasings absent in {nm}", str(hits(t)))
-        ck("MR effect estimates across 13 phenotypes" in t, f"D3 D3 wording in {nm}")
+        ck("genetic sharing across 13 phenotypes, with MR in seven" in t,
+           f"D3 corrected Objective wording in {nm}")
         ck("among executed tests only" in t, f"D4 D2 wording in {nm}")
         ck("observed-versus-corrected difference" in t, f"D5 stats kept in {nm}")
 

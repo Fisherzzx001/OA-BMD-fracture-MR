@@ -223,8 +223,13 @@ _n_treasure = refnum("Sobue Y")
 record("D. 理论段定位", "P3: TREASURE 试验被引且结论提及",
        "TREASURE" in t and _n_treasure is not None and f"[{_n_treasure}]" in t,
        "" if _n_treasure is not None else "Sobue Y (TREASURE) 不在文献表中")
+# R19 word-neutral compression: "DXA areal BMD as a measurement artefact" became
+# "DXA BMD as an artefact".  Semantic test still requires BOTH the artefact claim
+# (tied to DXA/strontium) AND the cardiovascular restriction; deleting either
+# half still fails.
 record("D. 理论段定位", "P4: 锶 DXA 伪影 + 心血管限制已在结论交代",
-       "measurement artefact" in t and "cardiovascular risk" in t, "")
+       "strontium" in t and "DXA BMD" in t and "artefact" in t and
+       "cardiovascular risk" in t, "")
 record("D. 理论段定位", "P1: GWAS 访问日期已写入 Data availability",
        "accessed on 17 July 2026" in t, "")
 record("D. 理论段定位", "R3-3: [7-8] 引用堆叠已拆为 [7, 8]",

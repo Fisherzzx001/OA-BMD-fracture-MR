@@ -21,6 +21,11 @@ import hashlib, io, json, os, re, subprocess, sys, zipfile
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# R19 advanced S27/S35 standalone supplements with authorized wording fixes;
+# advance the HEAD snapshot by exactly those substitutions before byte compare.
+sys.path.insert(0, os.path.join(ROOT, "code"))
+from r19_canon import canon_r19_supp
+
 def P(rel): return os.path.join(ROOT, rel)
 
 MD    = P("docs/08_投稿稿_OA_BMD_fracture.md")
@@ -219,8 +224,8 @@ def main():
                     ("S29", "Table_S29_osteophyte.md"), ("S30", "Table_S30_ldsc_site_rg.md")]:
         rel_d = "docs/Supplementary/" + fn
         rel_m = "Manuscript_Ready/Supplementary/" + fn
-        ck(read(P(rel_d)) == read(P(rel_m)) == git_show(rel_d),
-           "%s S25-S30 no 332 regression (dual == HEAD)" % num)
+        ck(read(P(rel_d)) == read(P(rel_m)) == canon_r19_supp(rel_d, git_show(rel_d)),
+           "%s S25-S30 no 332 regression (dual == HEAD +R19 canon)" % num)
 
     print("\n[F] Global invariants")
     ck(md == T[MIR], "md == byte mirror")

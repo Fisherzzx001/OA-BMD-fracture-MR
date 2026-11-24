@@ -15,7 +15,9 @@ from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, 
 from reportlab.lib.enums import TA_LEFT
 
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "docs", "Supplementary")
-os.makedirs(OUT_DIR, exist_ok=True)
+OUT_DIR2 = os.path.join(os.path.dirname(__file__), "..", "Manuscript_Ready", "Supplementary")
+for _d in (OUT_DIR, OUT_DIR2):
+    os.makedirs(_d, exist_ok=True)
 
 STUDY = ("Genetically higher BMD is associated with higher knee-osteoarthritis risk yet "
          "lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence")
@@ -110,9 +112,10 @@ foot = doc.add_paragraph()
 fr = foot.add_run(FOOTER)
 fr.italic = True
 
-docx_path = os.path.join(OUT_DIR, "STROBE-MR_checklist.docx")
-doc.save(docx_path)
-print("WROTE", docx_path)
+for _out in (OUT_DIR, OUT_DIR2):
+    docx_path = os.path.join(_out, "STROBE-MR_checklist.docx")
+    doc.save(docx_path)
+    print("WROTE", docx_path)
 
 # ---------------- PDF ----------------
 styles = getSampleStyleSheet()
@@ -122,6 +125,7 @@ title_style = ParagraphStyle("title", parent=styles["Title"], fontSize=15)
 sub_style = ParagraphStyle("sub", parent=styles["Normal"], fontSize=9.5, leading=12)
 
 pdf_path = os.path.join(OUT_DIR, "STROBE-MR_checklist.pdf")
+_pdf2 = os.path.join(OUT_DIR2, "STROBE-MR_checklist.pdf")
 pdf = SimpleDocTemplate(pdf_path, pagesize=A4,
                         leftMargin=15*mm, rightMargin=15*mm, topMargin=15*mm, bottomMargin=15*mm)
 elems = []
@@ -152,7 +156,9 @@ elems.append(pt)
 elems.append(Spacer(1, 8))
 elems.append(Paragraph("<i>" + FOOTER + "</i>", sub_style))
 pdf.build(elems)
-print("WROTE", pdf_path)
+import shutil as _sh
+_sh.copy2(pdf_path, _pdf2)
+print("WROTE", pdf_path, "and", _pdf2)
 
 # ---------------- MARKDOWN (single source of truth alongside the ITEMS list) ----------------
 md_path = os.path.join(OUT_DIR, "STROBE-MR_checklist.md")
@@ -171,6 +177,8 @@ lines = [
 for num, item, status, loc in ITEMS:
     lines.append("| %d | %s | %s | %s |" % (num, item, status, loc))
 lines += ["", "**" + FOOTER + "**", ""]
-io.open(md_path, "w", encoding="utf-8").write("\n".join(lines))
-print("WROTE", md_path)
+for _out in (OUT_DIR, OUT_DIR2):
+    _p = os.path.join(_out, "STROBE-MR_checklist.md")
+    io.open(_p, "w", encoding="utf-8").write("\n".join(lines))
+    print("WROTE", _p)
 
