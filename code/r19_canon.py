@@ -46,8 +46,22 @@ R19_CANON = [
 
 
 def canon_r19(text):
-    """Advance a PRE-remediation snapshot to the R19 landing state."""
+    """Advance a PRE-remediation snapshot to the R19 landing state.
+
+    Idempotence guard is directional: when `old` is a prefix/substring of
+    `new` (e.g. "... total-body BMD" -> "... total-body BMD in primary MR"),
+    the landed state still contains `old`.  Drive by the NEW marker first so
+    re-applying after the commit cannot append the suffix twice.
+    """
     for old, new in R19_CANON:
+        # Case 1: old is a substring of new (e.g. "... total-body BMD" ->
+        # "... total-body BMD in primary MR").  The landed text still carries
+        # old, so the NEW marker must drive the idempotence guard.
+        if new != old and new.count(old) > 0 and new in text:
+            continue
+        # Case 2: new is a substring of old (e.g. "the reverse estimates..."
+        # -> "reverse estimates...").  Pre-state always carries new, so only
+        # the OLD marker can drive; replacement removes old, hence idempotent.
         if old in text:
             text = text.replace(old, new)
     return text
