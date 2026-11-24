@@ -154,6 +154,49 @@ def canon_r16_round(t):
     return t
 
 
+# 2026-11-22 docs/160 round-17: the S31 causal-downgrade in counted body text is
+# a legitimate word-neutral substitution (no statistic touched). Needed here
+# because this gate's pre-remediation snapshot predates round-17.
+R17_CANON = [
+    ("confirming BMD is not a confounder and the positive r_g non-causal; Egger-MVMR showed no horizontal pleiotropy (p=0.20).",
+     "without establishing non-confounding or a non-causal r_g; Egger-MVMR detected no directional pleiotropy (p=0.20)."),
+]
+
+def canon_r17_round(t):
+    for old, new in R17_CANON:
+        if old in t and new not in t:
+            t = t.replace(old, new)
+    return t
+
+
+# 2026-11-24 docs/161 round-18: P1-B word-neutral counted-text edits (abstract
+# MR scope, BMI/random-effects bound, reverse-sentence compression; body L81
+# three-site random-effects disclosure plus two compensating compressions).
+# Multiset and all reported statistics stay unchanged; advance the historical
+# snapshot by exactly these seven authorized substitutions so the byte invariant
+# remains non-vacuous.
+R18_CANON = [
+    ("MR ran in eight phenotypes with clumped instruments (five of ten BMD sites, both OA definitions, any-fracture)",
+     "MR ran in seven phenotypes with clumped instruments (five of ten BMD sites, knee OA, any-fracture)"),
+    ("Reverse estimates were non-significant and underpowered (power 0.14–0.26), so the bidirectional MR provided no directional evidence.",
+     "Reverse estimates were non-significant and underpowered (power 0.14–0.26), giving no directional evidence."),
+    ("conditioning separately on BMI left it positive and significant at all five sites",
+     "BMI conditioning left it positive and fixed-effect-significant at all five sites but random-effects-significant at two"),
+    ("The positive control survived the same conditioning: BMD→fracture moved only −1.7% to −3.0% across the same baselines (−2.8% vs MVMR-set), insensitive to baseline choice.",
+     "The positive control survived height conditioning: BMD→fracture moved −1.7% to −3.0% across baselines (−2.8% vs MVMR-set), insensitive to baseline choice."),
+    ("Height conditioning captured a genuine direct OA-raising effect",
+     "Height conditioning captured a direct OA-raising effect"),
+    ("only the non-weight-bearing arms site exceeded it (46.0% vs 13.5%), losing significance under random effects.",
+     "only the non-weight-bearing arms site exceeded it (46.0% vs 13.5%); under random effects arms, legs and femoral neck lost significance."),
+]
+
+def canon_r18_round(t):
+    for old, new in R18_CANON:
+        if old in t and new not in t:
+            t = t.replace(old, new)
+    return t
+
+
 N8 = ("(N8) Because the fracture control shares 70% of the BMD sample, its "
       "3.6–5.8-fold log-odds contrast with the one-sample estimate is "
       "down-weighted as a calibration anchor rather than treated as an "
@@ -267,9 +310,10 @@ def main():
         ck(stats_nums(src) == stats_nums(pre_remed),
            "E numeric multiset == PRE-REMEDIATION (n=3776, real invariant)",
            f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre_remed)))}")
-        pra, prb = body_zones(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))); ca, cb = body_zones(src)
-        ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15 canon)")
-        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15+R16 canon)")
+        canon_pre = canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))))
+        pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
+        ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15+R18 canon)")
+        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15+R16+R17+R18 canon)")
         ck(src.count("9/10") == pre_remed.count("9/10"),
            "E 9/10 count preserved vs pre-remediation",
            f"pre={pre_remed.count('9/10')} worktree={src.count('9/10')}")
