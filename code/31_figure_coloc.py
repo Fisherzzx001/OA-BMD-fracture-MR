@@ -27,8 +27,9 @@ OI = {"blue": "#0072B2", "orange": "#E69F00", "vermillion": "#D55E00",
       "grey": "#999999", "black": "#000000", "sky": "#56B4E9"}
 
 GW_Z = 5.45
-MR_BETA_OA = 0.02312
-MR_BETA_FX = -0.33713
+# 与 code/30 及 AUDIT_mr_recomputed.csv 同源（G6 换算后的 log-OR 尺度）
+MR_BETA_OA = 0.07834010438367285
+MR_BETA_FX = -0.3371335670603881
 
 
 def main():

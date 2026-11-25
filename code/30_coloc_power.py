@@ -48,14 +48,19 @@ sys.path.insert(0, ROOT)
 
 GW_Z = 5.45          # p = 5e-8 双侧对应的 |z|
 
-# MR 估计值（取自稿件 Table 3，已由 audit_v20 独立复算验证；此处只读取不改）
+# MR 估计值（取自稿件 Table 2，逐位对齐 AUDIT_mr_recomputed.csv；此处只读取不改）
+# 注意：二分类结局必须用 G6 换算后的 log-OR 尺度 β（K=0.0964, F=3.3882），
+# 因为下面的 SE_o 用的是 case-control log-OR 的解析式；用线性概率尺度的 β 会把
+# 预期 z 低估 3.3882 倍，进而把所需样本量高估 11.5 倍。
 # BMD_total -> OA_knee ; BMD_total -> fracture
 BETA_MR = {
-    # BMD_total -> OA_knee  +0.02312 (SE 0.00369)  [AUDIT_mr_recomputed.csv, audit_v20 verified]
-    # 五部位区间: femoral-neck +0.01709 .. lumbar +0.02791
-    "OA_knee": {"beta": 0.02312, "lo": 0.01709, "hi": 0.02791},
-    # BMD_total -> fracture  -0.33713 (SE 0.02241)
-    "fracture": {"beta": -0.33713, "lo": None, "hi": None},
+    # BMD_total -> OA_knee  +0.078340 (SE 0.012515)
+    # 五部位区间: femoral-neck +0.057905 .. lumbar +0.094575
+    "OA_knee": {"beta": 0.07834010438367285,
+                "lo": 0.05790520253155875,
+                "hi": 0.09457452908649003},
+    # BMD_total -> fracture  -0.337134 (SE 0.022406)
+    "fracture": {"beta": -0.3371335670603881, "lo": None, "hi": None},
 }
 
 N_OA = 1208397
@@ -154,10 +159,13 @@ def main():
       % ((df.z_fx_obs.abs() >= GW_Z).sum(), len(df)))
 
     P("\n--- Interpretation ---")
-    P("Expected per-locus OA z under the MR estimate is O(0.6-1.0), i.e. ~6-9x")
-    P("below genome-wide significance, while the fracture control is O(6).")
+    P("Median expected per-locus OA z under the MR estimate is %.2f (maximum %.2f):"
+      % (df.z_oa_exp.abs().median(), df.z_oa_exp.abs().max()))
+    P("no locus reaches genome-wide significance even in expectation, while the")
+    P("fracture positive control reaches |z| = %.2f at the same instruments."
+      % df.z_fx_exp.abs().max())
     P("coloc.abf resolves H3 vs H4 only when BOTH traits carry strong signals;")
-    P("with z_oa < 1 the posterior is dominated by the prior regardless of data.")
+    P("with median z_oa ~1 the posterior stays prior-dominated regardless of data.")
     P("=> The null coloc result is a POWER statement, not evidence of absence.")
 
     with open(os.path.join(OUT, "coloc_power_report.txt"), "w", encoding="utf-8") as fh:

@@ -88,10 +88,10 @@ MD_OPS = [
     # abstract: -4 words here, +4 words in BMI clause (ABS2) => net 0
     ("ABS1",
      "Reverse estimates were non-significant and underpowered (power 0.14–0.26), so the bidirectional MR provided no directional evidence.",
-     "Reverse estimates were non-significant and underpowered (power 0.14–0.26), giving no directional evidence.", 1),
+     "Reverse estimates were non-significant and underpowered (power 0.14–0.26).", 1),
     ("ABS2",
      "BMI conditioning left it positive and fixed-effect-significant at all five sites (−3.7% to 46.0% attenuation), so 67–91%",
-     "BMI conditioning left it positive and fixed-effect-significant at all five sites but random-effects-significant at two (−3.7% to 46.0% attenuation), so 67–91%", 1),
+     "BMI conditioning left it positive and fixed-effect-significant at all five sites but random-effects-significant at two (−3.8% to 45.9% attenuation), so 67–91%", 1),
     # body L81: -5 words in BODY1/BODY2, +5 words in BODY3 => net 0
     ("BODY1",
      "The positive control survived the same conditioning: BMD→fracture moved only −1.7% to −3.0% across the same baselines (−2.8% vs MVMR-set), insensitive to baseline choice.",
@@ -101,7 +101,7 @@ MD_OPS = [
      "Height conditioning captured a direct OA-raising effect", 1),
     ("BODY3",
      "only the non-weight-bearing arms site exceeded it (46.0% vs 13.5%), losing significance under random effects.",
-     "only the non-weight-bearing arms site exceeded it (46.0% vs 13.5%); under random effects arms, legs and femoral neck lost significance.", 1),
+     "only the non-weight-bearing arms site exceeded it (45.9% vs 13.5%); under random effects arms, legs and femoral neck lost significance.", 1),
     # P1-A residual in the supplementary index (outside word zones)
     ("IDX",
      "- **Table S31.** Multivariable MR of OA_knee and BMD_total on any-fracture, conditioning on BMD: the OA→fracture effect is unchanged after conditioning on BMD, confirming BMD is not a confounder of the null.",

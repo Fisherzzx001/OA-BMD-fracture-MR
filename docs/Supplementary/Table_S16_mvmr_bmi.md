@@ -4,12 +4,12 @@ Primary configuration n_bmi=100 (GIANT–UK Biobank BMI meta-analysis, N≈806,8
 
 | Exposure → Outcome | n_BMD (of primary) | n_BMI used | β_uni (Table 2) | MVMR β_BMD (FE) | Atten. % vs Table 2 | p_BMD (FE) | p_BMD (RE) | θ_BMI | θ_BMI p (FE) | F(BMD) marg. | F(BMI) marg. | Egger int p |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BMD total → OA knee | 30 (of 31) | 62 | +0.078 | +0.069 | 11.9 | 2.6×10⁻⁸ | 6.4×10⁻³ | +0.692 | 2.2×10⁻¹³³ | 22.2 | 102.8 | 0.38 |
-| Femoral-neck BMD → OA knee | 25 (of 25) | 63 | +0.058 | +0.060 | −3.7 | 2.5×10⁻⁴ | 0.05 | +0.685 | 1.7×10⁻¹³⁷ | 13.2 | 112.2 | 0.36 |
-| Lumbar-spine BMD → OA knee | 21 (of 21) | 61 | +0.095 | +0.090 | 5.1 | 1.3×10⁻⁸ | 5.6×10⁻³ | +0.684 | 1.3×10⁻¹³³ | 16.2 | 117.7 | 0.03 |
-| Arms BMD → OA knee | 15 (of 16) | 62 | +0.075 | +0.041 | 46.0 | 7.9×10⁻³ | 0.22 | +0.682 | 3.4×10⁻¹³³ | 16.4 | 125.6 | 0.41 |
+| BMD total → OA knee | 30 (of 31) | 62 | +0.078 | +0.069 | 12.0 | 2.6×10⁻⁸ | 6.4×10⁻³ | +0.692 | 2.2×10⁻¹³³ | 22.2 | 102.8 | 0.38 |
+| Femoral-neck BMD → OA knee | 25 (of 25) | 63 | +0.058 | +0.060 | −3.8 | 2.5×10⁻⁴ | 0.05 | +0.685 | 1.7×10⁻¹³⁷ | 13.2 | 112.2 | 0.36 |
+| Lumbar-spine BMD → OA knee | 21 (of 21) | 61 | +0.095 | +0.090 | 5.2 | 1.3×10⁻⁸ | 5.6×10⁻³ | +0.684 | 1.3×10⁻¹³³ | 16.2 | 117.7 | 0.03 |
+| Arms BMD → OA knee | 15 (of 16) | 62 | +0.075 | +0.041 | 45.9 | 7.9×10⁻³ | 0.22 | +0.682 | 3.4×10⁻¹³³ | 16.4 | 125.6 | 0.41 |
 | Legs BMD → OA knee | 23 (of 24) | 63 | +0.060 | +0.043 | 27.6 | 1.9×10⁻³ | 0.14 | +0.689 | 3.6×10⁻¹³⁶ | 18.5 | 113.2 | 0.27 |
-| **BMD total → fracture (positive control)** | 30 (of 31) | 62 | −0.337 | −0.334 | 0.9 | 1.4×10⁻⁵¹ | 9.0×10⁻²² | −0.026 | 0.61 | 22.2 | 102.8 | 0.12 |
+| **BMD total → fracture (positive control)** | 30 (of 31) | 62 | −0.337 | −0.334 | 1.0 | 1.4×10⁻⁵¹ | 9.0×10⁻²² | −0.026 | 0.61 | 22.2 | 102.8 | 0.12 |
 
 Notes: β per 1 SD on the as-deposited scale. Height and BMI were conditioned in separate analyses (Table S9 vs S16), not jointly. Sensitivity: across the full grid (n_bmi ∈ {100,300,800}) the θ_BMD direction is stable at every site; at n_bmi=800 the BMI instruments over-absorb BMD signal and Fc(BMD) falls to 5.6, so n_bmi=100 is the primary configuration. Directional pleiotropy: the MVMR-Egger intercept is null for total-body, femoral-neck, arms and legs (p=0.27–0.41) and nominal for lumbar-spine (p=0.027); radial-trimmed estimates are direction-concordant with IVW at all six tabulated rows. A femoral-neck→fracture control row (not tabulated) gave θ_BMI=−0.004 (p=0.93) with a non-null Egger intercept (p=2.1×10⁻⁴), mirroring the femoral-neck instrument's known pleiotropy signal in the univariable analysis. The BMI GWAS shares UK Biobank participants with the BMD exposure and the self-reported OA outcome, so this conditioning analysis is read alongside the overlap bound (≤2.6% for BMD→OA) reported in §2.
 

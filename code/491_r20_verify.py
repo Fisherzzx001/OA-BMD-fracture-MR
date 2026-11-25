@@ -74,7 +74,7 @@ def main():
     src = read(MD)
     print("\n[A. counted invariants vs git HEAD]")
     pre = head_blob()
-    ck(nums(src) == nums(pre), "A1 full-text numeric multiset n=3776 unchanged",
+    ck(nums(src) == nums(pre), "A1 full-text numeric multiset n=3790 unchanged vs HEAD",
        f"n={sum(nums(src).values())}")
     ck(src.count("9/10") == pre.count("9/10") == 7, "A2 '9/10' count preserved (7)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)

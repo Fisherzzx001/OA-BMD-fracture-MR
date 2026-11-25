@@ -157,9 +157,12 @@ def main():
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
     ck(len(words(za)) == 344, "B abstract Word-like count 344", str(len(words(za))))
     ck(len(words(zb)) == 3994, "B body Word-like count 3994", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 3776, "B digit multiset n=3776", str(sum(nums(src).values())))
+    ck(sum(nums(src).values()) == 3790, "B digit multiset n=3790 (R21)", str(sum(nums(src).values())))
     ck(nums(src) == nums(head or ""), "B multiset == committed HEAD")
-    ck(nums(src) == nums(pre_md or ""), "B multiset == pre-remediation snapshot (real invariant)")
+    _canon = __import__("sys"); _canon.path.insert(0, os.path.join(ROOT, "code"))
+    from r21_canon import canon_r21
+    ck(nums(src) == nums(canon_r21(pre_md or "")),
+       "B multiset == pre-remediation snapshot + declared R21 canon (real invariant)")
     ck(src == mir, "B mirror byte-identical to source")
     ck(len(re.findall(r"(?m)^\d+\.\s", src)) == 50, "B references 50")
     for s in ["OR 3.00, 95% CI 1.96–4.58", "so P6 fails.", "β=+0.078", "β=+0.097",

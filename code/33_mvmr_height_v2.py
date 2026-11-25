@@ -290,13 +290,14 @@ HN = {("BMD_total", "OA_knee"): "BMD_total__OA_knee.csv",
       ("BMD_femur_neck", "fracture"): "BMD_femur_neck__fracture.csv"}
 
 # 手稿 Table 3/4 的单变量参照值（用于交叉校验）
-REF = {"BMD_total__OA_knee": (0.02312, 0.00369),
-       "BMD_femur_neck__OA_knee": (0.01709, 0.00500),
-       "BMD_lumbar__OA_knee": (0.02791, 0.00483),
-       "BMD_arms__OA_knee": (0.02218, 0.00464),
-       "BMD_leg__OA_knee": (0.01772, 0.00418),
-       "BMD_total__fracture": (-0.33713, 0.02241),
-       "BMD_femur_neck__fracture": (-0.35066, 0.03037)}
+# 逐位对齐 AUDIT_mr_recomputed.csv（G6 换算后的 log-OR 尺度）；旧版为换算前线性概率尺度
+REF = {"BMD_total__OA_knee": (0.0783401, 0.0125149),
+       "BMD_femur_neck__OA_knee": (0.0579052, 0.0169527),
+       "BMD_lumbar__OA_knee": (0.0945745, 0.0163766),
+       "BMD_arms__OA_knee": (0.0751463, 0.0157053),
+       "BMD_leg__OA_knee": (0.0600319, 0.0141770),
+       "BMD_total__fracture": (-0.3371336, 0.0224065),
+       "BMD_femur_neck__fracture": (-0.3506598, 0.0303700)}
 
 
 def analyse(d, meta, tag):

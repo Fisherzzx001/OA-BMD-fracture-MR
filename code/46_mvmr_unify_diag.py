@@ -46,11 +46,12 @@ HN = {"BMD_total": "BMD_total__OA_knee.csv",
       "BMD_arms": "BMD_arms__OA_knee.csv",
       "BMD_leg": "BMD_leg__OA_knee.csv"}
 # 主 MR（Table 3）已报告值，用于校验
-REF = {"BMD_total": (0.02312, 0.00369, 31),
-       "BMD_femur_neck": (0.01709, 0.00500, 25),
-       "BMD_lumbar": (0.02791, 0.00483, 21),
-       "BMD_arms": (0.02218, 0.00464, 16),
-       "BMD_leg": (0.01772, 0.00418, 24)}
+# 逐位对齐 AUDIT_mr_recomputed.csv（G6 换算后的 log-OR 尺度）
+REF = {"BMD_total": (0.0783401, 0.0125149, 31),
+       "BMD_femur_neck": (0.0579052, 0.0169527, 25),
+       "BMD_lumbar": (0.0945745, 0.0163766, 21),
+       "BMD_arms": (0.0751463, 0.0157053, 16),
+       "BMD_leg": (0.0600319, 0.0141770, 24)}
 
 
 def load_munge(fn):

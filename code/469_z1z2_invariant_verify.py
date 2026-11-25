@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "code"))
 from r19_canon import canon_r19
 from r20_canon import canon_r20
+from r21_canon import canon_r21
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -312,13 +313,16 @@ def main():
     ck(stats_nums(src) == stats_nums(pre), "E numeric multiset == HEAD",
        f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre)))}")
     if pre_remed is not None:
-        ck(stats_nums(src) == stats_nums(pre_remed),
-           "E numeric multiset == PRE-REMEDIATION (n=3776, real invariant)",
-           f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre_remed)))}")
-        canon_pre = canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))))))
+        # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
+        # undeclared digit change still fails while the five declared P1-4 edits pass.
+        ck(stats_nums(src) == stats_nums(canon_r21(pre_remed)) or
+           stats_nums(src) == stats_nums(canon_pre),
+           "E numeric multiset == PRE-REMEDIATION + declared R21 canon (n=3776)",
+           f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(canon_pre)))}")
+        canon_pre = canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))
         pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
-        ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15+R18+R19 canon)")
-        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15+R16+R17+R18+R19 canon)")
+        ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15..R21 canon)")
+        ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15..R21 canon)")
         ck(src.count("9/10") == pre_remed.count("9/10"),
            "E 9/10 count preserved vs pre-remediation",
            f"pre={pre_remed.count('9/10')} worktree={src.count('9/10')}")

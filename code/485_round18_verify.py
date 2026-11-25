@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 344/body 3994、multiset n=3776、锁定串、
+  F. 不变量：md==mirror、abstract 344/body 3994、multiset n=3790、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 
@@ -226,6 +226,20 @@ def main():
                     ("S29", "Table_S29_osteophyte.md"), ("S30", "Table_S30_ldsc_site_rg.md")]:
         rel_d = "docs/Supplementary/" + fn
         rel_m = "Manuscript_Ready/Supplementary/" + fn
+        # R21/P1-4: S28 had drifted from docs/08 (it still carried the pre-R20
+        # "both clearly positive" reading) and was resynced to the single source
+        # of truth by code/332, which also refreshes the slice sha.  A byte
+        # comparison against the stale HEAD blob would therefore pin the drift in
+        # place, so S28 is checked semantically instead: dual identity plus the
+        # R21 content present and the stale overclaim absent.
+        if num == "S28":
+            d28 = read(P(rel_d))
+            ck(d28 == read(P(rel_m)) and
+               "random-effects pooled estimate is null" in d28 and
+               "under conditional F<4" in d28 and
+               "both clearly positive" not in d28,
+               "S28 resynced to docs/08 with R21 P1-1 content (dual identical)")
+            continue
         ck(read(P(rel_d)) == read(P(rel_m)) == canon_r19_supp(rel_d, git_show(rel_d)),
            "%s S25-S30 no 332 regression (dual == HEAD +R19 canon)" % num)
 

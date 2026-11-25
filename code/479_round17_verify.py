@@ -5,7 +5,7 @@ code/479_round17_verify.py — 第十七轮整改独立验真（read-only）。
 
 覆盖：
   A. 全文载体：P1-1~P1-4、P2-1/2/3/5/6/7/9 的 old 串零命中 + new 串到位；
-  B. 词数 3994/344（round-18 后）、refs 50、multiset n=3776、149b 锁定串、md=镜像、补表/封面双份一致；
+  B. 词数 3994/344（R21 P1-2 后）、refs 50、multiset n=3790、149b 锁定串、md=镜像、补表/封面双份一致；
   C. docx 四载体语义（补表被剥离属设计，检查锁定串与残留误标）；
   D. code 层：cond.F docstring 正名、seed 无 hash、verdict 数据驱动、S16 表头；
   E. deposit：480 新 JSON 存在、全部真条件 F<10、旧 deposit 未被覆盖；
@@ -113,7 +113,7 @@ def main():
     md=T[MD]
     ck(words(body_zone(md))==3994, "body 3994", str(words(body_zone(md))))
     ck(words(abs_zone(md))==344, "abstract 344", str(words(abs_zone(md))))
-    nums=stats_nums(md); ck(sum(nums.values())==3776, "multiset n=3776", str(sum(nums.values())))
+    nums=stats_nums(md); ck(sum(nums.values())==3790, "multiset n=3790 (R21: +14)", str(sum(nums.values())))
     ck(T[MD]==T[MIR], "MD==MIR byte-identical")
     for a,b,nm in [(S28[0],S28[1],"S28"),(S16[0],S16[1],"S16"),(STMD[0],STMD[1],"STROBE"),(COVER[0],COVER[1],"COVER")]:
         ck(T[a]==T[b], f"{nm} dual copies identical")

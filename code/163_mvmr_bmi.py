@@ -192,13 +192,15 @@ PAIRS = [
 HARM_NAME = m32.HARM_NAME
 
 # Table 2（稿件主表）BMD→结局单变量基线（BMD 仪器专属估计）——与身高校正表 S9 同口径
+# 逐位取自 code/output/genetics/AUDIT_mr_recomputed.csv（G6 换算后的 log-OR 尺度）；
+# 旧版此处仍是换算前的线性概率尺度（0.0231 等），会导致重跑产出 −198% 而非 deposit 的 +11.9%。
 TABLE2_BASELINE = {
-    ("BMD_total", "OA_knee"): 0.0231,
-    ("BMD_femur_neck", "OA_knee"): 0.0171,
-    ("BMD_lumbar", "OA_knee"): 0.0279,
-    ("BMD_arms", "OA_knee"): 0.0222,
-    ("BMD_leg", "OA_knee"): 0.0177,
-    ("BMD_total", "fracture"): -0.3371,
+    ("BMD_total", "OA_knee"): 0.07834010438367285,
+    ("BMD_femur_neck", "OA_knee"): 0.05790520253155875,
+    ("BMD_lumbar", "OA_knee"): 0.09457452908649003,
+    ("BMD_arms", "OA_knee"): 0.07514628742239461,
+    ("BMD_leg", "OA_knee"): 0.06003193086025479,
+    ("BMD_total", "fracture"): -0.3371335670603881,
 }
 
 

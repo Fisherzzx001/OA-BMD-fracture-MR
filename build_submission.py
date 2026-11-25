@@ -113,7 +113,12 @@ def clean(text):
 
 def parse_inline(p, text):
     """Add runs to paragraph p with **bold**, *italic*, `code`."""
-    token_re = re.compile(r"(\*\*.+?\*\*|\*.+?\*|`.+?`)")
+    # R21/P1-3: a lone asterisk used as a corresponding-author marker must NOT
+    # open an italic span (it silently swallowed "Bao*, Jiang*").  Italic now
+    # requires a non-space, non-punctuation character on both sides and no
+    # second asterisk inside the span.
+    token_re = re.compile(
+        r"(\*\*.+?\*\*|(?<![\w*])\*(?![\s,;:.)])([^*\n]{1,300}?)(?<![\s,;:.(])\*|`.+?`)")
     last = 0
     for mt in token_re.finditer(text):
         if mt.start() > last:
