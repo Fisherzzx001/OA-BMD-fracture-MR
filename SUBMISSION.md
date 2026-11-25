@@ -1,14 +1,17 @@
 # Submission package — *Osteoarthritis and Cartilage*
 
 This file tracks what is required to submit the manuscript and what has been prepared.
-Values reflect the current submitted text (after the round-18 remediation).
+Values reflect the current submitted text (after the round-21 remediation).
+
+## Delivery pack — read this before packaging
+The uploadable archive is built by `code/150_build_submission_zip.py` → `Submission_Package_2026-10-17.zip`, assembled from `Manuscript_Ready/` + `submission_package/` + `code/output/genetics/`. `submission_package_v16/` is a stale archive kept for provenance: it still contains the retired `Figure 6`–`Figure 10` numbering and must not be uploaded, and the workspace must not be zipped wholesale. All three package directories are excluded from Git by `.gitignore`, so none is part of the deposit.
 
 ## Manuscript compliance (verified by `code/148_oac_compliance.py`)
 - IMRaD body: **3,994 / 4,000 words** OK
 - Abstract: **344 / 350 words** OK
 - Highlights: **5 bullets**, each <= 85 characters OK
 - References: Vancouver, continuous 1–50 OK
-- Display items: Figure 1–5; Supplementary figures S1–S24
+- Display items: Figure 1–5 + Graphical Abstract; Supplementary figures S1–S24
 
 ## Files ready for upload
 | Item | File | Notes |
@@ -16,10 +19,10 @@ Values reflect the current submitted text (after the round-18 remediation).
 | Manuscript (full text) | `docs/08_投稿稿_OA_BMD_fracture.md` | source of truth; .docx/.pdf rebuilt from it |
 | Cover letter | `docs/cover_letter_OAC.md` | fill corresponding-author email at upload |
 | STROBE-MR checklist | `docs/Supplementary/STROBE-MR_checklist.docx` (or `.pdf`/`.md`) | 20 main items; 2 sub-items N/A (11c, 17b) |
-| Main figures | `Figures/Figure1.png` ... `Figure5.png` (+ `.pdf`) | 5 main figures |
+| Main figures | `Figures/Figure1_rg_heatmap_13`, `Figure2_MR_forest`, `Figure3_causal_network`, `Figure4_MR_scatter`, `Figure5_MRlap_overlap_correction` (`.png` + `.pdf`) | 5 main figures, exact stems |
 | Graphical Abstract | `Figures/GraphicalAbstract.png` (+ `.pdf`) | |
-| Supplementary figures | `Figures_v18_Suppl/SupplFig*.png` and `Figures/SupplFig*.png` | S1–S24; see Data availability for the authoritative deposit |
-| Supplementary tables | `docs/Supplementary/*.md` | S9–S34; mirrored under `Manuscript_Ready/Supplementary/` |
+| Supplementary figures | `Figures_v18_Suppl/SupplFig1`–`SupplFig24` (`.png`, with `.pdf`/`.tif` alongside) | S1–S24; assembled copies in `Manuscript_Ready/Figures/Supplementary/` |
+| Supplementary tables | `docs/Supplementary/Table_S*.md` | S8, S9, S12–S17, S25–S36 (S18–S24 retired); mirrored under `Manuscript_Ready/Supplementary/` |
 | CRediT author contributions | `docs/08` Author contributions table | |
 | Analysis code + outputs | public GitHub repo + Zenodo concept DOI | reproducibility material |
 

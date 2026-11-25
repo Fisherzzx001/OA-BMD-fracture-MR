@@ -2,7 +2,7 @@
 
 **目的**：在期刊投稿前/投稿同时取得**研究优先权时间戳**，防御"网络结构/跨库复杂度比较"等创新点被抢发（抢发风险评估见项目方案 §抢发风险）。
 
-**顺序建议**：OSF 预注册（当天，~30 分钟）→ medRxiv 预印本（1–3 个工作日过审）→ 期刊投稿（*Bone* / *Osteoporosis International*）。
+**顺序建议**：OSF 预注册（当天，~30 分钟）→ medRxiv 预印本（1–3 个工作日过审）→ 期刊投稿（*Osteoarthritis and Cartilage*）。
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|
 | `01_medRxiv_标题页与必填声明.md` | medRxiv 提交表单所需全部文本（标题页、资助、COI、伦理、数据/代码可用性、CRediT 贡献、致谢）。★条目需作者确认 |
 | `02_OSF预注册_PREREG.md` | OSF 预注册全文（假设 H1–H5、数据 accession、分析口径、**偏差披露**）。标注为回溯性预注册，诚实性条款勿删 |
-| 稿件正文 | 使用投稿包 `submission_package_v2/Manuscript.docx`（medRxiv 接受 docx 或 PDF，建议 PDF） |
+| 稿件正文 | 使用投稿包 `submission_package/Manuscript.docx`（medRxiv 接受 docx 或 PDF，建议 PDF；该包由 `build_submission.py` 从 `docs/08` 生成，与期刊稿同一真源） |
 
 ## 操作步骤
 
@@ -35,7 +35,7 @@
 
 ### 第 3 步 · 代码公开（GitHub + Zenodo，★可与预印本同步）
 
-1. 新建 GitHub 仓库，推送 `code/`（01–26 全部脚本）与 `build_figures*.py`；README 用 `code/README.md`；
+1. 新建 GitHub 仓库，推送 `code/`（全部分析、图件与验真脚本）与 `build_figures*.py`；README 用 `code/README.md`；
 2.Zenodo 连接 GitHub 仓库 → release 打 tag（如 `v1.0-submission`）→ 取得代码 DOI；
 3. 把代码 DOI 填入 medRxiv 稿件 Code availability（替换"on request"表述）——**强烈建议**，审稿人与编辑对"代码可得"的权重很高。
 
@@ -44,4 +44,4 @@
 - **回溯性预注册的定位**：`02` 文件已明确声明分析在注册前完成，不删除、不改写该声明；这是诚实做法，且不影响作为优先权与透明度证据的价值。
 - medRxiv 不接受与已发表论文完全重复的内容本包不涉及；预印本与期刊稿可同存。
 - 预印本上线后如需修订，medRxiv 支持 version 2（保留原 DOI，追加版本号）。
-- 若期刊（*Bone*/*Osteoporosis International*/*OAC*）有 preprint 政策疑问：三刊均为 preprint-friendly（Springer Nature 政策允许预印本）。
+- 若期刊（*Osteoarthritis and Cartilage*）有 preprint 政策疑问：OAC 为 preprint-friendly（Elsevier 政策允许预印本）。

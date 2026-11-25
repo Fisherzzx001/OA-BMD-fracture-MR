@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 344/body 3994、multiset n=3790、锁定串、
+  F. 不变量：md==mirror、abstract 344/body 3994、multiset n=3792、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 

@@ -75,6 +75,28 @@ R21_BODY_CANON = [
      "cross-mode pooling is not attempted",
      "The conditional BMD coefficients are therefore non-informative for direction under "
      "conditional F<4 (and not magnitude-precise); cross-mode pooling is not attempted"),
+    # ---- R21 P2 batch (docs/164 P2-1/P2-2/P2-8), all word-neutral --------------
+    # P2-2: "all p>0.24" was written when only the five BMD->OA pairs existed; with
+    # ten pairs the intercept minimum is 0.018.  Scope the claim and pay for it by
+    # tightening the positive-control clause in the same sentence.
+    ("MR-Egger non-significance (all p>0.24) is underpowered for pleiotropy and means "
+     "undetected, not absent; this is contingent on a positive control that itself carries "
+     "directional pleiotropy",
+     "MR-Egger non-significance (BMD→OA intercepts all p>0.24) is underpowered for pleiotropy "
+     "and means undetected, not absent; this is contingent on a positive control carrying "
+     "directional pleiotropy"),
+    # P2-8: "≤0.005 at each" contradicted the GDF5 range quoted later in the same
+    # sentence.  Name the two loci the bound covers and leave GDF5 to its own range.
+    ("PP.H4 ≤0.005 at each; e.g. WNT16", "PP.H4 ≤0.005 at WNT16 and SOX6; e.g. WNT16"),
+    ("one lumbar GDF5 locus reverses this endpoint split", "one lumbar GDF5 locus reverses this split"),
+    ("the same instrument set shares causal variants with bone but not joint",
+     "the same instruments share causal variants with bone but not joint"),
+    # P2-1: the two nominal reverse pairs come from the MRlap sensitivity, not from
+    # the primary MR; say so inside the abstract (paid for by dropping "analysed").
+    ("MRlap moved ten from the null (median 20.5%): two reverse pairs nominal, unconfirmed",
+     "MRlap moved ten from the null (median 20.5%); two reverse pairs nominal there, unconfirmed"),
+    ("raised knee-OA risk directionally at all five analysed sites",
+     "raised knee-OA risk directionally at all five sites"),
 ]
 
 

@@ -49,8 +49,8 @@ def main():
         print(f"   敏感性 {sens}")
         rows.append({"trait": trait, "h2_obs": h2_obs, "K_primary": K0,
                      "h2_liab_primary": main_val,
-                     "h2_liab_min(K=0.08)": h2_liab(h2_obs, 0.08),
-                     "h2_liab_max(K=0.30)": h2_liab(h2_obs, 0.30)})
+                     "h2_liab_atK0.08": h2_liab(h2_obs, 0.08),
+                     "h2_liab_atK0.30": h2_liab(h2_obs, 0.30)})
     out = pd.DataFrame(rows)
     out.to_csv(os.path.join(OUT, "oa_h2_liability.csv"), index=False)
     print(f"\n✅ -> {os.path.join(OUT, 'oa_h2_liability.csv')}")

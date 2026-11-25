@@ -214,6 +214,24 @@ def main():
     ck("difference is significant for 9/10 pairs" not in src,
        "E8 old 'difference significant for 9/10' claim is GONE")
 
+    print("\n[F. R21 oa_h2_liability column naming — direction must match the label]")
+    h2p = P("code/output/genetics/oa_h2_liability.csv")
+    ck(os.path.isfile(h2p), "F0 oa_h2_liability.csv deposited")
+    if os.path.isfile(h2p):
+        rows = [r.split(",") for r in read(h2p).strip().splitlines()]
+        head, body = rows[0], rows[1:]
+        ck("h2_liab_atK0.08" in head and "h2_liab_atK0.30" in head,
+           "F1 K-indexed column names present (label states the K, not a ranking)",
+           ",".join(head))
+        ck(all(("min(" not in h) and ("max(" not in h) for h in head),
+           "F2 no min/max naming survives — h2_liab rises as K falls, so min/max read backwards",
+           ",".join(head))
+        i08, ip, i30 = (head.index("h2_liab_atK0.08"), head.index("h2_liab_primary"),
+                        head.index("h2_liab_atK0.30"))
+        ok = all(float(r[i08]) > float(r[ip]) > float(r[i30]) for r in body)
+        ck(ok, "F3 every row obeys K=0.08 > primary > K=0.30 (direction of the transform)",
+           str([(r[0], r[i08], r[ip], r[i30]) for r in body][:1]))
+
     print("\n" + "=" * 78)
     print(f"TOTAL: {PASS} PASS / {FAIL} FAIL")
     print("VERDICT:", "DEPOSIT SEMANTICS CONSISTENT" if FAIL == 0 else "FAILURES PRESENT")
