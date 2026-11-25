@@ -315,11 +315,10 @@ def main():
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
         # undeclared digit change still fails while the five declared P1-4 edits pass.
-        ck(stats_nums(src) == stats_nums(canon_r21(pre_remed)) or
-           stats_nums(src) == stats_nums(canon_pre),
-           "E numeric multiset == PRE-REMEDIATION + declared R21 canon (n=3776)",
-           f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(canon_pre)))}")
         canon_pre = canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))
+        ck(stats_nums(src) == stats_nums(canon_pre),
+           "E numeric multiset == PRE-REMEDIATION + declared R21 canon (n=3790)",
+           f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(canon_pre)))}")
         pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15..R21 canon)")
         ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15..R21 canon)")
