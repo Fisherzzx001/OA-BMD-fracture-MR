@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # R19 legal counted-zone edits: advance the historical snapshot by exactly the
 # authorized substitutions before byte comparison (code/487 ops; no stats touch).
 from r19_canon import canon_r19
+from r20_canon import canon_r20
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -150,7 +151,7 @@ def main():
     print("\n[G. numeric + word + locked invariants vs HEAD]")
     ck(stats_nums(src) == stats_nums(pre), "G numeric multiset unchanged (n=3776)",
        f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre)))}")
-    pa, pb = body_zones(canon_r19(pre)); ca, cb = body_zones(src)
+    pa, pb = body_zones(canon_r20(canon_r19(pre))); ca, cb = body_zones(src)
     ck(pa == ca, "G abstract zone byte-identical (+R19 canon)")
     ck(pb == cb, "G body count zone byte-identical (+R19 canon)")
     for s in LOCK:

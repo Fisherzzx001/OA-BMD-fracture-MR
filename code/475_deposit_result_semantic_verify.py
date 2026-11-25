@@ -177,6 +177,43 @@ def main():
     ck(pre_fired, "D5 detector FIRES on pre-remediation git snapshot (non-vacuous)",
        f"pre_remed_commit={pre_used}")
 
+    # ---- E. R20 P1-1: MRlap p_difference triangle-bound audit is disclosed ----
+    print("\n[E. R20 MRlap p_floor audit — honest disclosure of an invalid deposit statistic]")
+    audit_path = P("code/output/mrlap_p_floor_audit.json")
+    ck(os.path.isfile(audit_path), "E1 mrlap_p_floor_audit.json deposited")
+    if os.path.isfile(audit_path):
+        aud = json.load(open(audit_path, encoding="utf-8"))
+        ck(aud.get("n_pairs") == 10, "E2 audit covers all 10 pairs")
+        ck(aud.get("n_violations") == 3, "E3 audit records exactly 3 triangle-bound violations")
+        viol = [x for x in aud.get("pairs", []) if x.get("violates")]
+        # independently re-derive the floor from the deposited CSV, do not trust JSON
+        import csv as _csv
+        from statistics import NormalDist as _ND
+        z = _ND()
+        recomputed = 0
+        with open(P("code/output/mrlap_overlap_results.csv"), newline="") as f:
+            for r in _csv.DictReader(f):
+                try:
+                    d = abs(float(r["corrected_effect"]) - float(r["observed_effect"]))
+                    so = float(r["observed_effect_se"]); sc = float(r["corrected_effect_se"])
+                    p = float(r["p_difference"])
+                except (ValueError, KeyError):
+                    continue
+                mn = abs(sc - so)
+                pf = 0.0 if mn <= 0 else 2 * (1 - z.cdf(d / mn))
+                if p < pf:
+                    recomputed += 1
+        ck(recomputed == 3, "E4 independent CSV re-derivation finds 3 violations",
+           f"recomputed={recomputed}")
+        ck(len(viol) == recomputed, "E5 audit JSON matches independent re-derivation")
+    src = read(MD)
+    ck("observed-versus-corrected difference 9/10, p<0.05 unstable" in src,
+       "E6 manuscript downgrades '9/10 difference significant' (counted body)")
+    ck("the observed-versus-corrected difference was nominally significant at 9/10 pairs but unstable under the SE bound" in src,
+       "E7 Figure 5 legend downgrades the difference claim")
+    ck("difference is significant for 9/10 pairs" not in src,
+       "E8 old 'difference significant for 9/10' claim is GONE")
+
     print("\n" + "=" * 78)
     print(f"TOTAL: {PASS} PASS / {FAIL} FAIL")
     print("VERDICT:", "DEPOSIT SEMANTICS CONSISTENT" if FAIL == 0 else "FAILURES PRESENT")

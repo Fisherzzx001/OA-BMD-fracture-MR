@@ -213,6 +213,11 @@ def build():
         s = lines[i].rstrip()
         if s.strip() == "" or s.strip() == "---" or s.strip() == "* * *":
             i += 1; continue
+        # R20 P1-6: the source first line is the bare title (no "# " prefix),
+        # so the "# " guard alone let the body loop write it a second time.
+        # Skip it here; it was already placed as the centred title page line.
+        if i == 0 and s == lines[0]:
+            i += 1; continue
         if s.startswith("# "):
             i += 1; continue  # title already placed
         if s.startswith("## "):

@@ -9,7 +9,7 @@ ops of code/487_r19_remediation.py; Highlights/after-legend ops are outside the
 counted zones and are checked separately by code/488_r19_verify.py.
 
 No reported beta/SE/p/OR/CI is touched; numeric multiset and word counts stay
-at 3776 / 344 / 3994.  Idempotent: safe before and after the R19 commit.
+at 3776 / 344 / 3994 (counted-zone text tokens); the narrow regex that excludes numeric-only tokens yields 3761.  Idempotent: safe before and after the R19 commit.
 """
 
 R19_CANON = [

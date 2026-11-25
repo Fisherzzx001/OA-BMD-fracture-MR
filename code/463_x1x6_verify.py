@@ -94,9 +94,9 @@ NEW = [
 STAT_LOCK = [
     "β=+0.097", "β=+0.078", "OR 1.102, 1.068–1.136",
     "Q=6.92, 4 df, p=0.14, τ²=0",
-    "conditional F below 4 in all but one mode",
+    "conditional F below 4 in most of the modes",
     "F2's decisive arm is unexecuted",
-    "observed-versus-corrected difference p<0.05 for 9/10",
+    "observed-versus-corrected difference 9/10, p<0.05 unstable",
     "MR-PRESSO distortion test was significant for 9/10 pairs",
     'so "9/10" denotes survival among executed tests',
 ]
@@ -163,7 +163,7 @@ def main():
     ck("P6 therefore fails under the registered rule." in src,
        "C2 embedded S27 decision scores P6 failed")
     ck("positive AND ≥ knee" in src, "C3 registered conjunctive criterion restored")
-    ck("observed-versus-corrected difference p<0.05 for 9/10" in src,
+    ck("observed-versus-corrected difference 9/10, p<0.05 unstable" in src,
        "C4 statistical 9/10 not confused with derived prediction")
 
     print("\n[D] X2 conditional MVMR: non-informative everywhere")

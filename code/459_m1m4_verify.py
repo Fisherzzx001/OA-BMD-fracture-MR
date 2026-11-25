@@ -126,8 +126,10 @@ def main():
        "B1 collider caveat still present verbatim in Methods L61")
     ck("height indexes stature not bone width/geometry" in body,
        "B2 stature-not-geometry caveat retained in Results L81")
-    ck("conditional F below 4 in all but one mode" in body,
+    ck("conditional F below 4 in most of the modes" in body,
        "B3 F2 conditional-F<4 non-informativity retained")
+    ck("conditional F below 4 in all but one mode" not in body,
+       "B3-neg pre-R20 F2 phrase gone")
 
     # ---- C. carriers: BAD gone, GOOD landed ----
     for s in BAD_BODY:

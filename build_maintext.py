@@ -117,6 +117,10 @@ def build():
         s = lines[i].rstrip()
         if s.strip() == "" or s.strip() == "---" or s.strip() == "* * *":
             i += 1; continue
+        # R20 P1-6: source line 0 is the bare title (no "# " prefix); skip it
+        # in the body loop because it was already placed as the blind title.
+        if i == 0 and s == lines[0]:
+            i += 1; continue
         if s.startswith("# "):
             i += 1; continue
         if s.startswith("## "):

@@ -67,7 +67,7 @@ NEW = ["genetic sharing across 13 phenotypes, with MR in seven",
        "the pattern is supported among executed tests only",
        "F2's decisive arm is unexecuted; F5/F10 are unexecuted too",
        "three decisive arms are weak"]
-STAT_910 = ["observed-versus-corrected difference p<0.05 for 9/10",
+STAT_910 = ["observed-versus-corrected difference 9/10, p<0.05 unstable",
             "MR-PRESSO distortion test was significant for 9/10 pairs"]
 
 

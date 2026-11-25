@@ -10,11 +10,11 @@ This repository holds the analysis code and reproduction material for the manusc
   - LDSC genetic correlation (`r_g` across 78 phenotype pairs)
   - Two-sample MR (IVW fixed/random, MR-Egger, weighted median, MR-PRESSO, leave-one-out)
   - Sample-overlap correction (MRlap v0.0.3.3)
-  - Effect-scale reconstruction (placeholder N=400,000 → true ≈31,873; ×0.2823)
+  - BMD exposure on deposited per-SD scale (no N-reconstruction applied); OA-outcome log-OR conversion applied
   - Bayesian colocalisation (coloc.abf; WNT16, SOX6, GDF5 + all 31 BMD instrument loci)
   - Multivariable MR conditioning on adult height (Yengo 2022) — grid n_h ∈ {0,100,300,1,000}, EUR and EUR_noUKB
 - `code/output/` — intermediate outputs (clumping logs, MRlap outputs, the MVMR height-grid CSV).
-- `docs/08_投稿稿_OA_BMD_fracture.md` — the OAC-compliant full-length manuscript (IMRaD body 2,359 words; abstract 207 words; 5 Highlights).
+- `docs/08_投稿稿_OA_BMD_fracture.md` — the OAC-compliant full-length manuscript (IMRaD body 3,994 words; abstract 344 words; 5 Highlights).
 - `docs/Supplementary/` — supplementary tables S8–S9, S12–S17, S25–S36, the STROBE-MR checklist, and the SOS-theory predictions/falsifying tests.
 - `Figures/` — high-resolution PNGs for figures S1–S8 and the Graphical Abstract (copied from the figure package at submission time).
 

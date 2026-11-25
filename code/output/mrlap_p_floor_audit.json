@@ -1,0 +1,115 @@
+{
+  "schema": "R20 MRlap p_difference mathematical-validity audit",
+  "purpose": "Deposited MRlap p_difference retained verbatim as provenance; this audit records that a difference p cannot fall below the SE-triangle bound. Three of ten pairs violate it, so the '9/10 significant' claim is downgraded to a qualitative sensitivity reading.",
+  "method": {
+    "inequality": "Var(delta)=SE_c^2+SE_o^2-2*rho*SE_c*SE_o with rho<=1 => SE(delta)>=|SE_c-SE_o| => |z|<=|delta|/|SE_c-SE_o|",
+    "p_floor": "2*(1-Phi(|delta|/|SE_c-SE_o|))",
+    "data_source": "code/output/mrlap_overlap_results.csv"
+  },
+  "pairs": [
+    {
+      "exposure": "BMD_total",
+      "outcome": "fracture",
+      "delta": 0.01865,
+      "se_obs": 0.01172,
+      "se_cor": 0.01373,
+      "p_floor": 0.0,
+      "p_reported": 1.71e-13,
+      "violates": false
+    },
+    {
+      "exposure": "BMD_femur_neck",
+      "outcome": "fracture",
+      "delta": 0.02004,
+      "se_obs": 0.02254,
+      "se_cor": 0.02703,
+      "p_floor": 8.27e-06,
+      "p_reported": 0.000668,
+      "violates": false
+    },
+    {
+      "exposure": "BMD_total",
+      "outcome": "OA_knee",
+      "delta": 0.00431,
+      "se_obs": 0.00634,
+      "se_cor": 0.00744,
+      "p_floor": 8.24e-05,
+      "p_reported": 0.000204,
+      "violates": false
+    },
+    {
+      "exposure": "BMD_femur_neck",
+      "outcome": "OA_knee",
+      "delta": 0.00478,
+      "se_obs": 0.00895,
+      "se_cor": 0.01085,
+      "p_floor": 0.012,
+      "p_reported": 0.0127,
+      "violates": false
+    },
+    {
+      "exposure": "BMD_lumbar",
+      "outcome": "OA_knee",
+      "delta": 0.00727,
+      "se_obs": 0.00827,
+      "se_cor": 0.01035,
+      "p_floor": 0.000457,
+      "p_reported": 2.94e-107,
+      "violates": true
+    },
+    {
+      "exposure": "BMD_arms",
+      "outcome": "OA_knee",
+      "delta": 0.00618,
+      "se_obs": 0.00897,
+      "se_cor": 0.01085,
+      "p_floor": 0.00105,
+      "p_reported": 0.000719,
+      "violates": true
+    },
+    {
+      "exposure": "BMD_leg",
+      "outcome": "OA_knee",
+      "delta": 0.00493,
+      "se_obs": 0.0085,
+      "se_cor": 0.01006,
+      "p_floor": 0.0016,
+      "p_reported": 0.00572,
+      "violates": false
+    },
+    {
+      "exposure": "OA_knee",
+      "outcome": "fracture",
+      "delta": 0.00132,
+      "se_obs": 0.03443,
+      "se_cor": 0.04176,
+      "p_floor": 0.857,
+      "p_reported": 0.895,
+      "violates": false
+    },
+    {
+      "exposure": "OA_knee",
+      "outcome": "BMD_total",
+      "delta": 0.06934,
+      "se_obs": 0.1103,
+      "se_cor": 0.13593,
+      "p_floor": 0.00681,
+      "p_reported": 0.00574,
+      "violates": true
+    },
+    {
+      "exposure": "OA_knee",
+      "outcome": "BMD_femur_neck",
+      "delta": 0.06018,
+      "se_obs": 0.10068,
+      "se_cor": 0.1237,
+      "p_floor": 0.00892,
+      "p_reported": 0.0149,
+      "violates": false
+    }
+  ],
+  "n_pairs": 10,
+  "n_violations": 3,
+  "verdict": "p_difference for 3/10 pairs is mathematically impossible under the SE triangle bound; the difference is read qualitatively as a sensitivity bound, not a formal significance count. No reported primary MR statistic changed.",
+  "remediation": "R20 P1-1; MRlap output CSV retained unchanged as provenance."
+}
