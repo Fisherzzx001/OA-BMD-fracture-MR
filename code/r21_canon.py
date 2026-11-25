@@ -80,17 +80,16 @@ R21_BODY_CANON = [
     # ten pairs the intercept minimum is 0.018.  Scope the claim and pay for it by
     # tightening the positive-control clause in the same sentence.
     ("MR-Egger non-significance (all p>0.24) is underpowered for pleiotropy and means "
-     "undetected, not absent; this is contingent on a positive control that itself carries "
-     "directional pleiotropy",
-     "MR-Egger non-significance (BMD→OA intercepts all p>0.24) is underpowered for pleiotropy "
-     "and means undetected, not absent; this is contingent on a positive control carrying "
-     "directional pleiotropy"),
+     "undetected, not absent",
+     "MR-Egger non-significance (BMD→OA: p>0.24) is underpowered for pleiotropy and means "
+     "undetected, not absent"),
     # P2-8: "≤0.005 at each" contradicted the GDF5 range quoted later in the same
-    # sentence.  Name the two loci the bound covers and leave GDF5 to its own range.
+    # sentence.  Name the two loci the bound covers, leaving GDF5 to its own range;
+    # paid for by dropping "pre-specified" from a threshold already fixed in §2.
     ("PP.H4 ≤0.005 at each; e.g. WNT16", "PP.H4 ≤0.005 at WNT16 and SOX6; e.g. WNT16"),
-    ("one lumbar GDF5 locus reverses this endpoint split", "one lumbar GDF5 locus reverses this split"),
     ("the same instrument set shares causal variants with bone but not joint",
      "the same instruments share causal variants with bone but not joint"),
+    ("we retain the pre-specified 0.8 cut-off and do not count it", "we retain the 0.8 cut-off and do not count it"),
     # P2-1: the two nominal reverse pairs come from the MRlap sensitivity, not from
     # the primary MR; say so inside the abstract (paid for by dropping "analysed").
     ("MRlap moved ten from the null (median 20.5%): two reverse pairs nominal, unconfirmed",

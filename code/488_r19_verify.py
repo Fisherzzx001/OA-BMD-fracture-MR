@@ -178,8 +178,8 @@ def main():
            f"C-{lab} old 13-phenotype MR claim gone")
         ck("under random effects 2/5 nominal, not family-wise confirmed." in t,
            f"C-{lab} abstract 2/5 qualified")
-        ck("two reverse pairs nominal, unconfirmed; none reversed." in t,
-           f"C-{lab} MRlap reverse pairs disclosed in abstract")
+        ck("two reverse pairs nominal there, unconfirmed; none reversed." in t,
+           f"C-{lab} MRlap reverse pairs disclosed in abstract and scoped to the MRlap sensitivity")
         ck("2 of 5 remained significant." not in t and
            "(2/5 sites significant under random-effects IVW)" not in t,
            f"C-{lab} unqualified 2/5 claims gone")
