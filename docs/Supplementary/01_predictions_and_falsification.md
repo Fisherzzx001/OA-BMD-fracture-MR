@@ -107,6 +107,14 @@ register states the analyses were completed before the document was written
 (retrospective format) and P1-P6 are derived post-hoc predictions, so a fixed
 threshold documents the analysis convention, not prospective preregistration.
 
+The same caveat applies to the family-1 Bonferroni itself. The two OA
+definitions are one phenotype measured two ways and correlate at r_g=+0.838
+(Table S15), so treating their 78 pairwise LDSC tests as independent is
+conservative for the tests they share: positive dependence raises the effective
+threshold rather than lowering it, so no rejection reported here depends on the
+independence assumption. The correction is therefore not anti-conservative in
+either direction, and we do not re-partition the family post hoc.
+
 **X4 - overlap denominator is endpoint-dependent (2026-11-17).** The <=2.6%
 figure is the knee-OA overlap upper bound only; self-reported OA and fracture
 use their own (larger) denominators (Table S14, S33 Part A). The main-text
