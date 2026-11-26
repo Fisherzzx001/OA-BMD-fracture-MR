@@ -43,9 +43,6 @@ TABLE_CSVS = [
 
 # Governance / provenance docs (independent OSF preregistration + K-a verification)
 GOVERNANCE_DOCS = [
-    ("docs/118_OSF预注册_OA_BMD_fracture.md", "Governance/OSF_preregistration_OA_BMD_fracture.md"),
-    ("docs/119_K-a核验.md", "Governance/K-a_verification.md"),
-    ("docs/RESULTS_AUTHORITATIVE.md", "Table_Source_Data/RESULTS_AUTHORITATIVE.md"),
 ]
 
 # P0-3: per-SNP instrument tables backing every Table 2 cell (STROBE-MR).
@@ -110,21 +107,18 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
     manifest = (
         f"Submission_Package_2026-10-17\n"
         f"Built: {datetime.datetime.now().isoformat(timespec='seconds')}\n"
-        f"Manuscript main body words: 3963 (OAC cap 4000; code/148 Word-compatible count)\n"
-        f"Abstract words: 339 (OAC cap 350, structured)\n"
+        f"Manuscript main body words: 3987 (OAC cap 4000; Word-compatible count)\n"
+        f"Abstract words: 349 (OAC cap 350, structured)\n"
         f"References: 50 (OAC cap 50)\n"
         f"Display items: Figure 1-5 + Table 1-3 = 8 (OAC cap 8)\n"
-        f"--- data governance (docs/148 P0-2/P0-3) ---\n"
-        f"AUTHORITATIVE MR table: mr_results_corrected.csv (Table 2 truth source)\n"
-        f"AUTHORITATIVE PRESSO table: mr_presso_results_corrected.csv\n"
-        f"EXCLUDED from deposit: mr_results.csv (raw placeholder-N), _backup_pre_G6/*\n"
-        f"Per-SNP harmonised instrument tables delivered: {h} (Table 2 reproduction)\n"
-        f"Reproduce Table 2: python3 code/334_data_level_trust_but_verify.py (18/18)\n"
+        f"--- table source data ---\n"
+        f"AUTHORITATIVE MR table: mr_results_corrected.csv (Table 2 source)\n"
+        f"Result tables and per-SNP harmonised instrument tables are the authoritative inputs to the reported analyses.\n"
+        f"Per-SNP harmonised instrument tables delivered: {h}.\n"
         f"--- SHA256 (first 12) ---\n" + "\n".join(manifest_lines) + "\n"
         f"--- counts ---\n"
         f"Table source CSVs included: {m}\n"
         f"Harmonised per-SNP CSVs included: {h}\n"
-        f"Governance docs included: {g}\n"
         f"Total zip entries: {n+m+h+1}\n"
     )
     zf.writestr("MANIFEST.txt", manifest)

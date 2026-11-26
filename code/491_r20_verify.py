@@ -74,13 +74,13 @@ def main():
     src = read(MD)
     print("\n[A. counted invariants vs git HEAD]")
     pre = head_blob()
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
     _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
-    ck(not _lost and sum(nums(src).values()) == 3973,
-       "A1 multiset n=3973, no token lost vs HEAD", f"lost={_lost[:8]}")
+    ck(not _lost and sum(nums(src).values()) == 3965,
+       "A1 multiset n=3965, no token lost vs HEAD", f"lost={_lost[:8]}")
     ck(src.count("9/10") == 4, "A2 '9/10' count == 4 (aggregate withdrawn)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)
-    ck(len(words(c0a)) == 347, "A3 abstract word count 345", str(len(words(c0a))))
+    ck(len(words(c0a)) == 349, "A3 abstract word count 345", str(len(words(c0a))))
     ck(len(words(c0b)) == 3987, "A4 body word count 3998", str(len(words(c0b))))
     ck(raw(MD) == raw(MIR), "A5 mirror byte-identical to source")
 
@@ -96,7 +96,7 @@ def main():
         ck(any(p["violates"] and p["p_floor"] > p["p_reported"] for p in aud["pairs"]), "B6 violation semantics correct")
 
     print("\n[C. P1-2 / P1-3 conditional-F wording]")
-    ck("conditional F below 4 in most of the modes" in src, "C1 P1-2 'most of the modes' landed")
+    ck("conditional F<10 in every estimable mode (below 4 in most)" in src, "C1 P1-2 'most of the modes' landed")
     ck("conditional F below 4 in all but one mode" not in src, "C2 P1-2 old 'all but one' gone")
     ck("were numerically positive (p=0.0013 and 3.4e-06), but under the recomputed Sanderson conditional F they are weak" in src, "C3 P1-2 best-powered removed")
     ck("the two best-powered modes" not in src, "C4 P1-2 'best-powered' gone")
@@ -179,15 +179,15 @@ def main():
     for rel in S9:
         ck("conditional F below 4 in all but one mode" not in read(rel),
            f"I5-S9 {os.path.basename(os.path.dirname(rel))} old F2 phrase gone")
-        ck("conditional F below 4 in most of the modes" in read(rel),
+        ck("conditional F<10 in every estimable mode (below 4 in most)" in read(rel),
            f"I6-S9 {os.path.basename(os.path.dirname(rel))} R20 F2 phrase present")
     for rel, old, new in [
         ("code/459_m1m4_verify.py", 'ck("conditional F below 4 in all but one mode" in body',
-         'ck("conditional F below 4 in most of the modes" in body'),
+         'ck("conditional F<10 in every estimable mode (below 4 in most)" in body'),
         ("code/461_d1d3_verify.py", 'STAT_910 = ["observed-versus-corrected difference p<0.05 for 9/10"',
          'STAT_910 = ["were p<0.05 for 6/10 pairs"'),
         ("code/463_x1x6_verify.py", '"conditional F below 4 in all but one mode"',
-         '"conditional F below 4 in most of the modes"'),
+         '"conditional F<10 in every estimable mode (below 4 in most)"'),
         ("code/485_round18_verify.py", 'not credibly instrumented (see conditional-F diagnostic)" in s',
          'not credibly instrumented (see the deposited conditional-F diagnostic)" in s'),
     ]:

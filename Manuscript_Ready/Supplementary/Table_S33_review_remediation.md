@@ -1,6 +1,6 @@
-# Supplementary Table S33. Section-2 review remediation audit
+# Supplementary Table S33. Overlap, ancestry and instrument-attrition sensitivity analyses
 
-Companion numeric record for the P1-2/3/4 and P2-2 remediations. All values are
+Companion numeric record for the overlap-denominator, ancestry-sensitivity, bootstrap-uncertainty and instrument-attrition analyses. All values are
 recomputed by read-only scripts `code/346`, `code/347` and `code/348` from
 first-party artefacts; no reported beta, SE, p-value or odds ratio is altered.
 
@@ -40,7 +40,7 @@ Under ~70% sharing of the BMD sample the BMD→fracture control is not a strictl
 two-sample comparison. MRlap moves the control toward GEFOS, so residual
 shortfall is not inflated by overlap; the reported primary OR remains 1.40/1.42.
 
-## Part C — Ancestry mismatch: EUR-only replication (P1-3)
+## Part C — Ancestry mismatch: EUR-only replication
 
 A EUR-only subset of the *same* multi-ancestry knee-OA GWAS (GCST90566800) is not
 publicly reconstructible: the file has per-SNP NCASES/NCONTROLS heterogeneity and
@@ -66,7 +66,7 @@ the stratification limitation stands. Liability h² sensitivity: OA_knee
 h²_liab=0.106 at K=0.096 (GWAS case-fraction) vs 0.094 at K=0.12 (population
 prevalence). Reproduce: `python3 code/347_p1p3_ancestry_ldsc_sensitivity.py --apply`.
 
-## Part D — Reverse-MR instrument-set attrition and Egger flip (P2-2)
+## Part D — Reverse-MR instrument-set attrition and Egger flip
 
 OA_knee→BMD_total: the pre-reconstruction fit (placeholder N=400,000 scale,
 before the knee-OA log-odds rescaling) used 79 harmonised instruments with a

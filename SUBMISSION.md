@@ -1,14 +1,14 @@
 # Submission package — *Osteoarthritis and Cartilage*
 
 This file tracks what is required to submit the manuscript and what has been prepared.
-Values reflect the current submitted text (after the round-21 remediation).
+Values reflect the current submitted text.
 
 ## Delivery pack — read this before packaging
 The uploadable archive is built by `code/150_build_submission_zip.py` → `Submission_Package_2026-10-17.zip`, assembled from `Manuscript_Ready/` + `submission_package/` + `code/output/genetics/`. `submission_package_v16/` is a stale archive kept for provenance: it still contains the retired `Figure 6`–`Figure 10` numbering and must not be uploaded, and the workspace must not be zipped wholesale. All three package directories are excluded from Git by `.gitignore`, so none is part of the deposit.
 
 ## Manuscript compliance (verified by `code/148_oac_compliance.py`)
-- IMRaD body: **3,994 / 4,000 words** OK
-- Abstract: **344 / 350 words** OK
+- IMRaD body: **3,987 / 4,000 words** OK
+- Abstract: **349 / 350 words** OK
 - Highlights: **5 bullets**, each <= 85 characters OK
 - References: Vancouver, continuous 1–50 OK
 - Display items: Figure 1–5 + Graphical Abstract; Supplementary figures S1–S24

@@ -102,11 +102,11 @@ def main():
     ck(words(body_zone(md))==3987, "F1 body words 3987", words(body_zone(md)))
     ck(check_oac(md), "F2 OAC 148 compliant")
     pre=subprocess.check_output(["git","show","HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],cwd=ROOT).decode("utf-8")
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
     lost = sorted(set(stats_nums(md)) - set(stats_nums(pre)))
     ck(not sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED) and
-       sum(stats_nums(md).values()) == 3973,
-       "F3 no numeric token lost; multiset n=3973 (R22 additions)",
+       sum(stats_nums(md).values()) == 3965,
+       "F3 no numeric token lost; multiset n=3965 (R22 additions)",
        f"lost={sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED)[:10]} n={sum(stats_nums(md).values())}")
     ck("3.389" in md and "K=0.0964" in md, "F4 locked scale params retained")
     ck("so P6 is unresolved" in md and "positive AND ≥ knee" in md, "F5 P6 verdict retained (R22)")

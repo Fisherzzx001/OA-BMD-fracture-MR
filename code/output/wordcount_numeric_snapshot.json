@@ -1,8 +1,8 @@
 {
   "source": "docs/08 IMRaD body",
   "word_like": 3987,
-  "narrow_144_148": 3746,
-  "delta_dropped_numeric_tokens": 241,
+  "narrow_144_148": 3747,
+  "delta_dropped_numeric_tokens": 240,
   "limit": 4000,
   "numeric_token_multiset": {
     "1.": 1,
@@ -79,7 +79,7 @@
     "[16])": 1,
     "S12);": 1,
     "family-2": 2,
-    "S37),": 1,
+    "S37);": 1,
     "16–31": 1,
     "69": 4,
     "47": 1,
@@ -460,6 +460,7 @@
     "(≤2.6%": 1,
     "S14)": 1,
     "P1–P6": 1,
+    "F<10": 1,
     "S28,": 1,
     "0.090–0.105;": 1,
     "1.025–1.135,": 1,

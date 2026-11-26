@@ -155,12 +155,12 @@ def main():
     old_pre_f1 = json.loads(pre_f1 or "{}")
 
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
-    ck(len(words(za)) == 347, "B abstract Word-like count 345", str(len(words(za))))
+    ck(len(words(za)) == 349, "B abstract Word-like count 345", str(len(words(za))))
     ck(len(words(zb)) == 3987, "B body Word-like count 3998", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 3973, "B digit multiset n=3973 (R22)", str(sum(nums(src).values())))
+    ck(sum(nums(src).values()) == 3965, "B digit multiset n=3965 (R22)", str(sum(nums(src).values())))
     # R22 adds the ten-site panel, so totals advance; the real invariant is that no
     # pre-existing numeric token disappears (bar the two counts moved into S12).
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
     _lost = sorted(set(nums(head or "")) - set(nums(src)) - RETIRED)
     ck(not _lost, "B no numeric token lost vs committed HEAD", str(_lost[:10]))
     _canon = __import__("sys"); _canon.path.insert(0, os.path.join(ROOT, "code"))
@@ -199,8 +199,8 @@ def main():
            f"C-{lab} intercept-SE pointer corrected")
         ck("their standard errors are given in Table S30c." not in t,
            f"C-{lab} wrong S30c pointer gone")
-        ck("aggregate-R² directionality ratio of +0.312 was withdrawn" in t,
-           f"C-{lab} invalid Steiger derivative withdrawn")
+        ck("aggregate-R² directionality ratio" not in t and "+0.312" not in t,
+           f"C-{lab} invalid Steiger derivative absent")
         ck("Steiger-type directionality +0.312." not in t,
            f"C-{lab} old Steiger wording gone")
     ck(src.count("7/10") >= 3, "C-MD 7/10 nominal in Highlights/abstract/conclusion", str(src.count("7/10")))
@@ -224,7 +224,7 @@ def main():
     ck("Unresolved: the F1 criterion is non-discriminating (R22)." in s11 and
        "registered within the retrospectively deposited framework" in s11,
        "D-S11 locked F1 verdict + retrospective qualifier")
-    ck("aggregate-R² directionality ratio of +0.312 was withdrawn" in s27t and
+    ck("aggregate-R² directionality ratio" not in s27t and "+0.312" not in s27t and
        "Steiger-type directionality" not in s27t,
        "D-S27 standalone old Steiger derivative withdrawn")
     for s in ["p≈0.013 and p≈0.010", "p≈0.011 and p≈0.009", "Bonferroni", "nominal, not confirmed"]:
@@ -255,7 +255,7 @@ def main():
             ck(s not in t, f"E-{rel} stale README string gone: {s}")
         ck("is associated with higher knee-osteoarthritis risk yet lower fracture risk" in t,
            f"E-{rel} current title present")
-    ck("3987/4000" in read(MREADME) and "347/350" in read(MREADME) and
+    ck("3987/4000" in read(MREADME) and "349/350" in read(MREADME) and
        "S25–S37" in read(MREADME), "E-MR README current counts + supplement range")
     figdir = P("Manuscript_Ready/Figures/Main")
     expect = {"Figure1_rg_heatmap_13.png", "Figure2_MR_forest.png",

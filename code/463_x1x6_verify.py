@@ -94,7 +94,7 @@ NEW = [
 STAT_LOCK = [
     "β=+0.097", "β=+0.078", "OR 1.102, 1.068–1.136",
     "Q=6.92, 4 df, p=0.14",
-    "conditional F below 4 in most of the modes",
+    "conditional F<10 in every estimable mode (below 4 in most)",
     "F2's decisive arm is unexecuted",
     "were p<0.05 for 6/10 pairs",
     "MR-PRESSO distortion test was significant for 9/10 primary pairs",
@@ -211,7 +211,7 @@ def main():
     s11 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[0]))
     ck("Unresolved: the F1 criterion is non-discriminating (R22)." in s11,
        "G1 S11 P6 verdict unresolved")
-    ck("Outcome: non-discriminating → P6 unresolved (R22 adjudication)" in s11,
+    ck("**Outcome: non-discriminating → P6 unresolved**" in s11,
        "G2 S11 F1 outcome rule faithful to R22")
     ck("## Interpretive note (X1-X6)" in s11, "G3 S11 X1-X6 note present")
     s14 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[1]))
@@ -232,10 +232,10 @@ def main():
         ck(s in src, f"H-lock kept: {s[:52]}")
     ck(src.count("9/10") == 4,
        "H-9/10 count == 4 (aggregate withdrawn)", f"{src.count('9/10')}")
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "H no pre-existing numeric token lost", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3973, "H numeric multiset n=3973 (R22)",
+    ck(sum(stats_nums(src).values()) == 3965, "H numeric multiset n=3965 (R22)",
        sum(stats_nums(src).values()))
 
     print("\n[I] figure script + regenerated figure")

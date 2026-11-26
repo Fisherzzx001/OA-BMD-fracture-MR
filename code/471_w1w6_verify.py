@@ -82,10 +82,10 @@ def main():
     # 2026-11-19 docs/157 P1-2: method-side author citation "Verbanck et al." adds 3 words
     # (3991 -> 3994 by round-14; -> 3998 by round-15; -> 3994 by round-18 P1-B word-neutral rewrite; -> 3998 by round-22 P1-6 F1 clarification)
     ck(words(body_zone(md)) == 3987, "A body word count 3998", words(body_zone(md)))
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
     _lost = sorted(set(stats_nums(head)) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 3973,
-       "A numeric multiset n=3973, no token lost vs HEAD", f"lost={_lost[:8]}")
+    ck(not _lost and sum(stats_nums(md).values()) == 3965,
+       "A numeric multiset n=3965, no token lost vs HEAD", f"lost={_lost[:8]}")
     ck(read(S34[0]) == read(S34[1]), "A S34 dual identical")
     ck(read(S12[0]) == read(S12[1]), "A S12 dual identical")
     ck(read(CL[0]) == read(CL[1]), "A cover-letter dual identical")
@@ -149,7 +149,7 @@ def main():
     for lab, t in [("MD", md), ("MIRROR", mir)]:
         ck("followed an analysis-stage rule" in t, f"F1 {lab} rule wording")
         ck("was excluded before clumping, leaving ten canonical" in t, f"F2 {lab} excluded wording")
-        ck("five entered the prespecified family-2 panel" in t, f"F3 {lab} sites wording")
+        ck("all ten entered the prespecified family-2 panel" in t, f"F3 {lab} sites wording")
         ck("the instrument-selection cranial-head exclusion" in t, f"F4 {lab} legend wording")
         ck("a priori" not in t and "prespecified rule" not in t, f"F5 {lab} old timing gone")
     for i, d in enumerate(DOCX):

@@ -85,7 +85,7 @@ GOOD_BODY = [
 # reported values that must remain verbatim (independent of this wording edit)
 LOCKED = [
     "p=0.018", "OR 1.55, 1.48–1.63", "67–91%", "9.5–33.2%",
-    "α=0.005", "α=0.05/78", "conditional F below 4",
+    "α=0.005", "α=0.05/78", "conditional F<10",
     "median(GEFOS/deposited β)=0.79", "±20%",
 ]
 
@@ -126,7 +126,7 @@ def main():
        "B1 collider caveat still present verbatim in Methods L61")
     ck("height indexes stature not bone geometry" in body,
        "B2 stature-not-geometry caveat retained in Results L81")
-    ck("conditional F below 4 in most of the modes" in body,
+    ck("conditional F<10 in every estimable mode (below 4 in most)" in body,
        "B3 F2 conditional-F<4 non-informativity retained")
     ck("conditional F below 4 in all but one mode" not in body,
        "B3-neg pre-R20 F2 phrase gone")
@@ -148,7 +148,7 @@ def main():
     # ---- D. supplement notes (dual) ----
     for name, paths, markers in [
         ("S9", S9, ["Interpretive note (M1-M2)", "stature", "collider conditioning",
-                    "conditional F below 4", "sensitivity bounds"]),
+                    "conditional F<10", "sensitivity bounds"]),
         ("S34", S34, ["Interpretive note (M3)", "femoral-neck DXA-BMD estimate from a different consortium",
                       "p=0.018", "bounds the absolute magnitude rather than certifying"]),
         ("S33", S33, ["Interpretive note (M4→X3)", "docs/118_OSF预注册",

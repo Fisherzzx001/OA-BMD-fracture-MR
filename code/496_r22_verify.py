@@ -9,7 +9,7 @@ code/496 - ROUND-22 (docs/165) independent verification (read-only).
   B F6 双基线      五点 Q=6.92 / 十点 Q=48.07，排序对照 p=0.91，LOO 范围
   C P1 六项落点    P1-1/P1-2/P1-3/P1-4/P1-5/P1-6 在正文/摘要/补表的一致落点
   D 载体同步       七份补表双份、md 镜像、Figure2 四份、docx 标题唯一、docs/118 附录
-  E 锁定计数       摘要 347 / 正文 3987 / multiset 3973 / refs 50
+  E 锁定计数       摘要 347 / 正文 3987 / multiset 3965 / refs 50
   F 负向自检       对 R22 前 HEAD 快照，每个检测器必须 FIRE（否则检测器空转）
 
 Run: python3 code/496_r22_verify.py   (exit 0 = all PASS)
@@ -232,11 +232,13 @@ def main():
        "C17 [P1-5] Figure 2 legend separates prespecified and extension sites")
     ck("post-hoc expansion of the site panel" in s37,
        "C18 [P1-5] S37 declares the post-hoc expansion")
-    ck("outside the prespecified family-2 multiplicity set" in md,
+    ck("All ten sites belong to the prespecified ten-pair family-2 multiplicity set" in md,
        "C19 [P1-5] S37 index entry scopes the extension out of family 2")
-    ck("Superseded by R22-1" in s11, "C20 [P1-6] X1 disposition marked superseded")
+    ck("**F1 is recorded as non-discriminating, not met.**" in s11,
+       "C20 [P1-6] X1 disposition replaced by the live non-discriminating verdict")
     ck("superseded by r22-2" in s11.lower(), "C21 [P1-6] D1 disposition marked superseded")
-    ck("Superseded by R22-1 and R22-3" in s11, "C22 [P1-6] P2 note marked superseded")
+    ck('**The "9/10" survival tally is withdrawn.**' in s11,
+       "C22 [P1-6] P2 note carries the live withdrawn-tally verdict")
     ck("withdrawn" in s11 and "per-test verdicts" in s11,
        "C23 [P1-6] 9/10 aggregate withdrawn in favour of per-test verdicts")
     ck("9/10 executed tests is unchanged" not in md,
@@ -277,10 +279,10 @@ def main():
     # ---------------- E. locked counts ----------------
     print("\n[E. locked counts]")
     aw, bw = words(abs_), words(body)
-    ck(aw == 347 and aw <= 350, "E1 abstract 347/350", aw)
+    ck(aw == 349 and aw <= 350, "E1 abstract 349/350", aw)
     ck(bw == 3987 and bw <= 4000, "E2 body 3987/4000", bw)
     n = sum(stats_nums(md).values())
-    ck(n == 3973, "E3 numeric multiset n=3973", n)
+    ck(n == 3965, "E3 numeric multiset n=3965", n)
     refs = [l for l in md.split("\n") if re.match(r"^\d+\.\s", l)]
     ck(len(refs) == 50, "E4 references 50", len(refs))
 

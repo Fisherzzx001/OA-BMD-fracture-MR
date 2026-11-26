@@ -255,7 +255,7 @@ for item, needle in BODY_NEW.items():
 # S8." onward). It is therefore correctly absent from the docx carriers. Scope
 # this assertion to the two markdown carriers only (true source + byte mirror).
 record("Table S33 索引行存在",
-       all(flat("**Table S33.** Section-2 review remediation audit") in flat(v)
+       all(flat("- **Table S33.** Overlap-bias denominators and MRlap positive-control transfer, EUR-only ancestry sensitivity, bootstrap uncertainty for K and scale sensitivity, and reverse-MR instrument-set attrition.") in flat(v)
            for v in (msrc, mirror)),
        detail="md/mirror only; docx strips the supplementary index")
 # 旧强断言串必须消失（四载体）

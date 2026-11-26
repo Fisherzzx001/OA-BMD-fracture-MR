@@ -1,6 +1,6 @@
 <!-- Standalone supplementary table extracted verbatim from
      docs/08_投稿稿_OA_BMD_fracture.md by code/332_extract_inline_supplementary.py.
-     Source slice sha256: 3961d514338a6926954cda573b0560d40e03b431927c1e3cf9e8843795a54f49 . No statistic was rewritten. -->
+     Source slice sha256: 8e15a92c8326c497876ea88cf08cadcf9a3f3cd7941bdf6803d2ab1c10925f46 . No statistic was rewritten. -->
 
 ## Supplementary Table S31. Multivariable MR of OA_knee and BMD_total on any-fracture (conditioning on BMD)
 

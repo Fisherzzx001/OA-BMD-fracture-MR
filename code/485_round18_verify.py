@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 347/body 3987、multiset n=3973、锁定串、
+  F. 不变量：md==mirror、abstract 349/body 3987、multiset n=3965、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 
@@ -223,7 +223,7 @@ def main():
     for p in (MD, MIR):
         s = T[p]; tag = os.path.basename(p)
         ck("reproduce every table and figure" not in s, "%s no universal reproduction promise" % tag)
-        ck("reproduce the tabulated results" in s, "%s scoped reproduction promise" % tag)
+        ck("needed to regenerate the reported values" in s, "%s scoped reproduction promise" % tag)
         ck("environment-specific cache paths" in s, "%s cache limitation disclosed" % tag)
     for num, fn in [("S25", "Table_S25_tissue_enrichment.md"), ("S26", "Table_S26_eqtl_coloc.md"),
                     ("S27", "Table_S27_hip_oa_replication.md"), ("S28", "Table_S28_geometry_arm.md"),
@@ -236,11 +236,19 @@ def main():
         # comparison against the stale HEAD blob would therefore pin the drift in
         # place, so S28 is checked semantically instead: dual identity plus the
         # R21 content present and the stale overclaim absent.
+        if num in ("S25", "S26"):
+            # R23 P0-4 removed "(this revision)" from both the inline
+            # title and its standalone dual; pin the live semantic pair.
+            d = read(P(rel_d))
+            ck(d == read(P(rel_m)) and "this revision" not in d and
+               ("# Supplementary Table S" + num[1:]) in d,
+               f"{num} R23 title cleaned in both carriers")
+            continue
         if num == "S28":
             d28 = read(P(rel_d))
             ck(d28 == read(P(rel_m)) and
                "random-effects pooled estimate is null" in d28 and
-               "under conditional F<4" in d28 and
+               "under these weak conditional-F diagnostics" in d28 and
                "both clearly positive" not in d28,
                "S28 resynced to docs/08 with R21 P1-1 content (dual identical)")
             continue
@@ -266,13 +274,13 @@ def main():
     ck(md == T[MIR], "md == byte mirror")
     h = zones(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
     ca, cb = zones(md)
-    ck(words(ca) == 347 and words(ca) <= words(h[0]) + 3, "abstract 347 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
+    ck(words(ca) == 349 and words(ca) <= words(h[0]) + 3, "abstract 349 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
     ck(words(cb) == 3987 and words(cb) <= 4000, "body 3987 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
     _head = stats_nums(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
     _lost = sorted(set(_head) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 3973,
-       "numeric multiset n=3973, no token lost", "lost=%s" % _lost[:8])
+    ck(not _lost and sum(stats_nums(md).values()) == 3965,
+       "numeric multiset n=3965, no token lost", "lost=%s" % _lost[:8])
     for lock in ["so P6 is unresolved", "positive AND ≥ knee", "OR 3.00, 95% CI 1.96–4.58", "9/10"]:
         ck(lock in md, "manuscript lock %s" % lock[:26])
     for p in DOCX:

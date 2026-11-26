@@ -152,7 +152,7 @@ def main():
     ck("non-informative for direction" in md and "non-informative for direction" in mirror,
        "N9: main-text conditional F2 non-informative")
     s28_t = "".join(open(p, encoding="utf-8").read() for p in S28)
-    ck("non-informative for direction under conditional F<4" in s28_t,
+    ck("non-informative for direction under these weak conditional-F diagnostics" in s28_t,
        "N9: S28 non-informative under conditional F<4")
     ck("direction-indicative" not in md and "direction-indicative" not in s28_t,
        "N9: old direction-indicative wording gone")

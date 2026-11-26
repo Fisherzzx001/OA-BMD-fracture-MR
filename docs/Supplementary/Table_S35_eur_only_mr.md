@@ -3,7 +3,7 @@
      as an independent file because build_submission strips the inline block from the
      docx. Reproducible via code/run_eur_only_mr.py. No statistic rewritten. -->
 
-## Supplementary Table S35. European-only knee-osteoarthritis MR consistency check of BMD → knee OA (code/run_eur_only_mr.py)
+## Supplementary Table S35. European-only knee-osteoarthritis MR consistency check of BMD → knee OA
 
 **Design.** An ancestry-restricted consistency check of the primary BMD→knee-OA MR. The European-only BMD instruments (Qian et al. 2025) were taken against an independent European-only knee-OA GWAS (FinnGen), harmonised to the reference A1 allele and analysed by inverse-variance-weighted (IVW), MR-Egger and weighted-median MR. This is a within-European sensitivity of the primary effect, not a cross-ancestry replication; no value reported in the main text is altered.
 
