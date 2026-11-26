@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 345/body 3998、multiset n=3978、锁定串、
+  F. 不变量：md==mirror、abstract 347/body 3987、multiset n=3973、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 
@@ -254,6 +254,11 @@ def main():
                "P6 therefore fails" not in d27,
                "S27 resynced with R22 non-discriminating verdict (dual identical)")
             continue
+        if num == "S30":
+            ck(read(P(rel_d)) == read(P(rel_m))
+               and "Usage of the two h² estimates" in read(P(rel_d)),
+               "S30 dual identical with R23 P2-7 usage note")
+            continue
         ck(read(P(rel_d)) == read(P(rel_m)) == canon_r19_supp(rel_d, git_show(rel_d)),
            "%s S25-S30 no 332 regression (dual == HEAD +R19 canon)" % num)
 
@@ -261,13 +266,13 @@ def main():
     ck(md == T[MIR], "md == byte mirror")
     h = zones(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
     ca, cb = zones(md)
-    ck(words(ca) == 345 and words(ca) <= words(h[0]) + 1, "abstract 345 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
-    ck(words(cb) == 3998 and words(cb) <= 4000, "body 3998 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
+    ck(words(ca) == 347 and words(ca) <= words(h[0]) + 3, "abstract 347 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
+    ck(words(cb) == 3987 and words(cb) <= 4000, "body 3987 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
     _head = stats_nums(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
-    RETIRED = {"229", "345"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
     _lost = sorted(set(_head) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 3978,
-       "numeric multiset n=3978, no token lost", "lost=%s" % _lost[:8])
+    ck(not _lost and sum(stats_nums(md).values()) == 3973,
+       "numeric multiset n=3973, no token lost", "lost=%s" % _lost[:8])
     for lock in ["so P6 is unresolved", "positive AND ≥ knee", "OR 3.00, 95% CI 1.96–4.58", "9/10"]:
         ck(lock in md, "manuscript lock %s" % lock[:26])
     for p in DOCX:

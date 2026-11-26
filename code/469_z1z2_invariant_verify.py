@@ -28,6 +28,7 @@ from r19_canon import canon_r19
 from r20_canon import canon_r20
 from r21_canon import canon_r21
 from r22_canon import canon_r22
+from r23_canon import canon_r23
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -271,8 +272,8 @@ def main():
            ("Table S33 Part A" in t),
            f"A-{lab} geometric-mean / 70%-of-BMD / S33-Part-A all present")
     # main-text L55 still carries the correct BMD-referenced 34% statement
-    ck("≤34% on the BMD-referenced basis" in src,
-       "A-MD main-text L55 BMD-referenced bound preserved (no new conflict)")
+    ck("with all three denominators for both endpoints in Table S14" in src,
+       "A-MD main-text L55 symmetric denominator disclosure (no new conflict)")
     for i, d in enumerate(dtexts):
         ck(Z1_OLD not in d and "geometric-mean overlap" not in d,
            f"A-DOCX{i+1} does not carry the embedded S14 note (unchanged)")
@@ -314,21 +315,21 @@ def main():
     # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
     # sentence and into Table S12/S37, where they are reported per site; that is
     # the only declared numeric retirement.
-    RETIRED = {"229", "345"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "E no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3978, "E numeric multiset n=3978 (R22)",
+    ck(sum(stats_nums(src).values()) == 3973, "E numeric multiset n=3973 (R22)",
        sum(stats_nums(src).values()))
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
         # undeclared digit change still fails while the five declared P1-4 edits pass.
-        canon_pre = canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))))))))
-        RETIRED = {"229", "345"}
+        canon_pre = canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))))
+        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
         lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)
         ck(not lost, "E no pre-existing numeric token lost vs pre-remediation",
            f"lost={lost[:12]}")
-        ck(sum(stats_nums(src).values()) == 3978,
-           "E numeric multiset n=3978 (R22 declared additions)",
+        ck(sum(stats_nums(src).values()) == 3973,
+           "E numeric multiset n=3973 (R22 declared additions)",
            sum(stats_nums(src).values()))
         pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15..R21 canon)")

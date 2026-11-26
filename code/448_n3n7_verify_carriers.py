@@ -42,7 +42,7 @@ STROBE = [
 NEW_ALL = [
     ("N4 abstract",              "pleiotropy-robust estimators bound the causal reading"),
     ("N3 posterior rule",        "PP.H4≥0.8 is a posterior rule, not error-rate control"),
-    ("N3 unadjusted p",          "unadjusted exploratory paired Wilcoxon"),
+    ("N3 descriptive count",     "whereas with fracture 9/31 did"),
     ("N4 legs CI",               "legs CI spans zero"),
     ("N4/N5 strengths",          "sign-only estimator agreement with attenuated magnitudes (S17e)"),
     ("N5 PRESSO",                "not robustness against systematic pleiotropy"),

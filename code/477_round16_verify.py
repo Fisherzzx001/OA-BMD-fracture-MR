@@ -112,9 +112,9 @@ def main():
 
     print("\n[A] locked invariants")
     ck(md == mir, "A1 md==mirror byte-identical")
-    ck(aw == 345, "A2 abstract 345", aw)
-    ck(bw == 3998, "A3 body 3998", bw)
-    ck(sum(nums.values()) == 3978, "A4 numeric multiset n=3978 (R22: +181 — ten-site panel, F6, P1-1/P1-3/P1-4/P1-6 values)", sum(nums.values()))
+    ck(aw == 347, "A2 abstract 347", aw)
+    ck(bw == 3987, "A3 body 3987", bw)
+    ck(sum(nums.values()) == 3973, "A4 numeric multiset n=3973 (R22: +181 — ten-site panel, F6, P1-1/P1-3/P1-4/P1-6 values)", sum(nums.values()))
     ck("OR 3.00, 95% CI 1.96–4.58" in md, "A5 149b locked OR string")
     ck("carries an OA OR of 3.00" not in md, "A6 old OA-OR mislabel gone")
     ck("so P6 is unresolved" in md, "A7 P6 verdict kept (R22)")

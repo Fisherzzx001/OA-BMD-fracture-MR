@@ -19,6 +19,7 @@ from r19_canon import canon_r19
 from r20_canon import canon_r20
 from r21_canon import canon_r21
 from r22_canon import canon_r22
+from r23_canon import canon_r23
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -154,12 +155,12 @@ def main():
     # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
     # sentence and into Table S12/S37, where they are reported per site; that is
     # the only declared numeric retirement.
-    RETIRED = {"229", "345"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "G no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3978, "G numeric multiset n=3978 (R22)",
+    ck(sum(stats_nums(src).values()) == 3973, "G numeric multiset n=3973 (R22)",
        sum(stats_nums(src).values()))
-    pa, pb = body_zones(canon_r22(canon_r21(canon_r20(canon_r19(pre))))); ca, cb = body_zones(src)
+    pa, pb = body_zones(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(pre)))))); ca, cb = body_zones(src)
     ck(pa == ca, "G abstract zone byte-identical (+R19..R21 canon)")
     ck(pb == cb, "G body count zone byte-identical (+R19..R21 canon)")
     for s in LOCK:

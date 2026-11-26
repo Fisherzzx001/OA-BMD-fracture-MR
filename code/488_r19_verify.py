@@ -155,12 +155,12 @@ def main():
     old_pre_f1 = json.loads(pre_f1 or "{}")
 
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
-    ck(len(words(za)) == 345, "B abstract Word-like count 345", str(len(words(za))))
-    ck(len(words(zb)) == 3998, "B body Word-like count 3998", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 3978, "B digit multiset n=3978 (R22)", str(sum(nums(src).values())))
+    ck(len(words(za)) == 347, "B abstract Word-like count 345", str(len(words(za))))
+    ck(len(words(zb)) == 3987, "B body Word-like count 3998", str(len(words(zb))))
+    ck(sum(nums(src).values()) == 3973, "B digit multiset n=3973 (R22)", str(sum(nums(src).values())))
     # R22 adds the ten-site panel, so totals advance; the real invariant is that no
     # pre-existing numeric token disappears (bar the two counts moved into S12).
-    RETIRED = {"229", "345"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
     _lost = sorted(set(nums(head or "")) - set(nums(src)) - RETIRED)
     ck(not _lost, "B no numeric token lost vs committed HEAD", str(_lost[:10]))
     _canon = __import__("sys"); _canon.path.insert(0, os.path.join(ROOT, "code"))
@@ -255,7 +255,7 @@ def main():
             ck(s not in t, f"E-{rel} stale README string gone: {s}")
         ck("is associated with higher knee-osteoarthritis risk yet lower fracture risk" in t,
            f"E-{rel} current title present")
-    ck("3998/4000" in read(MREADME) and "345/350" in read(MREADME) and
+    ck("3987/4000" in read(MREADME) and "347/350" in read(MREADME) and
        "S25–S37" in read(MREADME), "E-MR README current counts + supplement range")
     figdir = P("Manuscript_Ready/Figures/Main")
     expect = {"Figure1_rg_heatmap_13.png", "Figure2_MR_forest.png",

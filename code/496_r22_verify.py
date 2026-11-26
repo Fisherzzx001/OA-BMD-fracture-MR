@@ -9,7 +9,7 @@ code/496 - ROUND-22 (docs/165) independent verification (read-only).
   B F6 双基线      五点 Q=6.92 / 十点 Q=48.07，排序对照 p=0.91，LOO 范围
   C P1 六项落点    P1-1/P1-2/P1-3/P1-4/P1-5/P1-6 在正文/摘要/补表的一致落点
   D 载体同步       七份补表双份、md 镜像、Figure2 四份、docx 标题唯一、docs/118 附录
-  E 锁定计数       摘要 345 / 正文 3991 / multiset 3971 / refs 50
+  E 锁定计数       摘要 347 / 正文 3987 / multiset 3973 / refs 50
   F 负向自检       对 R22 前 HEAD 快照，每个检测器必须 FIRE（否则检测器空转）
 
 Run: python3 code/496_r22_verify.py   (exit 0 = all PASS)
@@ -277,10 +277,10 @@ def main():
     # ---------------- E. locked counts ----------------
     print("\n[E. locked counts]")
     aw, bw = words(abs_), words(body)
-    ck(aw == 345 and aw <= 350, "E1 abstract 345/350", aw)
-    ck(bw == 3998 and bw <= 4000, "E2 body 3998/4000", bw)
+    ck(aw == 347 and aw <= 350, "E1 abstract 347/350", aw)
+    ck(bw == 3987 and bw <= 4000, "E2 body 3987/4000", bw)
     n = sum(stats_nums(md).values())
-    ck(n == 3978, "E3 numeric multiset n=3978", n)
+    ck(n == 3973, "E3 numeric multiset n=3973", n)
     refs = [l for l in md.split("\n") if re.match(r"^\d+\.\s", l)]
     ck(len(refs) == 50, "E4 references 50", len(refs))
 

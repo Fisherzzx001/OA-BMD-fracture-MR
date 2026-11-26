@@ -40,7 +40,7 @@ def ck(c,label,extra=""): R.append((bool(c),label,extra))
 def main():
     md=read(MD); mir=read(MIR); dts=[docx_text(d) for d in DOCX]
     # ---------- P0-1 尺度裁定语义分层 ----------
-    p0_new=["The reported BMD-exposure MR estimates were computed on the deposited scale and needed no N-reconstruction.",
+    p0_new=["BMD-exposure MR used the deposited scale; no N-reconstruction was needed.",
             "the OA outcome factor 1/√[K(1−K)] = 3.389 (K=0.0964) is a case-control conversion, not N-reconstruction",
             "The knee-OA outcome supplies log-OR and SE from the GWAS Catalog, already converted, so OA effects carry this case-control log-OR scale."]
     p0_old=["is likewise superseded, confirming true scale","on the as-deposited log-odds scale","required no reconstruction"]
@@ -99,14 +99,14 @@ def main():
     ck("10.17605/OSF.IO/CSMP7" in md, "E7 P2-5 OSF DOI already present (false positive excluded)")
 
     # ---------- invariants ----------
-    ck(words(body_zone(md))==3998, "F1 body words 3998", words(body_zone(md)))
+    ck(words(body_zone(md))==3987, "F1 body words 3987", words(body_zone(md)))
     ck(check_oac(md), "F2 OAC 148 compliant")
     pre=subprocess.check_output(["git","show","HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],cwd=ROOT).decode("utf-8")
-    RETIRED = {"229", "345"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
     lost = sorted(set(stats_nums(md)) - set(stats_nums(pre)))
     ck(not sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED) and
-       sum(stats_nums(md).values()) == 3978,
-       "F3 no numeric token lost; multiset n=3978 (R22 additions)",
+       sum(stats_nums(md).values()) == 3973,
+       "F3 no numeric token lost; multiset n=3973 (R22 additions)",
        f"lost={sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED)[:10]} n={sum(stats_nums(md).values())}")
     ck("3.389" in md and "K=0.0964" in md, "F4 locked scale params retained")
     ck("so P6 is unresolved" in md and "positive AND ≥ knee" in md, "F5 P6 verdict retained (R22)")

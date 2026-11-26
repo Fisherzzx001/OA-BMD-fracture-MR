@@ -95,7 +95,7 @@ t = read(MANU)
 S22_NEW = "PC1 bone-mass/fracture axis orthogonal to PC2 OA axis"
 record("docs/08: S22 正交维度前提（新措辞）", S22_NEW in t)
 record("docs/08: 正交性对单设定点中性（R1-2 修复）",
-       "orthogonality alone is neutral about a single set-point" in t)
+       "this separation alone is neutral about a single set-point" in t)
 record("docs/08: 兼容双耦合模块（R1-2 修复）",
        "consistent also with two coupled modules" in t)
 record("docs/08: 单一设定点判别式 novelty", "single-set-point discriminator" in t)
@@ -107,13 +107,13 @@ print("\n(C) 派生稿同步（镜像 + 两份 docx）")
 m = read(MIRROR)
 record("Manuscript_Ready 镜像: 含新理论串", S22_NEW in m)
 record("Manuscript_Ready 镜像: 含 R1-2 中性串",
-       "orthogonality alone is neutral about a single set-point" in m)
+       "this separation alone is neutral about a single set-point" in m)
 record("Manuscript_Ready 镜像: 含 novelty 串", "single-set-point discriminator" in m)
 for name, path in DOCX.items():
     dt = docx_text(path)
     record(f"{name}: 含新理论串", S22_NEW in dt)
     record(f"{name}: 含 R1-2 中性串",
-           "orthogonality alone is neutral about a single set-point" in dt)
+           "this separation alone is neutral about a single set-point" in dt)
     record(f"{name}: 含 novelty 串", "single-set-point discriminator" in dt)
 
 # ---------- (D) 已报数值零改动 ----------
@@ -232,8 +232,8 @@ carriers = {"md": msrc, "mirror": mirror,
             "Manuscript.docx": docx_text(md_path:=("submission_package/Manuscript.docx")),
             "MainText.docx": docx_text("submission_package/Submission_MainText.docx")}
 BODY_NEW = {
-    "P1-2 并列 34% BMD-referenced 分母": "≤34% on the BMD-referenced basis",
-    "P1-2 保留 8.4%-of-fracture 参照": "≤4.5% of the positive control on the fracture-referenced overlap",
+    "P1-2 并列 34% BMD-referenced 分母": "with all three denominators for both endpoints in Table S14",
+    "P1-2 保留 8.4%-of-fracture 参照": "≤4.5% of the positive control on the endpoint-referenced overlap",
     "P1-3 EUR-only 方向复制指针": "an EUR-only knee-OA GWAS preserves the positive r_g at all five sites",
     "P1-3 EUR-only MR(FinnGen) 复刻指针": "A EUR-only knee-OA MR (FinnGen) confirmed direction at all five sites",
     "P2-6 GDF5 腰椎反例进正文": "one lumbar GDF5 locus reverses this endpoint split",

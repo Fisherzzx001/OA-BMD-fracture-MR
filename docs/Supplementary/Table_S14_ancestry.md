@@ -24,3 +24,20 @@ fracture sample or up to 70% of the BMD sample (Table S33 Part A tabulates all
 three fracture denominators and biases side by side). The main text now says
 "overlap (<=2.6% at knee; S14)" and this note supplies the full denominator set.
 No reported value changes.
+
+
+**R22 P2-1/P2-8 — symmetric denominators and MRlap scale.** The endpoint-referenced
+overlap fraction governs the reported headline bounds for every pair; the
+geometric-mean and exposure-referenced denominators are worst-case diagnostics,
+not alternatives used selectively by endpoint. For BMD→OA_knee (endpoint fraction
+2.6%) the three Burgess bounds are 0.3–0.7%, 1.9–4.1% (geometric mean 16.2%) and
+11.7–25.0% (BMD-referenced 100%); for BMD→OA_selfrep (endpoint fraction 6.9%) they
+are 0.8–1.7%, 3.1–6.6% (geometric mean 26.3%) and 11.7–25.0%; for the two fracture
+pairs they are 3.4–4.5%, 11.8–12.4% and 34–36% (Table S33 Part A). MRlap inputs are
+on its own unstandardised raw-beta scale: its `observed_effect` is 0.29–0.42× the
+primary-table β for the seven BMD-exposure pairs and 1.4–8.8× for the three
+OA-exposure pairs because MRlap re-clumps and prunes at 500 kb. Only relative
+displacement (%) is transported across scales; `observed_effect` must not be read
+as the primary-table estimate (deposit README:
+`code/output/MR_LAP_SCALE_README.md`).
+

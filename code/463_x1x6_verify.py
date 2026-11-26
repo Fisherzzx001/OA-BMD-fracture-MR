@@ -232,10 +232,10 @@ def main():
         ck(s in src, f"H-lock kept: {s[:52]}")
     ck(src.count("9/10") == 4,
        "H-9/10 count == 4 (aggregate withdrawn)", f"{src.count('9/10')}")
-    RETIRED = {"229", "345"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "H no pre-existing numeric token lost", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3978, "H numeric multiset n=3978 (R22)",
+    ck(sum(stats_nums(src).values()) == 3973, "H numeric multiset n=3973 (R22)",
        sum(stats_nums(src).values()))
 
     print("\n[I] figure script + regenerated figure")

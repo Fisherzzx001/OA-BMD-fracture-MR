@@ -74,14 +74,14 @@ def main():
     src = read(MD)
     print("\n[A. counted invariants vs git HEAD]")
     pre = head_blob()
-    RETIRED = {"229", "345"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
     _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
-    ck(not _lost and sum(nums(src).values()) == 3978,
-       "A1 multiset n=3978, no token lost vs HEAD", f"lost={_lost[:8]}")
+    ck(not _lost and sum(nums(src).values()) == 3973,
+       "A1 multiset n=3973, no token lost vs HEAD", f"lost={_lost[:8]}")
     ck(src.count("9/10") == 4, "A2 '9/10' count == 4 (aggregate withdrawn)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)
-    ck(len(words(c0a)) == 345, "A3 abstract word count 345", str(len(words(c0a))))
-    ck(len(words(c0b)) == 3998, "A4 body word count 3998", str(len(words(c0b))))
+    ck(len(words(c0a)) == 347, "A3 abstract word count 345", str(len(words(c0a))))
+    ck(len(words(c0b)) == 3987, "A4 body word count 3998", str(len(words(c0b))))
     ck(raw(MD) == raw(MIR), "A5 mirror byte-identical to source")
 
     print("\n[B. P1-1 MRlap p downgrade + audit]")
@@ -118,7 +118,9 @@ def main():
            f"E-cover {rel} nominal/family-wise qualifier")
         ck("was associated with higher knee-OA risk" in t, f"E-cover {rel} causal->association")
         ck("raises knee-OA risk" not in t, f"E-cover {rel} old 'raises' gone")
-        ck("was not BMI-mediated" in t, f"E-cover {rel} BMI alignment landed")
+        ck("sensitivity bound with random-effects survival at three sites" in t
+           and "was not BMI-mediated" not in t,
+           f"E-cover {rel} BMI claim replaced by sensitivity-bound wording")
         ck("may therefore still contain a BMI-mediated component" not in t, f"E-cover {rel} old BMI claim gone")
         ck("assessed with a Steiger-directionality check" in t, f"E-cover {rel} Steiger downgraded")
         ck("**Date:** 25 November 2026" in t, f"E-cover {rel} date updated")

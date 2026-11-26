@@ -89,21 +89,15 @@ def fig_new_b_31():
     ax.set_title("a  Endpoint-specific colocalisation at 31 BMD instrument loci",
                  loc="left", fontsize=11, fontweight="bold")
     ax.legend(loc="center right", fontsize=8, frameon=False)
-    # 计数 + Wilcoxon 放左上空白区（顶部骨折高 PP.H4 条左侧 x<0.8 为空）
+    # 计数放左上空白区；Wilcoxon p 已移出正文/图件（P2-3，见 Table S17）
     ax.text(0.02, len(c) - 1.2, "knee OA: %d/31   |   fracture: %d/31   (≥ PP.H4 0.8)"
             % (n_oa, n_fx), fontsize=8.5, ha="left", color=OI["black"], fontweight="bold")
-    w = wilcoxon(c.PP4_BMD_OA, c.PP4_BMD_fracture, alternative="two-sided", method="exact")
-    wo = wilcoxon(c.PP4_BMD_OA, c.PP4_BMD_fracture, alternative="less", method="exact")
-    ax.text(0.02, len(c) - 2.6,
-            "paired Wilcoxon signed-rank (exact): one-sided p = %.4f, two-sided p = %.4f"
-            % (wo.pvalue, w.pvalue), fontsize=7.5, ha="left", color=OI["black"],
-            bbox=dict(facecolor="white", alpha=0.85, edgecolor="none", pad=2.0))
     fig.subplots_adjust(left=0.30, right=0.97, top=0.95, bottom=0.10)
     for ext in ("pdf", "png"):
         ax.get_figure().savefig(os.path.join(FIG, "FigNEW_B31_coloc_31snp.%s" % ext),
                                 dpi=300, facecolor="white")
-    print("[NEW-B-31] kneeOA %d/31, fracture %d/31, Wilcoxon one-sided p=%.4f"
-          % (n_oa, n_fx, wo.pvalue))
+    print("[NEW-B-31] kneeOA %d/31, fracture %d/31 (Wilcoxon p archived in S17 only)"
+          % (n_oa, n_fx))
 
 
 # ============================================================ NEW-B-candidate : 3 基因座×5 部位

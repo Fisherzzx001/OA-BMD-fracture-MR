@@ -1,0 +1,72 @@
+{
+  "purpose": "R22 P2-6: uncertainty of the height-conditioning attenuation percentages",
+  "method": "first-order delta method, diagonal covariance approximation; the univariable-MVMR covariance is not deposited",
+  "caveat": "uncertainty diagnostic only; reported percentages remain point-estimate decompositions",
+  "rows": [
+    {
+      "exposure": "BMD_total",
+      "outcome": "OA_knee",
+      "attenuation_point_pct": 19.06,
+      "delta_ci_fixed": [
+        -21.78,
+        59.9
+      ],
+      "delta_ci_random": [
+        -60.7,
+        98.82
+      ]
+    },
+    {
+      "exposure": "BMD_femur_neck",
+      "outcome": "OA_knee",
+      "attenuation_point_pct": 14.6,
+      "delta_ci_fixed": [
+        -60.39,
+        89.6
+      ],
+      "delta_ci_random": [
+        -120.66,
+        149.87
+      ]
+    },
+    {
+      "exposure": "BMD_lumbar",
+      "outcome": "OA_knee",
+      "attenuation_point_pct": 27.62,
+      "delta_ci_fixed": [
+        -15.21,
+        70.45
+      ],
+      "delta_ci_random": [
+        -60.34,
+        115.58
+      ]
+    },
+    {
+      "exposure": "BMD_arms",
+      "outcome": "OA_knee",
+      "attenuation_point_pct": 13.47,
+      "delta_ci_fixed": [
+        -40.21,
+        67.14
+      ],
+      "delta_ci_random": [
+        -91.54,
+        118.47
+      ]
+    },
+    {
+      "exposure": "BMD_leg",
+      "outcome": "OA_knee",
+      "attenuation_point_pct": 33.24,
+      "delta_ci_fixed": [
+        -23.58,
+        90.06
+      ],
+      "delta_ci_random": [
+        -87.84,
+        154.31
+      ]
+    }
+  ]
+}

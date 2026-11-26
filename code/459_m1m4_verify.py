@@ -121,8 +121,8 @@ def main():
        "A3 prereg fixes 78 LDSC pairs (= family 1)")
 
     # ---- B. methods caveat retained (M1) + F2 non-informative (M2) ----
-    ck("conditioning on them can act as collider conditioning" in body
-       and "sensitivity bound on size mediation, not a deconfounded effect" in body,
+    ck("conditioning may collide on the BMD→OA path" in body
+       and "we read MVMR attenuation as a sensitivity bound, not a deconfounded effect" in body,
        "B1 collider caveat still present verbatim in Methods L61")
     ck("height indexes stature not bone geometry" in body,
        "B2 stature-not-geometry caveat retained in Results L81")

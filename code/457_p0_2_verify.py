@@ -162,10 +162,10 @@ def main():
         hn, wn = stats_nums(head), stats_nums(body)
         # R22: ten-site panel adds numbers; the invariant is that no pre-R22
         # statistic disappears except the two GWS counts moved into S12/S37.
-        RETIRED = {"229", "345"}
+        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}
         lost = sorted(set(hn) - set(wn) - RETIRED)
-        ck(not lost and len(wn) == 3978,
-           "D no pre-R22 numeric token lost; multiset n=3978 (R22)",
+        ck(not lost and len(wn) == 3973,
+           "D no pre-R22 numeric token lost; multiset n=3973 (R22)",
            f"lost={lost[:10]} head={len(hn)} work={len(wn)}")
     except Exception as e:
         ck(False, "D-numeric comparison", str(e))

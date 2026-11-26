@@ -134,7 +134,10 @@ s9_md = md_block(
     "number that survived harmonisation, not the requested cap; n_BMD is 27/23/19/15/21 of 31/25/21/16/24 "
     "because six instruments are absent from the height GWAS. Attenuation = 100×(β_uni − β_MVMR)/β_uni. "
     "θ_H is the MVMR direct effect of height; Fc(BMD) and Fc(H) are Sanderson–Smith conditional F (≥10). "
-    "β per 1 SD on the as-deposited scale.",
+    "β per 1 SD on the as-deposited scale. "
+    "A diagonal delta-method approximation (covariance not deposited) gives uncertainty "
+    "intervals of −61% to +90% (fixed) and −121% to +154% (random) across the five sites; "
+    "percentages remain point-estimate decompositions.",
     h9, d9)
 with open(os.path.join(SUP, "Table_S9_mvmr_height.md"), "w", encoding="utf-8") as f:
     f.write(s9_md)
@@ -151,7 +154,11 @@ s14_md = md_block(
     "(multi-ancestry meta-analysis); LDSC uses a European-only reference, so cross-population LD differences "
     "between the BMD instruments and the multi-ancestry knee-OA outcome can bias r_g and the MR estimates. "
     "This ancestry mismatch is a primary limitation (§4). The OA_knee percentages are taken from the GWAS "
-    "Catalog entry and the originating Nature report of the multi-ancestry meta-analysis.",
+    "Catalog entry and the originating Nature report of the multi-ancestry meta-analysis. "
+    "Endpoint-referenced overlap governs the reported bounds; geometric-mean and exposure-referenced "
+    "denominators are given for every pair in S14/S33. MRlap's raw observed_effect is on its own scale "
+    "(0.29–0.42x the primary-table beta for BMD exposures, 1.4–8.8x for OA exposures); only relative "
+    "displacement is transported across scales.",
     h14, d14)
 with open(os.path.join(SUP, "Table_S14_ancestry.md"), "w", encoding="utf-8") as f:
     f.write(s14_md)
