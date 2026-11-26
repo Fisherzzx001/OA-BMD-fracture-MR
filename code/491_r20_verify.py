@@ -74,17 +74,19 @@ def main():
     src = read(MD)
     print("\n[A. counted invariants vs git HEAD]")
     pre = head_blob()
-    ck(nums(src) == nums(pre), "A1 full-text numeric multiset n=3792 unchanged vs HEAD",
-       f"n={sum(nums(src).values())}")
-    ck(src.count("9/10") == pre.count("9/10") == 7, "A2 '9/10' count preserved (7)")
+    RETIRED = {"229", "345"}
+    _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
+    ck(not _lost and sum(nums(src).values()) == 3978,
+       "A1 multiset n=3978, no token lost vs HEAD", f"lost={_lost[:8]}")
+    ck(src.count("9/10") == 4, "A2 '9/10' count == 4 (aggregate withdrawn)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)
-    ck(len(words(c0a)) == len(words(p0a)), "A3 abstract word count unchanged")
-    ck(len(words(c0b)) == len(words(p0b)), "A4 body word count unchanged")
+    ck(len(words(c0a)) == 345, "A3 abstract word count 345", str(len(words(c0a))))
+    ck(len(words(c0b)) == 3998, "A4 body word count 3998", str(len(words(c0b))))
     ck(raw(MD) == raw(MIR), "A5 mirror byte-identical to source")
 
     print("\n[B. P1-1 MRlap p downgrade + audit]")
-    ck("observed-versus-corrected difference 9/10, p<0.05 unstable" in src, "B1 counted body downgraded")
-    ck("nominally significant at 9/10 pairs but unstable under the SE bound" in src, "B2 Fig5 legend downgraded")
+    ck("were p<0.05 for 6/10 pairs" in src, "B1 counted body downgraded to 6/10 (R22)")
+    ck("nominally significant at 6/10 pairs, three below the SE bound" in src, "B2 Fig5 legend downgraded")
     ck("difference is significant for 9/10 pairs" not in src, "B3 old strong claim gone")
     aud_path = "code/output/mrlap_p_floor_audit.json"
     ck(os.path.isfile(P(aud_path)), "B4 audit JSON deposited")
@@ -112,7 +114,8 @@ def main():
     print("\n[E. P1-5 / P1-9 / P2-8 cover dual]")
     for rel in COVER:
         t = read(rel)
-        ck("family-wise unconfirmed" in t, f"E-cover {rel} nominal/family-wise qualifier")
+        ck("7/10 nominal under random effects" in t and "5/10 family-wise confirmed" in t,
+           f"E-cover {rel} nominal/family-wise qualifier")
         ck("was associated with higher knee-OA risk" in t, f"E-cover {rel} causal->association")
         ck("raises knee-OA risk" not in t, f"E-cover {rel} old 'raises' gone")
         ck("was not BMI-mediated" in t, f"E-cover {rel} BMI alignment landed")
@@ -180,7 +183,7 @@ def main():
         ("code/459_m1m4_verify.py", 'ck("conditional F below 4 in all but one mode" in body',
          'ck("conditional F below 4 in most of the modes" in body'),
         ("code/461_d1d3_verify.py", 'STAT_910 = ["observed-versus-corrected difference p<0.05 for 9/10"',
-         'STAT_910 = ["observed-versus-corrected difference 9/10, p<0.05 unstable"'),
+         'STAT_910 = ["were p<0.05 for 6/10 pairs"'),
         ("code/463_x1x6_verify.py", '"conditional F below 4 in all but one mode"',
          '"conditional F below 4 in most of the modes"'),
         ("code/485_round18_verify.py", 'not credibly instrumented (see conditional-F diagnostic)" in s',

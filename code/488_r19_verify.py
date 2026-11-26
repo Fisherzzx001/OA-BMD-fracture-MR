@@ -155,20 +155,24 @@ def main():
     old_pre_f1 = json.loads(pre_f1 or "{}")
 
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
-    ck(len(words(za)) == 344, "B abstract Word-like count 344", str(len(words(za))))
-    ck(len(words(zb)) == 3994, "B body Word-like count 3994", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 3792, "B digit multiset n=3792 (R21)", str(sum(nums(src).values())))
-    ck(nums(src) == nums(head or ""), "B multiset == committed HEAD")
+    ck(len(words(za)) == 345, "B abstract Word-like count 345", str(len(words(za))))
+    ck(len(words(zb)) == 3998, "B body Word-like count 3998", str(len(words(zb))))
+    ck(sum(nums(src).values()) == 3978, "B digit multiset n=3978 (R22)", str(sum(nums(src).values())))
+    # R22 adds the ten-site panel, so totals advance; the real invariant is that no
+    # pre-existing numeric token disappears (bar the two counts moved into S12).
+    RETIRED = {"229", "345"}
+    _lost = sorted(set(nums(head or "")) - set(nums(src)) - RETIRED)
+    ck(not _lost, "B no numeric token lost vs committed HEAD", str(_lost[:10]))
     _canon = __import__("sys"); _canon.path.insert(0, os.path.join(ROOT, "code"))
     from r21_canon import canon_r21
-    ck(nums(src) == nums(canon_r21(pre_md or "")),
-       "B multiset == pre-remediation snapshot + declared R21 canon (real invariant)")
+    _lost2 = sorted(set(nums(canon_r21(pre_md or ""))) - set(nums(src)) - RETIRED)
+    ck(not _lost2, "B no numeric token lost vs pre-remediation + R21 canon", str(_lost2[:10]))
     ck(src == mir, "B mirror byte-identical to source")
     ck(len(re.findall(r"(?m)^\d+\.\s", src)) == 50, "B references 50")
-    for s in ["OR 3.00, 95% CI 1.96–4.58", "so P6 fails.", "β=+0.078", "β=+0.097",
+    for s in ["OR 3.00, 95% CI 1.96–4.58", "so P6 is unresolved", "β=+0.078", "β=+0.097",
               "9/10", "non-informative for direction under weak conditional instruments"]:
         ck(s in src, f"B locked string kept: {s[:42]}")
-    ck(src.count("9/10") == (pre_md or "").count("9/10"), "B 9/10 count preserved")
+    ck(src.count("9/10") == 4, "B 9/10 count == 4 (aggregate withdrawn)")
 
     print("\n[C. P1-A/B/D/E + P2-1/2/3/4/7 in the four carriers]")
     for lab, t in [("MD", src), ("MIRROR", mir)]:
@@ -176,9 +180,9 @@ def main():
            f"C-{lab} Objective MR scope corrected")
         ck("MR effect estimates across 13 phenotypes" not in t,
            f"C-{lab} old 13-phenotype MR claim gone")
-        ck("under random effects 2/5 nominal, not family-wise confirmed." in t,
+        ck("under random effects 7/10 nominal, 5/10 family-wise confirmed." in t,
            f"C-{lab} abstract 2/5 qualified")
-        ck("two reverse pairs nominal there, unconfirmed; none reversed." in t,
+        ck("two reverse pairs nominal on that wider set only; none reversed." in t,
            f"C-{lab} MRlap reverse pairs disclosed in abstract and scoped to the MRlap sensitivity")
         ck("2 of 5 remained significant." not in t and
            "(2/5 sites significant under random-effects IVW)" not in t,
@@ -199,14 +203,14 @@ def main():
            f"C-{lab} invalid Steiger derivative withdrawn")
         ck("Steiger-type directionality +0.312." not in t,
            f"C-{lab} old Steiger wording gone")
-    ck(src.count("2/5 nominal") >= 2, "C-MD 2/5 nominal in Highlights/discussion", str(src.count("2/5 nominal")))
+    ck(src.count("7/10") >= 3, "C-MD 7/10 nominal in Highlights/abstract/conclusion", str(src.count("7/10")))
     for docx in ["submission_package/Manuscript.docx",
                  "submission_package/Submission_MainText.docx"]:
         d = docx_text(raw(docx))
         ck("with MR in seven" in d, f"C-{os.path.basename(docx)} corrected Objective in docx")
         ck("MR effect estimates across 13 phenotypes" not in d,
            f"C-{os.path.basename(docx)} old claim absent in docx")
-        ck("so P6 fails." in d, f"C-{os.path.basename(docx)} P6 verdict retained")
+        ck("so P6 is unresolved" in d, f"C-{os.path.basename(docx)} P6 verdict retained (R22)")
 
     print("\n[D. dual-copy supplements: registration, MRlap, S27/S35, preprint]")
     for a, b in [(s11d, s11m), (s27d, s27m), (s33d, s33m), (s35d, s35m)]:
@@ -217,7 +221,7 @@ def main():
        "D-S11 retrospective registration landing")
     ck("registered before execution" not in s11 and "Prospective same-pipeline hip estimate" not in s11,
        "D-S11 old prospective claims gone")
-    ck("**Fails its pre-registered criterion (F1).**" in s11 and
+    ck("Unresolved: the F1 criterion is non-discriminating (R22)." in s11 and
        "registered within the retrospectively deposited framework" in s11,
        "D-S11 locked F1 verdict + retrospective qualifier")
     ck("aggregate-R² directionality ratio of +0.312 was withdrawn" in s27t and
@@ -251,8 +255,8 @@ def main():
             ck(s not in t, f"E-{rel} stale README string gone: {s}")
         ck("is associated with higher knee-osteoarthritis risk yet lower fracture risk" in t,
            f"E-{rel} current title present")
-    ck("3994/4000" in read(MREADME) and "344/350" in read(MREADME) and
-       "S25–S36" in read(MREADME), "E-MR README current counts + supplement range")
+    ck("3998/4000" in read(MREADME) and "345/350" in read(MREADME) and
+       "S25–S37" in read(MREADME), "E-MR README current counts + supplement range")
     figdir = P("Manuscript_Ready/Figures/Main")
     expect = {"Figure1_rg_heatmap_13.png", "Figure2_MR_forest.png",
               "Figure3_causal_network.png", "Figure4_MR_scatter.png",
@@ -314,10 +318,13 @@ def main():
                                "loo_min", "loo_max")
                    if old.get(k) != d.get(k)]
         ck(not changed, f"G-F1 {side} reported estimates unchanged", str(changed))
-    ck(f1["adjudication"]["verdict"] == old_pre_f1.get("adjudication", {}).get("verdict"),
-       "G-F1 adjudication verdict unchanged")
-    ck("so P6 fails" in json.dumps(f1["adjudication"], ensure_ascii=False),
-       "G-F1 verdict literal retained for semantic gate")
+    # R22 changes only the verdict text (F1 non-discriminating); every number stays.
+    _old = old_pre_f1.get("adjudication", {})
+    ck(all(abs(f1["adjudication"][k] - _old[k]) < 1e-12
+           for k in ("diff", "se_indep", "z", "p_two", "ratio")),
+       "G-F1 adjudication numbers unchanged (verdict text only)")
+    ck("P6 is unresolved" in json.dumps(f1["adjudication"], ensure_ascii=False),
+       "G-F1 verdict records P6 unresolved for semantic gate")
     sources = s31["_provenance"]["sources"]
     ck(all(not os.path.isabs(v) and "WorkBuddy" not in v for v in sources.values()),
        "G-S31 all three provenance paths repository-relative", str(sources))

@@ -199,9 +199,12 @@ record("P0-2 打包脚本交付 harmonised", "HARMONISED_CSVS" in z and "harmoni
 # P0-3: 12 个 harmonised 逐 SNP 表存在且可复现 Table 2
 harm_dir = os.path.join(CODE, "output", "genetics", "harmonised")
 need_harm = ["BMD_total__fracture", "BMD_total__OA_knee", "BMD_femur_neck__fracture",
-             "OA_knee__BMD_total", "OA_knee__fracture"]
-record("P0-3 harmonised 逐 SNP 表齐全 (12)",
-       os.path.isdir(harm_dir) and len([f for f in os.listdir(harm_dir) if f.endswith(".csv")]) == 12
+             "OA_knee__BMD_total", "OA_knee__fracture",
+             # R22 P1-5: the five previously deferred DXA regions are now harmonised
+             "BMD_femur_total__OA_knee", "BMD_spine__OA_knee", "BMD_pelvis__OA_knee",
+             "BMD_rib__OA_knee", "BMD_trunk__OA_knee"]
+record("P0-3 harmonised 逐 SNP 表齐全 (17)",
+       os.path.isdir(harm_dir) and len([f for f in os.listdir(harm_dir) if f.endswith(".csv")]) == 17
        and all(os.path.isfile(os.path.join(harm_dir, p + ".csv")) for p in need_harm))
 # P0-4: R1 summary 含 bootstrap p，且不再把 MRlap 截距当抽样协方差
 import json
@@ -232,14 +235,14 @@ BODY_NEW = {
     "P1-2 并列 34% BMD-referenced 分母": "≤34% on the BMD-referenced basis",
     "P1-2 保留 8.4%-of-fracture 参照": "≤4.5% of the positive control on the fracture-referenced overlap",
     "P1-3 EUR-only 方向复制指针": "an EUR-only knee-OA GWAS preserves the positive r_g at all five sites",
-    "P1-3 EUR-only MR(FinnGen) 复刻指针": "A EUR-only knee-OA MR (FinnGen) confirmed the direction at all five sites",
+    "P1-3 EUR-only MR(FinnGen) 复刻指针": "A EUR-only knee-OA MR (FinnGen) confirmed direction at all five sites",
     "P2-6 GDF5 腰椎反例进正文": "one lumbar GDF5 locus reverses this endpoint split",
-    "X1 F1 hits registered falsification rule -> P6 fails": "so P6 fails",
+    "X1 (R22) F1 non-discriminating -> P6 unresolved": "so P6 is unresolved",
     "P2-3 阳性对照 only partly calibrates": "the control only partly calibrates the pipeline",
     "P2-3 directional pleiotropy flagged": "carries directional pleiotropy",
     # R19 P1-B further qualifies the critical 2/5 as nominal in Highlights;
     # the causal-downgrade assertion is preserved against the new landed string.
-    "P2-1 Highlights 因果降调(2/5 sites)": "raises knee-OA risk (2/5 nominal) and lowers fracture",
+    "P2-1 Highlights 因果降调(7/10 sites)": "raises knee-OA risk (7/10 nominal) and lowers fracture",
     "P2-4 achieved power 标 post-hoc": "achieved power is computed post-hoc",
 }
 def flat(s):

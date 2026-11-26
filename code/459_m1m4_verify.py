@@ -78,7 +78,7 @@ GOOD_BODY = [
     "The positive control was directionally concordant",
     "within two analysis-defined families",
     "correction family 1 of two analysis-defined multiplicity families",
-    "67–91% is height-independent, not BMI-mediated (collider-prone sensitivity bound)",
+    "67–91% is height-independent by point estimate, not BMI-mediated (collider-prone sensitivity bound)",
     "only partly bounds the absolute per-SD scale",
     "a stature-proxy-attributable share",
 ]
@@ -124,7 +124,7 @@ def main():
     ck("conditioning on them can act as collider conditioning" in body
        and "sensitivity bound on size mediation, not a deconfounded effect" in body,
        "B1 collider caveat still present verbatim in Methods L61")
-    ck("height indexes stature not bone width/geometry" in body,
+    ck("height indexes stature not bone geometry" in body,
        "B2 stature-not-geometry caveat retained in Results L81")
     ck("conditional F below 4 in most of the modes" in body,
        "B3 F2 conditional-F<4 non-informativity retained")

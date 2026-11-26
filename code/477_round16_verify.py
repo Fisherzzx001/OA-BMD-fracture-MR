@@ -112,12 +112,12 @@ def main():
 
     print("\n[A] locked invariants")
     ck(md == mir, "A1 md==mirror byte-identical")
-    ck(aw == 344, "A2 abstract 344", aw)
-    ck(bw == 3994, "A3 body 3994", bw)
-    ck(sum(nums.values()) == 3792, "A4 numeric multiset n=3792 (R21: +16 — P1-1/P1-2 values, P2-1/P2-8 locus names)", sum(nums.values()))
+    ck(aw == 345, "A2 abstract 345", aw)
+    ck(bw == 3998, "A3 body 3998", bw)
+    ck(sum(nums.values()) == 3978, "A4 numeric multiset n=3978 (R22: +181 — ten-site panel, F6, P1-1/P1-3/P1-4/P1-6 values)", sum(nums.values()))
     ck("OR 3.00, 95% CI 1.96–4.58" in md, "A5 149b locked OR string")
     ck("carries an OA OR of 3.00" not in md, "A6 old OA-OR mislabel gone")
-    ck("so P6 fails" in md, "A7 P6 verdict kept")
+    ck("so P6 is unresolved" in md, "A7 P6 verdict kept (R22)")
     ck("positive AND ≥ knee" in md, "A8 preregistered P6 criterion kept")
     ck(all("enthesophyte OR 3.00" in docx_text(p) for p in DOCX), "A9 docx P0-1 label")
     ck(all("carries an OA OR of 3.00" not in docx_text(p) for p in DOCX), "A10 docx old label gone")
@@ -186,12 +186,12 @@ def main():
     ck("10.5281/zenodo.23400860" in pr and "10.5281/zenodo.23400861" not in pr, "F6 preprint DOI")
 
     print("\n[G] P1-2 / P2-3")
-    ck("systemic architecture (S11)" not in md and "systemic architecture (Table S11)" in md, "G1 Table S11 explicit")
+    ck("F6: Q=48.07, 9 df, p=2.5×10⁻⁷" in md, "G1 F6 ten-site result in main text")
     ck("prospective cross-site test within a retrospectively declared framework" in md, "G2 main-text S27 framing")
-    ck("the prospective registered-extension same-pipeline hip estimate" in md, "G3 main-text prospective limit")
+    ck("the registered-extension same-pipeline hip estimate" in md, "G3 main-text prospective limit")
     for i, p in enumerate(S27, 1):
         s = read(p)
-        ck("within a retrospectively declared framework" in s and "registered-extension" in s,
+        ck("within a retrospectively declared framework" in s and "prospective cross-site test" in s,
            f"G4.{i} S27 extension language")
         ck("F1 was pre-registered as a prospective cross-site test of the BMD->OA finding" not in s,
            f"G5.{i} S27 old unqualified phrase gone")

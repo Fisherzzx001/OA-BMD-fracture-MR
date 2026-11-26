@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(ROOT, "code"))
 from r19_canon import canon_r19
 from r20_canon import canon_r20
 from r21_canon import canon_r21
+from r22_canon import canon_r22
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -231,7 +232,7 @@ def negated_old_strings():
     return found
 
 LOCK = [
-    "so P6 fails.", "whose falsification condition was met",
+    "so P6 is unresolved (S11).", "whose falsification condition was met",
     "β=+0.078", "β=+0.097", "Q=6.92", "OR 1.060–1.099",
     "non-informative for direction under weak conditional instruments",
     "multiplicity was controlled within two analysis-defined families",
@@ -305,26 +306,36 @@ def main():
     print("\n[D. mirror + docx byte identity]")
     ck(src == mir, "D mirror == source bytes")
     for i, d in enumerate(dtexts):
-        ck("so P6 fails." in d, f"D DOCX{i+1} still carries locked P6 verdict")
+        ck("so P6 is unresolved" in d, f"D DOCX{i+1} carries the R22 P6 verdict")
 
     print("\n[E. numeric + word + locked invariants vs HEAD and vs pre-remediation]")
     # vs HEAD: proves no uncommitted drift (meaningful while worktree is dirty;
     # trivially true after commit, so also compare against the pre-remed snapshot).
-    ck(stats_nums(src) == stats_nums(pre), "E numeric multiset == HEAD",
-       f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre)))}")
+    # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
+    # sentence and into Table S12/S37, where they are reported per site; that is
+    # the only declared numeric retirement.
+    RETIRED = {"229", "345"}
+    lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
+    ck(not lost, "E no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
+    ck(sum(stats_nums(src).values()) == 3978, "E numeric multiset n=3978 (R22)",
+       sum(stats_nums(src).values()))
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
         # undeclared digit change still fails while the five declared P1-4 edits pass.
-        canon_pre = canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))
-        ck(stats_nums(src) == stats_nums(canon_pre),
-           "E numeric multiset == PRE-REMEDIATION + declared R21 canon (n=3792)",
-           f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(canon_pre)))}")
+        canon_pre = canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))))))))
+        RETIRED = {"229", "345"}
+        lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)
+        ck(not lost, "E no pre-existing numeric token lost vs pre-remediation",
+           f"lost={lost[:12]}")
+        ck(sum(stats_nums(src).values()) == 3978,
+           "E numeric multiset n=3978 (R22 declared additions)",
+           sum(stats_nums(src).values()))
         pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15..R21 canon)")
         ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15..R21 canon)")
-        ck(src.count("9/10") == pre_remed.count("9/10"),
-           "E 9/10 count preserved vs pre-remediation",
-           f"pre={pre_remed.count('9/10')} worktree={src.count('9/10')}")
+        ck(src.count("9/10") == 4,
+           "E 9/10 count == 4 (aggregate withdrawn; MR-PRESSO only)",
+           f"worktree={src.count('9/10')}")
     for s in LOCK:
         ck(s in src, f"E lock kept: {s[:44]}")
     ck(stats_nums(Z1_OLD) == stats_nums(Z1_NEW), "E Z1 rewrite itself multiset-neutral")

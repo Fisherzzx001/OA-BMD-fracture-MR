@@ -57,12 +57,11 @@ C18 = P("code/18_plink_clump_pure.py")
 
 BAD = ["1000G EUR panel unavailable", "panel unavailable",
        "panel unavailable in compute environment"]
-GOOD_BODY = ["the panel is public and was used for S36 and the entered sites",
-             "scope, not data availability or signal selection",
-             "with panel available (S12/S36)"]
-GOOD_S12 = ["Provenance note (P0-2)", "strict_clump_summary.csv",
-            "116 clumps formed from 1970 top variants",
-            "analysis scope not data unavailability or signal"]
+GOOD_BODY = ["Strict clumping completed for all ten sites",
+             "no site is deferred for scope",
+             "Instrument shortage drove no exclusion"]
+GOOD_S12 = ["Provenance note (R22)", "strict_clump_summary.csv",
+            "8,550,156 variants", "code/494_deferred_bmd_sites.py"]
 
 checks = []
 
@@ -125,10 +124,10 @@ def main():
         nm = os.path.dirname(p).split(os.sep)[-1]
         ck(not any(b in ts for b in BAD), f"C-{nm}/S12 no 'panel unavailable'")
         ck(all(squash(g) in ts for g in GOOD_S12), f"C-{nm}/S12 all 4 provenance markers present")
-        ck(t.count("Provenance note (P0-2)") == 1, f"C-{nm}/S12 exactly 1 provenance note")
+        ck(t.count("Provenance note (R22)") == 1, f"C-{nm}/S12 exactly 1 provenance note")
         # five deferred reason cells rewritten
-        n_new = t.count("retained in discovery only; not analysed with a non-prespecified set")
-        ck(n_new == 5 or n_new >= 5, f"C-{nm}/S12 5 deferred reason cells rewritten", n_new)
+        n_new = t.count("extension site, Table S37")
+        ck(n_new == 5, f"C-{nm}/S12 5 extension rows marked as analysed", n_new)
     csv_rows = list(csv.reader(open(CSV, encoding="utf-8")))
     ck(all(len(r) == 5 for r in csv_rows), "C-csv every row has 5 columns")
     csv_txt = read(CSV)
@@ -161,18 +160,23 @@ def main():
             s = re.sub(r"\bF\d+\b", "", s)              # falsification-test labels
             return sorted(re.findall(r"\d+\.?\d*", s))
         hn, wn = stats_nums(head), stats_nums(body)
-        ck(hn == wn, "D-reported-statistic numeric multiset unchanged vs HEAD",
-           f"head={len(hn)} work={len(wn)}")
+        # R22: ten-site panel adds numbers; the invariant is that no pre-R22
+        # statistic disappears except the two GWS counts moved into S12/S37.
+        RETIRED = {"229", "345"}
+        lost = sorted(set(hn) - set(wn) - RETIRED)
+        ck(not lost and len(wn) == 3978,
+           "D no pre-R22 numeric token lost; multiset n=3978 (R22)",
+           f"lost={lost[:10]} head={len(hn)} work={len(wn)}")
     except Exception as e:
         ck(False, "D-numeric comparison", str(e))
 
     print("\n[E. Negative controls: detectors fire on injected bad strings]")
     probe = "Clumping was not completed (1000G EUR panel unavailable) and deferred."
     ck(any(b in probe for b in BAD), "E-negative BAD detector fires on injected old phrase")
-    probe2 = "the panel is public and was used for S36 and the entered sites"
+    probe2 = "Strict clumping completed for all ten sites (Table S12)"
     ck(probe2 in probe2 and all(g in probe2 for g in [GOOD_BODY[0]]),
        "E-negative GOOD detector recognises injected new phrase")
-    ck("Provenance note (P0-2)" in "x Provenance note (P0-2) y",
+    ck("Provenance note (R22)" in "x Provenance note (R22) y",
        "E-negative provenance detector fires")
     import io
     ck(len(list(csv.reader(io.StringIO("a,b,c,d,e\n1,2,3,4,5")))) == 2,

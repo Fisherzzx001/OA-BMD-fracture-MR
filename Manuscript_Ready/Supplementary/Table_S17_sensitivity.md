@@ -26,7 +26,7 @@ Reported values sit in the row 'Reported (median)' (factor 3.389, OR 1.060–1.0
 | leg | 2.29e-05 | 0.0976 | 0.0735 | 0.0283 | 85 |
 | femur neck | 0.000636 | 0.0547 | 0.0538 | 0.0157 | 68 |
 
-Significant at p<0.05: **5/5** under the fixed-effect model, **2/5** under the multiplicative convention used as primary, and **3/5** under an additive DerSimonian–Laird τ² implementation. All five point estimates are positive and all five agree in direction under every convention; only the significance count depends on the convention, which is why the causal reading rests on estimator concordance rather than on fixed-effect p-values.
+Significant at p<0.05 among the five prespecified family-2 sites: **5/5** under the fixed-effect model, **2/5** under the multiplicative convention used as primary, and **3/5** under an additive DerSimonian–Laird τ² implementation. All five point estimates are positive and all five agree in direction under every convention; only the significance count depends on the convention, which is why the causal reading rests on estimator concordance rather than on fixed-effect p-values. **R22 extension (Table S37).** The five previously deferred sites are all significant under fixed effects (largest p=6.4×10⁻¹⁰) and all five remain significant under the multiplicative random-effects convention (p=2.9×10⁻⁴ to 3.1×10⁻⁸), so on the complete ten-site panel the counts are **10/10** fixed-effect and **7/10** multiplicative random-effects; the three that do not survive random effects (arms, legs, femoral neck) are the three smallest effects. This does not change any number in the five-site table above, which remains the prespecified family-2 analysis.
 
 ### S17-c. Change in the IVW estimate on removal of MR-PRESSO outliers (all ten pairs)
 

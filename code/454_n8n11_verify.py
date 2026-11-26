@@ -127,8 +127,8 @@ def main():
     print("\n[N8 within-ancestry / not-replication wording]")
     n8_new = [
         "is direction-consistent in a fully European knee-OA GWAS (FinnGen, S35; not replication)",
-        "confirmed the direction at all five sites",
-        "not independent replication",
+        "confirmed direction at all five sites",
+        "not an independent replication",
     ]
     for s in n8_new:
         ck(s in md and s in mirror, f"N8 new wording present: {s[:52]}")
@@ -176,7 +176,7 @@ def main():
         from docx import Document
         t = "\n".join(x.text for x in Document(p).paragraphs)
         name = os.path.basename(p)
-        ck("not independent replication" in t, f"{name}: N8 not-replication wording")
+        ck("not an independent replication" in t, f"{name}: N8 not-replication wording")
         ck("116 independent loci, 93.0%" in t, f"{name}: N11 116 loci / 93.0%")
         ck("±20% scale uncertainty" in t, f"{name}: N10 abstract caveat")
         ck("independently reproduced in a fully European" not in t

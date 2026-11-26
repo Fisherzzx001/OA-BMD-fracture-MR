@@ -16,7 +16,7 @@ We submit the above full-length original research article for consideration as a
 
 **Key findings.**
 1. The 13-phenotype genetic-correlation matrix forms three blocks: BMD sites inter-correlate strongly (r_g 0.69–0.96), both OA definitions correlate positively with every BMD site (+0.12 to +0.25), and any-fracture correlates negatively with every BMD site (−0.40 to −0.54).
-2. On pleiotropy-aware MR, genetically higher BMD was associated with higher knee-OA risk (β +0.058 to +0.095 per SD; 2/5 nominal under random effects, family-wise unconfirmed) while protecting against fracture (OR 1.40 per SD lower BMD; p = 3.7×10⁻⁵¹).
+2. On pleiotropy-aware MR, genetically higher BMD was associated with higher knee-OA risk (β +0.058 to +0.140 per SD across all ten DXA sites; 7/10 nominal under random effects, 5/10 family-wise confirmed) while protecting against fracture (OR 1.40 per SD lower BMD; p = 3.7×10⁻⁵¹).
 3. Multivariable MR shows 9.5–33.2% of the BMD→OA effect is attributable to the height-proxied size pathway (a stature proxy for skeletal size); the 67–91% height-independent residual is not resolved into bone mass versus skeletal geometry — quantifying the long-debated size-versus-mass confound of areal BMD.
 4. Reverse MR (OA→BMD, OA→fracture) was null and underpowered (achieved power 0.14–0.26); no well-powered evidence supports reverse causation or an OA→fracture pathway.
 

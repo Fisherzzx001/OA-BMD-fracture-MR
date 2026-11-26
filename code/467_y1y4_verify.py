@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from r19_canon import canon_r19
 from r20_canon import canon_r20
 from r21_canon import canon_r21
+from r22_canon import canon_r22
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -76,9 +77,9 @@ BAD = [
 ]
 
 LOCK = [
-    "so P6 fails.", "positive and ≥ knee, so P6 fails.",
+    "so P6 is unresolved (S11).", "positive and ≥ knee, but z=0.94 (p=0.35)",
     "whose falsification condition was met", "β=+0.078", "β=+0.097",
-    "Q=6.92", "OR 1.060–1.099",
+    "Q=6.92", "OR 1.060–1.150",
     "non-informative for direction under weak conditional instruments",
     "multiplicity was controlled within two analysis-defined families",
     "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
@@ -150,15 +151,21 @@ def main():
     ck(read(S30[0]) == read(S30[1]), "F S30 dual byte-identical")
 
     print("\n[G. numeric + word + locked invariants vs HEAD]")
-    ck(stats_nums(src) == stats_nums(pre), "G numeric multiset unchanged (n=3776)",
-       f"symdiff={sorted(set(stats_nums(src)) ^ set(stats_nums(pre)))}")
-    pa, pb = body_zones(canon_r21(canon_r20(canon_r19(pre)))); ca, cb = body_zones(src)
+    # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
+    # sentence and into Table S12/S37, where they are reported per site; that is
+    # the only declared numeric retirement.
+    RETIRED = {"229", "345"}
+    lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
+    ck(not lost, "G no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
+    ck(sum(stats_nums(src).values()) == 3978, "G numeric multiset n=3978 (R22)",
+       sum(stats_nums(src).values()))
+    pa, pb = body_zones(canon_r22(canon_r21(canon_r20(canon_r19(pre))))); ca, cb = body_zones(src)
     ck(pa == ca, "G abstract zone byte-identical (+R19..R21 canon)")
     ck(pb == cb, "G body count zone byte-identical (+R19..R21 canon)")
     for s in LOCK:
         ck(s in src, f"G lock kept: {s[:46]}")
-    ck(src.count("9/10") == pre.count("9/10"), "G 9/10 count preserved",
-       f"HEAD={pre.count('9/10')} worktree={src.count('9/10')}")
+    ck(src.count("9/10") == 4, "G 9/10 count == 4 (aggregate withdrawn; MR-PRESSO only)",
+       f"worktree={src.count('9/10')}")
 
     print("\n[H. negative self-tests (detectors must fire on probes)]")
     ck(all(b in "the p values can be reproduced from the displayed SE column" for b in BAD[:1]),

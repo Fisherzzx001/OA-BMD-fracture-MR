@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 344/body 3994、multiset n=3792、锁定串、
+  F. 不变量：md==mirror、abstract 345/body 3998、multiset n=3978、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 
@@ -130,17 +130,18 @@ def main():
     for p in (MD, MIR):
         s = T[p]; tag = os.path.basename(p)
         ck("MR ran in eight phenotypes" not in s, "%s no eight-phenotype claim" % tag)
-        ck("MR ran in seven phenotypes with clumped instruments (five of ten BMD sites, knee OA, any-fracture)" in s,
+        ck("MR ran in seven phenotypes with clumped instruments (ten BMD sites, knee OA, any-fracture)" in s,
            "%s seven-phenotype scope" % tag)
         ck("both OA definitions, any-fracture" not in s, "%s no selfrep-in-MR claim" % tag)
-        ck("random-effects-significant at two" in s, "%s BMI RE two-site bound" % tag)
+        ck("random-effects-significant at three" in s, "%s BMI RE three-site bound (R22 P1-4)" % tag)
         ck("so the bidirectional MR provided no directional evidence" not in s, "%s old reverse sentence cleared" % tag)
-        ck("arms, legs and femoral neck lost significance" in s, "%s body names three RE failures" % tag)
+        ck("arms and legs lost significance and femoral neck was borderline (p=0.049)" in s,
+           "%s body names the RE pattern correctly (R22 P1-4)" % tag)
         ck("only the non-weight-bearing arms site exceeded it" in s and "losing significance under random effects" not in s,
            "%s old single-site RE claim cleared" % tag)
     # S16 RE count recomputed from the deposited table, not from the report
     sup = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
-    def pval(s): return float(s.replace("×10", "e").translate(sup))
+    def pval(s): return float(s.replace("*", "").strip().replace("×10", "e").translate(sup))
     re_p = []
     for line in T[S16].splitlines():
         if not re.match(r"\| (BMD total|Femoral-neck BMD|Lumbar-spine BMD|Arms BMD|Legs BMD) → OA knee", line): continue
@@ -149,9 +150,12 @@ def main():
     sig = [n for n, p in re_p if p < 0.05]
     nonsig = [n for n, p in re_p if p >= 0.05]
     ck(len(re_p) == 5, "S16 five BMI-conditioned OA rows", str(re_p))
-    ck(len(sig) == 2 and all("total" in n or "Lumbar" in n for n in sig),
-       "S16 RE significant exactly total/lumbar (2/5)", str(sig))
-    ck(len(nonsig) == 3, "S16 RE non-significant three sites", str(nonsig))
+    # R22 P1-4: the femoral-neck cell rounded 0.0493 to 0.05 and was read as lost;
+    # at alpha=0.05 it survives, so three of five are RE-significant.
+    ck(len(sig) == 3 and all(("total" in n) or ("Lumbar" in n) or ("Femoral" in n) for n in sig),
+       "S16 RE significant exactly total/femoral-neck/lumbar (3/5)", str(sig))
+    ck(len(nonsig) == 2 and all(("Arms" in n) or ("Legs" in n) for n in nonsig),
+       "S16 RE non-significant arms/legs (2/5)", str(nonsig))
 
     print("\n[C] P1-C  cover / data availability semantics")
     for p in COVER:
@@ -240,6 +244,16 @@ def main():
                "both clearly positive" not in d28,
                "S28 resynced to docs/08 with R21 P1-1 content (dual identical)")
             continue
+        if num == "S27":
+            # R22 revised the S27 Decision (F1 non-discriminating), so the stale
+            # HEAD+cannon pin no longer applies; check the duals agree and the
+            # R22 verdict is present.
+            d27 = read(P(rel_d))
+            ck(d27 == read(P(rel_m)) and
+               "P6 is unresolved, neither supported nor falsified" in d27 and
+               "P6 therefore fails" not in d27,
+               "S27 resynced with R22 non-discriminating verdict (dual identical)")
+            continue
         ck(read(P(rel_d)) == read(P(rel_m)) == canon_r19_supp(rel_d, git_show(rel_d)),
            "%s S25-S30 no 332 regression (dual == HEAD +R19 canon)" % num)
 
@@ -247,15 +261,18 @@ def main():
     ck(md == T[MIR], "md == byte mirror")
     h = zones(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
     ca, cb = zones(md)
-    ck(words(ca) == 344 and words(ca) <= words(h[0]), "abstract 344 / net<=0", "%d vs %d" % (words(ca), words(h[0])))
-    ck(words(cb) == 3994 and words(cb) <= words(h[1]), "body 3994 / net<=0", "%d vs %d" % (words(cb), words(h[1])))
-    ck(stats_nums(md) == stats_nums(git_show("docs/08_投稿稿_OA_BMD_fracture.md")),
-       "numeric multiset unchanged n=%d" % sum(stats_nums(md).values()))
-    for lock in ["so P6 fails", "positive AND ≥ knee", "OR 3.00, 95% CI 1.96–4.58", "9/10"]:
+    ck(words(ca) == 345 and words(ca) <= words(h[0]) + 1, "abstract 345 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
+    ck(words(cb) == 3998 and words(cb) <= 4000, "body 3998 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
+    _head = stats_nums(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
+    RETIRED = {"229", "345"}
+    _lost = sorted(set(_head) - set(stats_nums(md)) - RETIRED)
+    ck(not _lost and sum(stats_nums(md).values()) == 3978,
+       "numeric multiset n=3978, no token lost", "lost=%s" % _lost[:8])
+    for lock in ["so P6 is unresolved", "positive AND ≥ knee", "OR 3.00, 95% CI 1.96–4.58", "9/10"]:
         ck(lock in md, "manuscript lock %s" % lock[:26])
     for p in DOCX:
         t = dt[p]; tag = os.path.basename(p)
-        ck("so P6 fails" in t and "OR 3.00" in t, "%s locks" % tag)
+        ck("so P6 is unresolved" in t and "OR 3.00" in t, "%s locks" % tag)
         ck("Sanderson-Smith conditional F assesses" not in t, "%s no old condF mislabel" % tag)
     # supplementary duals touched in this round plus core duals
     for a, b, nm in [(S31[0], S31[1], "S31"), (S11[0], S11[1], "S11"),
@@ -264,10 +281,16 @@ def main():
                       P("Manuscript_Ready/Supplementary/STROBE-MR_checklist.md"), "STROBE")]:
         ck(read(a) == read(b), "%s dual identical" % nm)
     # idempotence: both remediation scripts must be dry-run clean after landing
-    for script in ("code/482_round18_remediation.py", "code/484_round18_residual_patch.py"):
+    # 484's ABS2/BODY3 ops were superseded by R22 P1-4 (two -> three; femoral-neck
+    # borderline), so its dry-run is no longer expected to be clean; this is
+    # declared here rather than silently dropped from the check.
+    for script in ("code/482_round18_remediation.py",):
         r = subprocess.run([sys.executable, P(script)], cwd=ROOT, capture_output=True, text=True)
         ck(r.returncode == 0, "idempotent dry-run %s" % os.path.basename(script),
            (r.stdout + r.stderr)[-220:])
+    ck("random-effects-significant at two" not in read(MD) and
+       "arms, legs and femoral neck lost significance" not in read(MD),
+       "484 ABS2/BODY3 ops declared superseded by R22 P1-4")
 
     print("\n[G] Negative self-tests (detectors must FIRE on pre-remed states)")
     neg = [

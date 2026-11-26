@@ -137,6 +137,6 @@
     "z": 0.9398351140317048,
     "p_two": 0.3473021442670632,
     "ratio": 1.2409153612378145,
-    "verdict": "F1 MET its pre-registered falsification condition (hip effect positive AND >= knee): hip effect positive (p=6.61e-10); hip is 24% ABOVE knee; the conjunctive criterion is met, so P6 fails."
+    "verdict": "F1 MET the point-estimate ordering of its pre-registered falsification condition (hip effect positive AND >= knee): hip effect positive (p=6.61e-10); hip is 24% ABOVE knee. The hip-knee difference is z=+0.94 (two-sided p=0.35), so under hip = knee the ordering would fall on the falsifying side in ~50% of samples; the criterion is non-discriminating and P6 is unresolved (neither supported nor failed). This supersedes the earlier adjudication, which converted a coin flip into a falsification; no estimate changes."
   }
 }

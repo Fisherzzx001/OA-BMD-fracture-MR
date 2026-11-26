@@ -80,9 +80,12 @@ def main():
     print("\n[A. carrier integrity + invariants]")
     ck(md == mir, "A mirror == source byte-identical")
     # 2026-11-19 docs/157 P1-2: method-side author citation "Verbanck et al." adds 3 words
-    # (3991 -> 3994 by round-14; -> 3998 by round-15; -> 3994 by round-18 P1-B word-neutral rewrite)
-    ck(words(body_zone(md)) == 3994, "A body word count 3994", words(body_zone(md)))
-    ck(stats_nums(md) == stats_nums(head), "A numeric multiset unchanged vs HEAD (n=3776)")
+    # (3991 -> 3994 by round-14; -> 3998 by round-15; -> 3994 by round-18 P1-B word-neutral rewrite; -> 3998 by round-22 P1-6 F1 clarification)
+    ck(words(body_zone(md)) == 3998, "A body word count 3998", words(body_zone(md)))
+    RETIRED = {"229", "345"}
+    _lost = sorted(set(stats_nums(head)) - set(stats_nums(md)) - RETIRED)
+    ck(not _lost and sum(stats_nums(md).values()) == 3978,
+       "A numeric multiset n=3978, no token lost vs HEAD", f"lost={_lost[:8]}")
     ck(read(S34[0]) == read(S34[1]), "A S34 dual identical")
     ck(read(S12[0]) == read(S12[1]), "A S12 dual identical")
     ck(read(CL[0]) == read(CL[1]), "A cover-letter dual identical")
@@ -146,7 +149,7 @@ def main():
     for lab, t in [("MD", md), ("MIRROR", mir)]:
         ck("followed an analysis-stage rule" in t, f"F1 {lab} rule wording")
         ck("was excluded before clumping, leaving ten canonical" in t, f"F2 {lab} excluded wording")
-        ck("Five of ten analysis-stage sites entered MR" in t, f"F3 {lab} sites wording")
+        ck("five entered the prespecified family-2 panel" in t, f"F3 {lab} sites wording")
         ck("the instrument-selection cranial-head exclusion" in t, f"F4 {lab} legend wording")
         ck("a priori" not in t and "prespecified rule" not in t, f"F5 {lab} old timing gone")
     for i, d in enumerate(DOCX):
@@ -158,8 +161,8 @@ def main():
         ck("was excluded at instrument selection, before any clumping" in t, "F7 S12 wording")
         ck("Head (excluded at instrument selection)" in t, "F8 S12 table row")
         ck("Excluded a priori" not in t, "F9 S12 old wording gone")
-        ck("Provenance note (W5)." in t, "F10 S12 provenance note")
-        ck("not analysed with a non-prespecified set" in t, "F11 gate-457 locked string retained")
+        ck("Provenance note (R22)." in t, "F10 S12 provenance note")
+        ck("extension site, Table S37" in t, "F11 gate-457 locked string retained (R22 form)")
     ck("Head (excluded at instrument selection)" in read(CSV), "F12 CSV wording")
     ck("Excluded a priori" not in read(CSV), "F13 CSV old wording gone")
     for p in CL:

@@ -43,7 +43,6 @@ patterns = [
     ("PP.H4 WNT16 0.002", r"PP\.H4=0\.002"),
     ("scale factor 3.389", r"1/√\[K\(1[−-]K\)\] = 3\.389"),
     ("K 0.0964", r"K=0\.0964"),
-    ("I2 68-86", r"I²=68–86"),
     ("power 0.14-0.26", r"power 0\.14–0\.26"),
     ("coloc 9/31", r"9/31"),
     ("coloc 0/31", r"0/31"),
@@ -90,6 +89,10 @@ external = [
     ("Hardcastle enthesophyte OR", r"OR 3\.00, 95% CI 1\.96–4\.58"),
     ("Cui bisphosphonate knee-replacement RR", r"RR 0\.71, 0\.66–0\.77"),
     ("coloc 0.7-threshold sensitivity", r"1/31 even at a 0\.7 threshold"),
+    # R22 P1-5: five extension sites widen heterogeneity I²=68-86 -> 56-86. The
+    # new range is absent from HEAD by construction, so pin it here rather than
+    # through the paired must-match list.
+    ("I2 56-86 (R22)", r"I²=56–86"),
 ]
 for label, pat in external:
     mw = re.search(pat, work)

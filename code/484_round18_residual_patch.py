@@ -194,8 +194,8 @@ def main():
         for p in (MD, MIR, COVER, COVERM, C483):
             ck(s not in st[p], "zero %s in %s" % (repr(s[:38]), os.path.basename(p)))
     new_markers = [
-        ("ABS2-new", "random-effects-significant at two"),
-        ("BODY3-new", "arms, legs and femoral neck lost significance"),
+        ("ABS2-new", "random-effects-significant at three"),
+        ("BODY3-new", "arms and legs lost significance and femoral neck was borderline"),
         ("IDX-new", "the BMD coefficient is not credibly instrumented"),
         ("DA-new", "decision rules fixed within a retrospectively declared framework"),
         ("C3-new", "remains an untested hypothesis"),

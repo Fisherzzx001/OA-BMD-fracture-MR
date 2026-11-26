@@ -99,13 +99,18 @@ def main():
     ck("10.17605/OSF.IO/CSMP7" in md, "E7 P2-5 OSF DOI already present (false positive excluded)")
 
     # ---------- invariants ----------
-    ck(words(body_zone(md))==3994, "F1 body words 3994", words(body_zone(md)))
+    ck(words(body_zone(md))==3998, "F1 body words 3998", words(body_zone(md)))
     ck(check_oac(md), "F2 OAC 148 compliant")
     pre=subprocess.check_output(["git","show","HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],cwd=ROOT).decode("utf-8")
-    ck(stats_nums(md)==stats_nums(pre), "F3 numeric multiset n=3776 identical to HEAD", f"delta={dict(stats_nums(md)-stats_nums(pre))}")
+    RETIRED = {"229", "345"}
+    lost = sorted(set(stats_nums(md)) - set(stats_nums(pre)))
+    ck(not sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED) and
+       sum(stats_nums(md).values()) == 3978,
+       "F3 no numeric token lost; multiset n=3978 (R22 additions)",
+       f"lost={sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED)[:10]} n={sum(stats_nums(md).values())}")
     ck("3.389" in md and "K=0.0964" in md, "F4 locked scale params retained")
-    ck("so P6 fails" in md and "positive AND ≥ knee" in md, "F5 P6 verdict retained")
-    ck(md.count("9/10")==pre.count("9/10"), "F6 9/10 count retained")
+    ck("so P6 is unresolved" in md and "positive AND ≥ knee" in md, "F5 P6 verdict retained (R22)")
+    ck(md.count("9/10")==4, "F6 9/10 count == 4 (aggregate withdrawn)")
     ck(read(MD)==read(MIR), "F7 md==mirror byte-identical")
 
     # ---------- negative self-tests (detectors live) ----------

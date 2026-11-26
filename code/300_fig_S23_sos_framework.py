@@ -44,14 +44,16 @@ HYP_BODY = [
 # ---- predictions P1-P6 ----------------------------------------------------
 # (id, title, [body lines], colour, face)
 PRED = [
-    ("P1", "Opposing endpoints", ["Fracture-protect +", "OA-raise (5/5 +)"], GREEN, GREEN_F),
+    ("P1", "Opposing endpoints", ["Fracture-protect +", "OA-raise (10/10 +)"], GREEN, GREEN_F),
     ("P2", "Systemic, not\nlocal-mechanical",
         ["Non-wt-bear arms", "b=+0.075*;", "ordering ns"], AMBER, AMBER_F),
     ("P3", "Diffuse polygenic", ["0/31 colocalise;", "direction-consistent,", "non-discriminating"], GREY, GREY_F),
     ("P4", "Size a separable\npartial component",
         ["67-91% non-size;", "volume arm", "untested"], AMBER, AMBER_F),
     ("P5", "Constitutional\nasymmetry", ["Reverse null;", "underpowered", "(0.14-0.26)"], AMBER, AMBER_F),
-    ("P6", "Site-pathway\ndominance", ["F1 refutes P6;", "cross-site t2=0"], AMBER, AMBER_F),
+    # R22 (2026-11-25): F1 is non-discriminating (z=0.94, p=0.35) so P6 is
+    # unresolved, and F6 rejects cross-site readout homogeneity on ten sites.
+    ("P6", "Site-pathway\ndominance", ["F1 non-discriminating;", "F6 refutes readout"], GREY, GREY_F),
 ]
 
 # ---- falsifying tests F1-F10 ----------------------------------------------
@@ -67,7 +69,7 @@ TOP = [
     ("F2", "Mass-geometry decomposition", "tests P4",
         ["Knee-OA cond. +;", "volume arm", "untested"], AMBER, AMBER_F, 3),
     ("F1", "Hip-OA replication", "tests P6",
-        ["b=+0.097 >= knee;", "OR 1.102", "(1.068-1.136)"], AMBER, AMBER_F, 5),
+        ["b=+0.097 >= knee;", "z=0.94, p=0.35", "non-discriminating"], GREY, GREY_F, 5),
 ]
 BOT = [
     ("F9", "Site-gradient ordering", "tests P2/P4",
@@ -77,14 +79,14 @@ BOT = [
     ("F7", "Joint-locus exclusion", "tests P3",
         ["GDF5 not a", "BMD instrument"], GREEN, GREEN_F, None),
     ("F6", "Cross-site homogeneity", "tests P6",
-        ["Q=6.92, p=0.14;", "t2=0"], GREEN, GREEN_F, 5),
+        ["10 sites: Q=48.07;", "p=2.5e-7 (refutes)"], AMBER, AMBER_F, 5),
     ("F10", "Ancestry sensitivity", "external validity",
         ["Registered test", "unexecuted;", "proxy: S32"], RED, RED_F, None),
 ]
 
 OUTCOME_LEGEND = [
     (GREEN, "Supported / Pass"),
-    (AMBER, "Partial (arm untested)"),
+    (AMBER, "Qualified (see box text)"),
     (GREY, "Null / non-discriminating"),
     (RED, "Not executed"),
 ]
@@ -183,8 +185,9 @@ def main():
     # 2026-11-08 (R1 theory rectification): state the discriminating kernel explicitly
     # and replace "SOS survives 9/10" with the weaker, non-completeness claim.
     verdict_lines = [
-        "Verdict: 9/10 falsifying tests do not refute the SOS kernel (F2 partial \u2014 volume arm untested; "
-        "F9 non-discriminating; F10 registered test unexecuted, ancestry-composition proxy in S32).",
+        "Verdict: reported per test, not as an aggregate (R22). P6 unresolved \u2014 F1 non-discriminating; "
+        "F6 REFUTES cross-site readout homogeneity (10 sites: Q=48.07, 9 df, p=2.5\u00d710\u207b\u2077). "
+        "F2 partial (volume arm untested); F9 non-discriminating; F10 registered test unexecuted (proxy in S32).",
         "Kernel: one inherited variant set must fix opposite signs at whole-bone and joint endpoints; "
         "distinct variant sets or concordant signs refute it.",
         "Priority closing tests: F2 volumetric arm (true vBMD instruments) and F10 cross-ancestry "

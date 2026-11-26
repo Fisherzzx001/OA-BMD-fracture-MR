@@ -8,7 +8,7 @@ Conventions follow the manuscript (docs/08, Table 2 note):
     10,000-replicate bootstrap CI (code/129 convention)
   - beta is per 1 SD higher exposure; OR = exp(beta) for binary outcomes
 """
-import csv, math, json, random
+import csv, math, json, random, os
 
 HARM = "C:/Users/Administrator/WorkBuddy/2026-09-08-22-17-40/OA_B_PROJECT/code/output/genetics/harmonised/BMD_total__OA_knee.csv"
 HIP = "G:/OA_B_PROJECT_cache/l7/hip_matched.tsv"
@@ -254,11 +254,23 @@ print(f"one-sided test H1: beta_hip > 0 -> p = {p_one_greater(h['ivw_fixed']['be
 ratio = d / k['ivw_fixed']['beta'] * 100  # signed: >0 = hip above knee
 direction = "ABOVE" if ratio > 0 else "BELOW"
 met = (h['ivw_fixed']['beta'] > 0) and (d >= 0)
-if met:
+z = d / se_indep
+if met and abs(z) < 1.96:
+    # R22 (2026-11-25): the registered rule is a POINT-ESTIMATE ordering. When the
+    # hip-knee difference is indistinguishable from zero the rule fires on a coin
+    # flip under equality, so it cannot adjudicate P6 and must not be scored met.
+    verdict = ("F1 MET the point-estimate ordering of its pre-registered falsification condition "
+               "(hip effect positive AND >= knee): hip effect positive (p=%.3g); hip is %.0f%% %s knee. "
+               "The hip-knee difference is z=%+.2f (two-sided p=%.2g), so under hip = knee the ordering "
+               "would fall on the falsifying side in ~50%% of samples; the criterion is non-discriminating "
+               "and P6 is unresolved (neither supported nor failed). This supersedes the earlier "
+               "adjudication, which converted a coin flip into a falsification; no estimate changes."
+               % (h['ivw_fixed']['p'], abs(ratio), direction, z, p_two(d, se_indep)))
+elif met:
     verdict = ("F1 MET its pre-registered falsification condition (hip effect positive AND >= knee): "
-               "hip effect positive (p=%.3g); hip is %.0f%% %s knee; the conjunctive criterion is met, "
-               "so P6 fails."
-               % (h['ivw_fixed']['p'], abs(ratio), direction))
+               "hip effect positive (p=%.3g); hip is %.0f%% %s knee, and the difference is distinguishable "
+               "from zero (z=%+.2f, p=%.2g), so P6 is refuted."
+               % (h['ivw_fixed']['p'], abs(ratio), direction, z, p_two(d, se_indep)))
 else:
     verdict = ("F1 did not meet its pre-registered falsification condition (hip effect positive AND >= knee): "
                "hip effect positive (p=%.3g); hip is %.0f%% %s knee; the conjunctive criterion is not met, "
@@ -273,3 +285,15 @@ json.dump(dict(hip=res_hip, knee=res_knee,
                                  verdict=verdict)),
           open(OUT, "w"), indent=2)
 print("\nSaved", OUT)
+
+# R22: also write the journal-facing deposit so the machine-readable verdict and
+# the manuscript cannot drift apart (gate code/475 reads this path).
+DEP = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                   "output", "genetics", "L7_F1_hip_oa_final.json")
+json.dump(dict(hip=res_hip, knee=res_knee,
+               adjudication=dict(diff=d, se_indep=se_indep, z=z,
+                                 p_two=p_two(d, se_indep),
+                                 ratio=h['ivw_fixed']['beta'] / k['ivw_fixed']['beta'],
+                                 verdict=verdict)),
+          open(DEP, "w"), indent=2)
+print("Saved deposit", DEP)

@@ -100,10 +100,10 @@ def main():
     ck(not total_bad, "A1 no bad verdict marker in ANY deposited JSON", total_bad[:5])
 
     v = fj["adjudication"]["verdict"]
-    ck("so P6 fails" in v, "A2 final F1 verdict explicitly states P6 fails", v[:90])
+    ck("P6 is unresolved" in v, "A2 final F1 verdict records P6 unresolved", v[:90])
     ck("positive AND >= knee" in v or ("positive" in v and ">= knee" in v),
        "A3 final F1 verdict cites preregister conjunctive criterion", v[:90])
-    ck("so P6 fails" in read(C192), "A4 generator code/192 carries corrected verdict")
+    ck("P6 is unresolved" in read(C192), "A4 generator code/192 carries the R22 verdict")
     ck("F1 PASSES" not in read(C192), "A5 generator code/192 free of old PASS string")
 
     # ---------- B. F1 双 JSON 版本唯一 ----------
@@ -127,7 +127,7 @@ def main():
     md = read(MD); mir = read(MIRROR)
     carriers = [("md", md), ("mirror", mir)] + [(os.path.basename(p), docx_text(p)) for p in DOCX]
     for nm, t in carriers:
-        ck("so P6 fails" in t, f"C1 [{nm}] manuscript states P6 fails")
+        ck("so P6 is unresolved" in t, f"C1 [{nm}] manuscript records P6 unresolved")
         # docx 剥离补表块，只含正文小写 "positive and ≥ knee"（md 大写版在 S27 补表 Decision L312）；
         # 故此处大小写不敏感匹配，两载体任一形态均应命中。
         tl = t.lower()
@@ -207,11 +207,12 @@ def main():
            f"recomputed={recomputed}")
         ck(len(viol) == recomputed, "E5 audit JSON matches independent re-derivation")
     src = read(MD)
-    ck("observed-versus-corrected difference 9/10, p<0.05 unstable" in src,
-       "E6 manuscript downgrades '9/10 difference significant' (counted body)")
-    ck("the observed-versus-corrected difference was nominally significant at 9/10 pairs but unstable under the SE bound" in src,
+    ck("were p<0.05 for 6/10 pairs" in src,
+       "E6 manuscript downgrades the difference to 6/10")
+    ck("the observed-versus-corrected difference was nominally significant at 6/10 pairs, three below the SE bound" in src,
        "E7 Figure 5 legend downgrades the difference claim")
-    ck("difference is significant for 9/10 pairs" not in src,
+    ck("difference is significant for 9/10 pairs" not in src and
+       "difference 9/10, p<0.05 unstable" not in src,
        "E8 old 'difference significant for 9/10' claim is GONE")
 
     print("\n[F. R21 oa_h2_liability column naming — direction must match the label]")

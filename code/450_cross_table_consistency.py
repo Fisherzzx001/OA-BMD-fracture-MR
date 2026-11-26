@@ -102,8 +102,8 @@ def check_n1(ck, md, audit):
        "N1: smallest random-effect p matches the quoted 0.006", f"{min_re:.6f}")
     ck("All five primary BMD→knee-OA effects survived family-2 Bonferroni" in md,
        "N1: adjudication sentence present in main text")
-    ck("none survived under the random-effects primary convention (smallest p=0.006)" in md,
-       "N1: random-effect half of adjudication present")
+    ck("under random-effects IVW seven of ten sites remained significant" in md,
+       "N1: random-effect half of adjudication present (R22 ten-site wording)")
 
 
 # ---------------------------------------------------------------- N2 -------

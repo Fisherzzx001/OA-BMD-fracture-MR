@@ -62,13 +62,15 @@ OLD = {
 # 13 phenotypes" to MR in seven phenotypes.  The old phrase must be absent and
 # the historical provenance is checked from git history in section [A].
 NEW = ["genetic sharing across 13 phenotypes, with MR in seven",
-       "a consistency check, not independent evidence for systemic architecture",
-       "not independent evidence for systemic architecture (Table S11)",
-       "the pattern is supported among executed tests only",
+       # R22 replaced the five-site homogeneity reading with the ten-site rejection
+       # and withdrew the aggregate survival tally (S11, R22-2/R22-3).
+       "no single set-point is read identically at every site",
+       "a property of that narrower subset",
+       "The verdict is reported per test, not as an aggregate survival count",
        "F2's decisive arm is unexecuted; F5/F10 are unexecuted too",
        "three decisive arms are weak"]
-STAT_910 = ["observed-versus-corrected difference 9/10, p<0.05 unstable",
-            "MR-PRESSO distortion test was significant for 9/10 pairs"]
+STAT_910 = ["were p<0.05 for 6/10 pairs",
+            "MR-PRESSO distortion test was significant for 9/10 primary pairs"]
 
 
 def hits(text):
@@ -129,13 +131,15 @@ def main():
     ck(hits(src) == [], "B1 zero old-claim phrasings in docs/08")
     for n in NEW[:5]:
         ck(n in src, f"B-new present: {n[:52]}")
-    ck("among executed tests only" in src, "B2 executed-only denominator in L95")
+    ck("reported per test, not as an aggregate survival count" in src,
+       "B2 per-test verdict replaces the aggregate tally (S23 legend)")
     ck("three decisive arms are weak" in src, "B3 three weak arms disclosed in S23 legend")
 
     print("\n[C] statistical 9/10 NOT harmed")
     for m in STAT_910:
         ck(m in src, f"C-stat preserved: {m[:46]}")
-    ck(src.count("9/10") >= 5, "C2 genuine 9/10 statistics still present", f"count={src.count('9/10')}")
+    ck(src.count("9/10") == 4, "C2 four MR-PRESSO 9/10 statistics retained",
+       f"count={src.count('9/10')}")
 
     print("\n[D] four carriers consistent")
     ck(src == mir, "D1 mirror byte-identical to source")
@@ -145,7 +149,8 @@ def main():
         ck(hits(t) == [], f"D2 old phrasings absent in {nm}", str(hits(t)))
         ck("genetic sharing across 13 phenotypes, with MR in seven" in t,
            f"D3 corrected Objective wording in {nm}")
-        ck("among executed tests only" in t, f"D4 D2 wording in {nm}")
+        ck("reported per test, not as an aggregate survival count" in t,
+           f"D4 per-test verdict in {nm}")
         ck("observed-versus-corrected difference" in t, f"D5 stats kept in {nm}")
 
     print("\n[E] supplement dual copies: consistency + interpretive notes")
@@ -159,15 +164,16 @@ def main():
         b = open(os.path.join(ROOT, "Manuscript_Ready", "Supplementary", fn), "rb").read()
         ck(a == b, f"E-dual identical {fn}")
     s11 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[0]))
-    ck("consistency, not independent confirmation" in s11, "E1 S11 F6 outcome qualified")
+    ck("retained as a consistency check only" in s11, "E1 S11 F6 reading qualified")
     ck("Interpretive note (D1-D3)" in s11, "E2 S11 D1-D3 note present")
-    ck("not independent evidence for a single systemic set-point" in s11, "E3 S11 P6 verdict aligned")
+    ck("not independent support for a single systemic set-point" in s11,
+       "E3 S11 F6 inference limited to a consistency check")
     s33 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[1]))
     ck(" Interpretive note (D1-D3)" in s33, "E4 S33 note present")
 
     print("\n[F] reported values & word budget unchanged in structure")
     # reported values that must survive verbatim in main source
-    for v in ["Q=6.92", "p=0.14", "τ²=0", "0.14–0.26", "2/5", "OR 1.40",
+    for v in ["Q=6.92", "p=0.14", "τ²=0", "0.14–0.26", "7/10", "5/10", "OR 1.40",
               "median +20.5%", "9/31", "0/31"]:
         ck(v in src, f"F-value kept {v}")
     # word count <= limits (parse from 148/336 outputs)

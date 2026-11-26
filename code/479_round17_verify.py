@@ -5,7 +5,7 @@ code/479_round17_verify.py — 第十七轮整改独立验真（read-only）。
 
 覆盖：
   A. 全文载体：P1-1~P1-4、P2-1/2/3/5/6/7/9 的 old 串零命中 + new 串到位；
-  B. 词数 3994/344（R21 P1-2 后）、refs 50、multiset n=3792、149b 锁定串、md=镜像、补表/封面双份一致；
+  B. 词数 3998/345（R22 后）、refs 50、multiset n=3792、149b 锁定串、md=镜像、补表/封面双份一致；
   C. docx 四载体语义（补表被剥离属设计，检查锁定串与残留误标）；
   D. code 层：cond.F docstring 正名、seed 无 hash、verdict 数据驱动、S16 表头；
   E. deposit：480 新 JSON 存在、全部真条件 F<10、旧 deposit 未被覆盖；
@@ -81,7 +81,7 @@ def main():
         ck("we have not performed a BMI-conditioned sensitivity analysis" not in t, f"P1-2 old clear @ {tag}")
         ck("additionally report a secondary BMI-conditioned MVMR" in t, f"P1-2 new @ {tag}")
         ck("−0.45 to −0.60" not in t and "−0.40 to −0.54" in t, f"P1-3 rg @ {tag}")
-        ck("β +0.017 to +0.028" not in t and "β +0.058 to +0.095" in t, f"P1-3 beta @ {tag}")
+        ck("β +0.017 to +0.028" not in t and "β +0.058 to +0.140" in t, f"P1-3 beta @ {tag}")
         ck("raises knee osteoarthritis risk yet protects" not in t and "pleiotropy-aware Mendelian-randomisation evidence" in t, f"P1-4 title @ {tag}")
         ck("a lower bound for total size" not in t, f"P2-9 old clear @ {tag}")
     # P1-4 + P2-6/7 STROBE md + generator
@@ -106,18 +106,18 @@ def main():
     ck("sha256(trait.encode())" in T[C342], "P2-2 deterministic seed present")
     ck("ABOVE knee; the conjunctive criterion is met" not in T[C192], "P2-3 hardcoded verdict clear")
     ck('direction = "ABOVE" if ratio > 0 else "BELOW"' in T[C192], "P2-3 data-driven direction present")
-    ck("so P6 fails" in T[C192], "P2-3 generator carries locked verdict string (475 A4 aligned)")
+    ck("P6 is unresolved" in T[C192], "P2-3 generator carries the R22 verdict string (475 A4 aligned)")
     ck("code/output/genetics/L8_F2_conditional_F_recomputed.json" in T[C198], "P1-1 c198 docstring references deposit")
 
     print("\n[B] Invariants")
     md=T[MD]
-    ck(words(body_zone(md))==3994, "body 3994", str(words(body_zone(md))))
-    ck(words(abs_zone(md))==344, "abstract 344", str(words(abs_zone(md))))
-    nums=stats_nums(md); ck(sum(nums.values())==3792, "multiset n=3792 (R21: +16)", str(sum(nums.values())))
+    ck(words(body_zone(md))==3998, "body 3998", str(words(body_zone(md))))
+    ck(words(abs_zone(md))==345, "abstract 345", str(words(abs_zone(md))))
+    nums=stats_nums(md); ck(sum(nums.values())==3978, "multiset n=3978 (R22: +181)", str(sum(nums.values())))
     ck(T[MD]==T[MIR], "MD==MIR byte-identical")
     for a,b,nm in [(S28[0],S28[1],"S28"),(S16[0],S16[1],"S16"),(STMD[0],STMD[1],"STROBE"),(COVER[0],COVER[1],"COVER")]:
         ck(T[a]==T[b], f"{nm} dual copies identical")
-    for lock in ["so P6 fails","positive AND ≥ knee","OR 3.00, 95% CI 1.96–4.58","enthesophyte OR 3.00","9/10"]:
+    for lock in ["so P6 is unresolved","positive AND ≥ knee","OR 3.00, 95% CI 1.96–4.58","enthesophyte OR 3.00","9/10"]:
         ck(lock in md, f"149b lock {lock[:26]}")
     # STROBE 四格式一致：generator 重生成的 md 应等于交付 md（逐字）
     ck("pleiotropy-aware" in read(STGEN) and "endpoint-specific residual overlap" in read(STGEN), "STROBE generator in sync with md")
@@ -125,7 +125,7 @@ def main():
     print("\n[C] DOCX carriers")
     for p in DOCX:
         t=docx_text(p); tag=os.path.basename(p)
-        ck("so P6 fails" in t and "enthesophyte OR 3.00" in t, f"locks @ {tag}")
+        ck("so P6 is unresolved" in t and "enthesophyte OR 3.00" in t, f"locks @ {tag}")
         ck("Sanderson-Smith conditional F assesses" not in t, f"no old condF mislabel @ {tag}")
 
     print("\n[D] Deposit (cond.F recomputed)")
