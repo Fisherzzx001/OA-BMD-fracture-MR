@@ -24,7 +24,7 @@ deferred from the panel. Scaling is the deposited scale (BMD per 1 SD; OA outcom
 
 **Interpretation.** The five primary sites span site-specific 95% CIs
 1.025–1.135 and the complete ten-site panel spans 1.025–1.188. Every one of
-the ten prespecified sites shows a positive BMD→knee-OA effect, and all ten are significant under fixed effects (largest p=6.4×10⁻¹⁰). Under random effects seven of ten remain significant; the three that do not (arms, legs, femoral neck) are the three smallest effects. The five extension sites are systematically larger (β +0.104 to +0.140) than the five that entered the primary panel (β +0.058 to +0.095), which is why homogeneity holds on the narrow subset and fails on the complete panel. All ten pairs are evaluated within the prespecified family-2 panel at
+the ten prespecified sites shows a positive BMD→knee-OA effect, and all ten are significant under fixed effects (largest p=6.4×10⁻¹⁰). Under random effects seven of ten remain significant; the three that do not (arms, legs, femoral neck) are the three smallest effects. The five extension sites are systematically larger (β +0.104 to +0.140) than the five that entered the primary panel (β +0.058 to +0.095), which is why homogeneity holds on the narrow subset and fails on the complete panel. Family-wise confirmation under random effects is confined to the five extension sites; none of the five primary sites passes α=0.005 under random effects. All ten pairs are evaluated within the prespecified family-2 panel at
 α=0.005; the five additional sites meet it under fixed effects (largest
 p=6.4×10⁻¹⁰) and 5 of 5 under random effects (largest p=5.9e-04).
 

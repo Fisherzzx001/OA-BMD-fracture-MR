@@ -182,11 +182,11 @@ record("D. 理论段定位", "F2 决定性臂标为未执行",
 record("D. 理论段定位", "判别性收敛到 共定位判别者（非 F2）",
        "colocalisation split (9/31 fracture vs 0/31 knee-OA)" in t, "")
 record("D. 理论段定位", "Highlights 同步 untested hypothesis",
-       "Bone-forming set-point is untested" in t, "")
+       "Set-point untested" in t, "")
 
 # STROBE-MR item 5 (assumptions) must state all three IV assumptions in Methods (§2 MR)
 record("D. 理论段定位", "STROBE-MR item 5 三假设在正文显式陈述",
-       all(k in t for k in ["Valid instruments must satisfy three assumptions",
+       all(k in t for k in ["Valid instruments must satisfy 3 assumptions",
                             "relevance", "independence from exposure", "exclusion restriction"]), "")
 
 # Supplementary checklist must use the official 20-item form and the correct (JAMA) citation

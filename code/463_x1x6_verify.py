@@ -209,7 +209,7 @@ def main():
             ck(False, f"G-old {fn} {g}", ph)
         ck(hd == [], f"G-old-zero {fn}")
     s11 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[0]))
-    ck("Unresolved: the F1 criterion is non-discriminating (R22)." in s11,
+    ck("Unresolved: the F1 criterion is non-discriminating." in s11,
        "G1 S11 P6 verdict unresolved")
     ck("**Outcome: non-discriminating → P6 unresolved**" in s11,
        "G2 S11 F1 outcome rule faithful to R22")
@@ -246,7 +246,7 @@ def main():
     ck('["F1 non-discriminating;", "F6 refutes readout"]' in fig,
        "I1 figure P6 marked unresolved / F6 refutes")
     ck("b=+0.097 >= knee;" in fig, "I2 figure F1 criterion shown")
-    ck("Verdict: reported per test, not as an aggregate (R22)" in fig,
+    ck("Verdict: reported per test, not as an aggregate" in fig,
        "I3 figure verdict reports per test, no aggregate")
     ck("Restored by F1" not in fig and "9/10 executed tests do not refute SOS" not in fig
        and "9/10 falsifying tests do not refute" not in fig,

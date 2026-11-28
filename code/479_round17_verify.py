@@ -99,7 +99,7 @@ def main():
     # P2-1 S16 + code/173
     for p in S16:
         ck("Fc(BMD) and Fc(BMI) are Sanderson–Smith conditional F" not in T[p], f"P2-1 old note clear @ {os.path.basename(p)}")
-        ck("marginal instrument-strength F (NOT conditional F)" in T[p], f"P2-1 new note @ {os.path.basename(p)}")
+        ck("Conditional F (primary configuration): Fcond_BMD=22.47, Fcond_BMI=103.80" in T[p], f"P2-1 new note @ {os.path.basename(p)}")
     ck("Fc(BMD) | Fc(BMI)" not in T[C173], "P2-1 code/173 header clear")
     # P2-2/3 code
     ck("abs(hash(trait))" not in T[C342], "P2-2 hash seed clear")

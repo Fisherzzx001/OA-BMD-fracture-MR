@@ -22,6 +22,7 @@ from r22_canon import canon_r22
 from r23_canon import canon_r23
 from r24_canon import canon_r24
 from r25_canon import canon_r25
+from r26_canon import canon_r26
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -66,7 +67,7 @@ def body_zones(t):
     return t[ai:ae], body
 
 # The four body sentences (as landed) — checked verbatim in source+mirror.
-Y1_T1 = "These are distinct regression objects and are not inter-convertible by inverse-N scaling; their difference reflects"
+Y1_T1 = "These distinct regression objects are not inter-convertible by inverse-N scaling (see S30c); their difference reflects"
 Y2_T1 = "Several near-unity intercepts are numerically close to one but lie many standard errors from it"
 Y4_T2 = "full-precision standard errors; the standard-error column shown above is rounded for display"
 Y3_S25B = "These permutation-calibrated tests constitute a third, exploratory"
@@ -162,7 +163,7 @@ def main():
     ck(not lost, "G no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
     ck(sum(stats_nums(src).values()) == 3965, "G numeric multiset n=3965 (R22)",
        sum(stats_nums(src).values()))
-    pa, pb = body_zones(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(pre))))))))); ca, cb = body_zones(src)
+    pa, pb = body_zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(pre)))))))))); ca, cb = body_zones(src)
     ck(pa == ca, "G abstract zone byte-identical (+R19..R21 canon)")
     ck(pb == cb, "G body count zone byte-identical (+R19..R21 canon)")
     for s in LOCK:

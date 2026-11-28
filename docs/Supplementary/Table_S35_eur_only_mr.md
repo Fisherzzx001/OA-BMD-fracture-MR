@@ -1,7 +1,6 @@
-<!-- Standalone supplementary table S35. Source: docs/08_投稿稿_OA_BMD_fracture.md
-     (## Supplementary Table S35., lines 508–520), maintained by hand and delivered
+<!-- Standalone supplementary table S35. Source: the manuscript's inline supplementary table, maintained by hand and delivered
      as an independent file because build_submission strips the inline block from the
-     docx. Reproducible via code/run_eur_only_mr.py. No statistic rewritten. -->
+     docx. Reproducible with the deposited analysis script. No statistic rewritten. -->
 
 ## Supplementary Table S35. European-only knee-osteoarthritis MR consistency check of BMD → knee OA
 

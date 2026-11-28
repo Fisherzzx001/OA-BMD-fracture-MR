@@ -1,5 +1,5 @@
 <!-- Standalone supplementary table extracted verbatim from
-     docs/08_投稿稿_OA_BMD_fracture.md by code/332_extract_inline_supplementary.py.
+     the manuscript's inline supplementary table; no internal path is retained.
      Source slice sha256: e57813ffe2de7bb7631824e0e87895606962a94503226d4b3452a76b3e8bccf0 . No statistic was rewritten. -->
 
 ## Supplementary Table S26. eQTL colocalisation — tissue-literal (cartilage and skeletal-muscle bone-proxy) arms of F4

@@ -72,7 +72,7 @@ BAD_BODY = [
 ]
 # strings that MUST be present on the manuscript carrier
 GOOD_BODY = [
-    "67–91% survives height conditioning; BMI leaves it positive (collider-prone bound).",
+    "67–91% height-independent by estimate; BMI leaves it positive (collider-prone bound).",
     "a stature proxy only",
     "The absolute per-SD scale is bounded by the BMD",
     "The positive control was directionally concordant",

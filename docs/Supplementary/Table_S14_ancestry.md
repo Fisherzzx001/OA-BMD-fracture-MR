@@ -27,7 +27,7 @@ No reported value changes.
 
 
 **Symmetric denominators and MRlap scale.** The endpoint-referenced
-overlap fraction governs the reported headline bounds for every pair; the
+Only an upper bound on the overlap fraction is available; the net direction of the combined overlap, weak-instrument and winner's-curse biases is therefore conditional on an assumed overlap fraction and is not established. The overlap fraction governs the reported headline bounds for every pair; the
 geometric-mean and exposure-referenced denominators are worst-case diagnostics,
 not alternatives used selectively by endpoint. For BMD→OA_knee (endpoint fraction
 2.6%) the three Burgess bounds are 0.3–0.7%, 1.9–4.1% (geometric mean 16.2%) and

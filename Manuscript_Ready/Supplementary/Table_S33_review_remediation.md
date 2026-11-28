@@ -44,7 +44,7 @@ shortfall is not inflated by overlap; the reported primary OR remains 1.40/1.42.
 A EUR-only subset of the *same* multi-ancestry knee-OA GWAS (GCST90566800) is not
 publicly reconstructible: the file has per-SNP NCASES/NCONTROLS heterogeneity and
 no per-SNP ancestry label. We therefore use an independent EUR-only knee-OA GWAS
-(FinnGen; same 1000G Phase-3 EUR LD reference) as a directional replication, and
+(FinnGen; same 1000G Phase-3 EUR LD reference) as a within-ancestry directional consistency check (not a replication), and
 report the GO↔FinnGen knee-OA r_g to show definition/ancestry heterogeneity.
 
 | BMD site | GO multi-ancestry r_g | FinnGen EUR-only r_g | Sign agrees |

@@ -20,12 +20,12 @@ OA–BMD–fracture 稿件 · 顶刊级配图重建 + 新增图
   code/output/genetics/harmonised/*.csv            Figure 6/7/S1/S7（逐 SNP）
   code/output/genetics/mr_power.csv                Figure 8（= Table 4）
   code/output/genetics/overlap_statistics.csv      Figure 9
-  code/output/mrlap_overlap_results.csv            Figure 10（新增，§2.8）
+  code/output/mrlap_overlap_results.csv            Figure 10（新增，Sample overlap）
   code/output/genetics/gefos_benchmark.json        SupplFig S3
   Supplement_S3（h² scales as 1/N 量表）                   SupplFig S5（新增）
 
 新增图（加强表达）：
-  Figure 10        MRlap 样本重叠校正（§2.8，此前仅有文字与表，无图）
+  Figure 10        MRlap 样本重叠校正（Sample overlap，此前仅有文字与表，无图）
   SupplFig S5      OA_knee h² 对代表 N 的敏感性（Supplement S3 的图形化）
   SupplFig S6      fracture N 选择的证据链（Table 1 §§ 的图形化）
   SupplFig S7      多效性 / 异质性诊断（10 对 MR 的稳健性全景）
@@ -484,22 +484,22 @@ def fig5():
     node(1.8, 2.0, 2.9, 1.15, "Knee OA", C["purple"], fs=8.5)
 
     arrow(6.1, 7.4, 7.6, 2.7, C["blue"],
-          "Protective\nβ = −0.337 (total), −0.351 (femoral neck)\nOR 1.40–1.42 per 1-SD lower BMD",
+          "Lower fracture risk\nβ = −0.337 (total), −0.351 (femoral neck)\nOR 1.40–1.42 per 1-SD lower BMD",
           7.55, 4.85, rad=-0.10)
     arrow(3.9, 7.4, 2.4, 2.7, C["vermillion"],
-          "Increases risk\nβ = +0.058 to +0.095\n5 BMD sites, 5/5 significant",
+          "Associated with higher OA\nβ = +0.058 to +0.140\n10 sites; 7/10 nominal, extension sites family-wise",
           3.72, 4.55, rad=0.10)
     arrow(3.35, 2.25, 6.65, 2.25, C["grey"],
-          "No well-powered evidence (power 0.14; excludes |β| ≥ 0.09)",
+          "No well-powered evidence (power 0.14; excludes only |β| > 0.090–0.105)",
           5.0, 1.25, rad=0.0, ls=(0, (4, 2.2)), lw=1.8)
     arrow(2.30, 3.10, 3.75, 6.95, C["grey"],
           "Genetic correlation only\nr_g = +0.12 to +0.25 (20/20 q<0.05)",
           1.30, 5.60, rad=-0.42, ls=(0, (4, 2.2)), lw=1.8)
 
-    ax.text(5.0, 9.35, "Shared genetic architecture, diverging causal fates",
+    ax.text(5.0, 9.35, "Shared genetic architecture, diverging endpoint effects",
             ha="center", va="center", fontsize=9.5, fontweight="bold")
-    ax.text(5.0, 0.12, "Solid arrows: MR causal effects (survive MR-PRESSO, leave-one-out and\n"
-            "MRlap sample-overlap correction, §2.8).   Dashed arrows: non-causal / uninformative.",
+    ax.text(5.0, 0.12, "Solid arrows: MR-supported associations (survive MR-PRESSO, leave-one-out and\n"
+            "MRlap sample-overlap correction, Sample overlap).   Dashed arrows: not well powered / uninformative.",
             ha="center", va="center", fontsize=6.2, color=C["ink"],
             bbox=dict(boxstyle="round,pad=0.35", fc="#F4F4F4", ec="none"))
     save(fig, "Figure5_causal_network")
@@ -763,7 +763,7 @@ def fig9():
 
 
 # ======================================================================
-# Figure 10（新增）— MRlap 样本重叠校正  §2.8
+# Figure 10（新增）— MRlap 样本重叠校正  Sample overlap
 # ======================================================================
 def fig10():
     m = D["mrlap"].copy()
@@ -820,7 +820,7 @@ def fig10():
     axb.set_yticklabels(mb.pair.values, fontsize=6.2)
     axb.axvline(0, color=C["ink"], lw=0.8)
     axb.set_xlabel("Cross-trait LDSC intercept (λ)", fontsize=7.5)
-    axb.set_title("Estimated sample overlap (|λ| < 0.04)", fontsize=8.5, pad=6)
+    axb.set_title("Cross-trait LDSC intercept (not an overlap fraction)", fontsize=8.5, pad=6)
     panel_label(axb, "b", x=-0.44)
 
     # (c) MRlap difference test
@@ -834,8 +834,12 @@ def fig10():
     axc.set_yticks(yc)
     axc.set_yticklabels(mc.pair.values, fontsize=6.2)
     axc.set_xlabel("−log10(p) for observed vs corrected difference", fontsize=7.5)
-    n_sig = int(np.sum(mc.p_difference < 0.05))
-    axc.set_title(f"Difference test: {n_sig}/10 significant", fontsize=8.5, pad=6)
+    n_sig_raw = int(np.sum(mc.p_difference < 0.05))
+    _audit = os.path.join(PROJECT, "code", "output", "mrlap_p_floor_audit.json")
+    _n_floor = sum(1 for p in json.load(open(_audit, encoding="utf-8"))["pairs"]
+                   if p.get("violates") and p.get("p_reported", 1) < 0.05)
+    n_sig = n_sig_raw - _n_floor
+    axc.set_title(f"Difference test: {n_sig}/10 significant ({_n_floor} below SE floor)", fontsize=8.5, pad=6)
     panel_label(axc, "c", x=-0.44)
 
     # (d) h² 一致性
@@ -858,7 +862,7 @@ def fig10():
     axd.set_title(f"Heritability concordance, r = {r_pear:.3f}", fontsize=8.5, pad=6)
     panel_label(axd, "d", x=-0.20)
 
-    fig.suptitle("MRlap sample-overlap and winner's-curse correction (§2.8)", fontsize=9.5, y=0.995)
+    fig.suptitle("MRlap sample-overlap and winner's-curse correction (Methods: Sample overlap)", fontsize=9.5, y=0.995)
 
     PLOTTED["Figure10"] = {
         "pairs": [{"pair": r.pair, "observed": float(r.observed_effect),
@@ -975,7 +979,7 @@ def suppl4():
          "BMD effect scale verified at N=31,873 (per-SNP SE check); no rescaling applied"),
         ("5   Sensitivity & diagnostics", C["vermillion"],
          "MR-PRESSO outliers, leave-one-out, Cochran Q / I², sample-overlap ρ_GE,\n"
-         "MRlap overlap + winner's-curse correction (§2.8), Bonferroni and BH-FDR"),
+         "MRlap overlap + winner's-curse correction (Sample overlap), Bonferroni and BH-FDR"),
         ("6   Reporting", C["green"],
          "STROBE-MR checklist; effect scales stated explicitly; power and MDE reported;\n"
          "code and summary statistics publicly archived"),
@@ -1181,8 +1185,8 @@ def graphical_abstract():
     node(7.6, 6.5, 3.1, 1.55, "BMD\n(10 regional sites)", C["blue"])
     node(7.6, 1.9, 2.9, 1.25, "Fracture", C["sky"])
 
-    arrow(6.95, 6.0, 6.95, 2.5, C["blue"], "Protective\nOR 1.40–1.42", 8.95, 4.2, rad=-0.12)
-    arrow(6.6, 6.2, 3.6, 7.0, C["vermillion"], "Causal ↑ risk\nβ +0.058 to +0.095", 4.95, 8.05, rad=0.16)
+    arrow(6.95, 6.0, 6.95, 2.5, C["blue"], "Lower fracture\nOR 1.40–1.42", 8.95, 4.2, rad=-0.12)
+    arrow(6.6, 6.2, 3.6, 7.0, C["vermillion"], "Associated ↑ risk\nβ +0.058 to +0.140", 5.75, 8.35, rad=0.16)
     ax.add_patch(FancyArrowPatch((3.4, 5.4), (6.4, 6.1), arrowstyle="-|>", mutation_scale=11,
                  color=C["grey"], lw=1.6, ls=(0, (3.5, 2.2)), zorder=1,
                  connectionstyle="arc3,rad=-0.22",
@@ -1194,14 +1198,14 @@ def graphical_abstract():
                  color=C["grey"], lw=1.4, ls=(0, (3.5, 2.2)), zorder=1,
                  connectionstyle="arc3,rad=0.28",
                  path_effects=[pe.withStroke(linewidth=3.0, foreground="white")]))
-    ax.text(5.5, 3.45, "No well-powered\ncausal pathway", ha="center", va="center",
+    ax.text(5.5, 3.45, "No well-powered\nOA→fracture effect", ha="center", va="center",
             fontsize=7.0, color=C["grey"], fontweight="bold", zorder=4,
             bbox=dict(boxstyle="round,pad=0.26", fc="white", ec="none", alpha=0.94))
 
-    ax.text(5.0, 9.85, "Shared genetic architecture,\ndiverging causal fates",
+    ax.text(5.0, 9.85, "Shared genetic architecture,\ndiverging endpoint effects",
             ha="center", va="center", fontsize=10, fontweight="bold")
-    ax.text(5.0, 0.35, "Higher BMD protects against fracture yet raises knee-OA risk;\n"
-                       "OA shows no well-powered causal pathway to fracture.",
+    ax.text(5.0, 0.35, "Higher BMD associates with lower fracture yet higher knee-OA risk;\n"
+                       "OA shows no well-powered effect on fracture.",
             ha="center", va="center", fontsize=6.8, color=C["ink"],
             bbox=dict(boxstyle="round,pad=0.38", fc="#F2F2F2", ec="none"))
     save(fig, "GraphicalAbstract")

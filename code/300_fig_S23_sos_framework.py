@@ -185,7 +185,7 @@ def main():
     # 2026-11-08 (R1 theory rectification): state the discriminating kernel explicitly
     # and replace "SOS survives 9/10" with the weaker, non-completeness claim.
     verdict_lines = [
-        "Verdict: reported per test, not as an aggregate (R22). P6 unresolved \u2014 F1 non-discriminating; "
+        "Verdict: reported per test, not as an aggregate. P6 unresolved \u2014 F1 non-discriminating; "
         "F6 REFUTES cross-site readout homogeneity (10 sites: Q=48.07, 9 df, p=2.5\u00d710\u207b\u2077). "
         "F2 partial (volume arm untested); F9 non-discriminating; F10 registered test unexecuted (proxy in S32).",
         "Kernel: one inherited variant set must fix opposite signs at whole-bone and joint endpoints; "

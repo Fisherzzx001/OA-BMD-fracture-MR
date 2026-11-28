@@ -1,6 +1,6 @@
 <!-- Standalone supplementary table S25 (F3 tissue enrichment). Table values are extracted
-     from docs/08_投稿稿_OA_BMD_fracture.md; the tissue label and perm-p column are aligned to
-     the inline version (docs/157 P1-4). No statistic was rewritten: the 27 trait x gene-set rows
+     The tissue label and perm-p column follow the manuscript's inline table.
+     No statistic was rewritten: the 27 trait x gene-set rows
      are numerically identical to the inline table; only the skeletal_system_development tissue
      label (bone -> mixed_skeletal*) and the added perm-p column match the inline interpretation. -->
 

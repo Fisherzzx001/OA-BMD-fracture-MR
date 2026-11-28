@@ -1,5 +1,5 @@
 <!-- Standalone supplementary table extracted verbatim from
-     docs/08_投稿稿_OA_BMD_fracture.md by code/332_extract_inline_supplementary.py.
+     the manuscript's inline supplementary table; no internal path is retained.
      Source slice sha256: 87d979b5d7f95dc59f1a436184ba9bbf2f2a155c7e65e37bf418a7cedd3bb034 . No statistic was rewritten. -->
 
 ## Supplementary Table S27. Within-study cross-site hip-osteoarthritis concordance (falsifying test F1): two-sample MR of total-body BMD on hip OA, and the conjunctive adjudication against the knee-OA estimate

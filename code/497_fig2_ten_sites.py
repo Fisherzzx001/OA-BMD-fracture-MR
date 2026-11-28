@@ -75,7 +75,7 @@ def main():
     axes[0].set_yticklabels([f"{l} → fracture\n(n={int(k)}, p={p:.0e})"
                              for l, k, p in zip(pc.label, pc.n_snp, pc.ivw_p)], fontsize=7.5)
     axes[0].axvline(0, color="k", lw=1, ls="--")
-    axes[0].set_title("A. Positive control — genetically higher BMD protects against fracture",
+    axes[0].set_title("A. Positive control — genetically higher BMD associated with lower fracture",
                       fontsize=10, loc="left")
     axes[0].set_xlabel("IVW effect (log-OR per 1-SD genetically predicted BMD)", fontsize=8)
 
@@ -93,7 +93,7 @@ def main():
                       for k in ORDER_EXT]),
     ], ignore_index=True)
     rows = rows.sort_values("beta", ascending=False).reset_index(drop=True)
-    panel(rows, "B. Main finding — genetically higher BMD increases knee OA risk at all ten sites",
+    panel(rows, "B. Main finding — genetically higher BMD associated with higher knee OA at all ten sites",
           axes[1])
 
     # C reverse / null
@@ -108,7 +108,7 @@ def main():
     axes[2].set_yticklabels([f"OA knee → {l}\n(n={int(k)}, p={p:.2f})"
                              for l, k, p in zip(rev.label, rev.n_snp, rev.ivw_p)], fontsize=7.5)
     axes[2].axvline(0, color="k", lw=1, ls="--")
-    axes[2].set_title("C. Reverse / null — knee OA does not raise BMD or fracture",
+    axes[2].set_title("C. Reverse / null — no well-powered evidence of an effect (underpowered)",
                       fontsize=10, loc="left")
     axes[2].set_xlabel("IVW effect (log-OR per 1-SD genetically predicted BMD)", fontsize=8)
 
@@ -120,7 +120,7 @@ def main():
              "Points: IVW (fixed-effects) estimate; bars: 95% CI. Red = risk-increasing, blue = protective, "
              "grey = null. Dashed line = null.\n"
              "Panel B: five prespecified family-2 sites plus the five extension sites clumped under the same "
-             "rule in R22 (Table S37); heterogeneity I² 56–86% (Table 2).",
+             "prespecified rule (Table S37); heterogeneity I² 56–86% (Table 2).",
              fontsize=6.8, color="#555")
 
     for d in (FIGS, MR_FIGS, LEGACY):

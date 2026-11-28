@@ -1,5 +1,5 @@
 <!-- Standalone supplementary table extracted verbatim from
-     docs/08_投稿稿_OA_BMD_fracture.md by code/332_extract_inline_supplementary.py.
+     the manuscript's inline supplementary table; no internal path is retained.
      Source slice sha256: 19fa8a1ce52a793629b949b209f6f1e7be65b910efa82f086f35ea64fd6ef13b . No statistic was rewritten. -->
 
 ## Supplementary Table S28. Geometry arm of the mass-versus-geometry decomposition (falsifying test F2): two-sample MR of ten hip-shape modes on hip OA and knee OA, plus a conditional BMD-plus-hip-shape multivariable MR

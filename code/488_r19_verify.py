@@ -180,7 +180,7 @@ def main():
            f"C-{lab} Objective MR scope corrected")
         ck("MR effect estimates across 13 phenotypes" not in t,
            f"C-{lab} old 13-phenotype MR claim gone")
-        ck("under random effects 7/10 nominal, 5/10 family-wise confirmed." in t,
+        ck("under random effects 7/10 nominal, 5/10 family-wise (extension-only)." in t,
            f"C-{lab} abstract 2/5 qualified")
         ck("two reverse pairs nominal on that wider set only; none reversed." in t,
            f"C-{lab} MRlap reverse pairs disclosed in abstract and scoped to the MRlap sensitivity")
@@ -221,7 +221,7 @@ def main():
        "D-S11 retrospective registration landing")
     ck("registered before execution" not in s11 and "Prospective same-pipeline hip estimate" not in s11,
        "D-S11 old prospective claims gone")
-    ck("Unresolved: the F1 criterion is non-discriminating (R22)." in s11 and
+    ck("Unresolved: the F1 criterion is non-discriminating." in s11 and
        "registered within the retrospectively deposited framework" in s11,
        "D-S11 locked F1 verdict + retrospective qualifier")
     ck("aggregate-R² directionality ratio" not in s27t and "+0.312" not in s27t and

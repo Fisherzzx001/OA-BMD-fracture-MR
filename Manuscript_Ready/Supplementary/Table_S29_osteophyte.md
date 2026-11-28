@@ -1,5 +1,5 @@
 <!-- Standalone supplementary table extracted verbatim from
-     docs/08_投稿稿_OA_BMD_fracture.md by code/332_extract_inline_supplementary.py.
+     the manuscript's inline supplementary table; no internal path is retained.
      Source slice sha256: 6da705048e19c195ae774bc7afd082b45fe8d9b0821c6160f253b08b7d98c9cc . No statistic was rewritten. -->
 
 ## Supplementary Table S29. Osteophyte-stratified public-data surrogate for falsifying test F5: site-stratified MR of BMD on osteophyte-dominant versus cartilage-dominant OA, with F4-style Bayesian colocalisation

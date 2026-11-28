@@ -2,6 +2,8 @@
 
 Regions are ±500 kb around each strict-clumped total-body BMD instrument. PP.H0–PP.H4 are posterior probabilities under priors p1=p2=1×10⁻⁴, p12=5×10⁻⁶. No locus reaches PP.H4≥0.8; six favour distinct causal variants (PP.H3≥0.8). The highest single-locus PP.H4 was 0.799 (rs11228269, chr11:68.29 Mb; BMD z=−8.65, knee-OA z=−4.06, direction-concordant; PP.H1=0.156) — one locus fell 0.0006 short of the threshold, and the pre-specified 0.8 cut-off is retained. `N_OA needed for PP.H4≥0.8` is the knee-OA sample size required to reach the 0.8 colocalisation threshold at that locus given its observed BMD and OA effect sizes.
 
+**Interpretive split of the 0/31 knee-OA null.** The null is not attributable to power alone. Loci whose MR-expected knee-OA z is near unity are power-limited, whereas loci with strong OA signal but no BMD genome-wide signal within ±500 kb (for example GDF5, knee-OA z=−13.7, PP.H4 0.003–0.017) are better read as endpoint-specific / distinct-variant (PP.H3) configurations; six loci already favour distinct variants at PP.H3≥0.8. This split is descriptive and leaves the 0/31 PP.H4≥0.8 count unchanged.
+
 | Locus (index SNP) | Chr:Pos (hg38) | PP.H0 | PP.H1 | PP.H2 | PP.H3 | PP.H4 | n_snps (BMD) | n_snps (OA) | max|z|_BMD | max|z|_OA | Direction concordant | N_OA needed for PP.H4>=0.8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | rs12568930 | 1:22,702,231 | 8.111e-17 | 0.9885 | 8.224e-19 | 0.01002 | 0.001503 | 271 | 501 | 9.8 | 3.4 | True | 173789756 |

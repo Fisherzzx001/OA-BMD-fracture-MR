@@ -89,7 +89,7 @@ for fn in SUPPS:
 ck("MR in twelve" in md and "MR ran in twelve phenotypes" in md,
    "C3 twelve-phenotype scope in both abstract sentences")
 ck("seven phenotypes" not in md, "C4 no stale seven-phenotype scope")
-ck("site-specific 95% CIs 1.025–1.188" in md, "C5 ten-site CI envelope in counted zones")
+ck("fixed-effect 95% CIs 1.025–1.188" in md, "C5 ten-site CI envelope in counted zones")
 ck("its null Egger intercept (p=0.558) supports balanced pleiotropy" in md,
    "C6 positive-control Egger attribution corrected")
 ck("higher BMD associates with higher knee-OA risk" not in md.lower()

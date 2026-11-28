@@ -2,7 +2,7 @@
   "stage": "R22 P1-5 deferred BMD sites",
   "plink": "H:/Direction1_LINCS/tools/plink.exe",
   "bfile": "G:/REF/1000G_EUR/EUR",
-  "scale_note": "BMD beta/se x3.5428 (400,000->31,873); OA_knee outcome x3.3887",
+  "scale_note": "deposited beta/se already on per-SD scale; no N reconstruction applied",
   "sites": {
     "BMD_femur_total": {
       "n_snp": 30,

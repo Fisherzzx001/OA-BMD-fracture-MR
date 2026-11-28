@@ -31,6 +31,7 @@ from r22_canon import canon_r22
 from r23_canon import canon_r23
 from r24_canon import canon_r24
 from r25_canon import canon_r25
+from r26_canon import canon_r26
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -328,7 +329,7 @@ def main():
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
         # undeclared digit change still fails while the five declared P1-4 edits pass.
-        canon_pre = canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))))))))))))
+        canon_pre = canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))))))))
         RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
         lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)
         ck(not lost, "E no pre-existing numeric token lost vs pre-remediation",

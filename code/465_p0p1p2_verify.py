@@ -22,6 +22,7 @@ from r22_canon import canon_r22
 from r23_canon import canon_r23
 from r24_canon import canon_r24
 from r25_canon import canon_r25
+from r26_canon import canon_r26
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 REGISTER = os.path.join(ROOT, "docs", "118_OSF预注册_OA_BMD_fracture.md")
@@ -229,7 +230,7 @@ def main():
         leg = t.find("## Figure legends")
         body = "\n".join(l for l in t[ae:leg].splitlines() if not l.strip().startswith("|"))
         return t[t.find("**Objective.**"):ae], body
-    pa, pb = zones(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(pre)))))))))
+    pa, pb = zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(pre))))))))))
     ca, cb = zones(src)
     ck(ca == pa, "J-abstract region byte-identical to HEAD (+R19..R21 canon)")
     ck(cb == pb, "J-body region byte-identical to HEAD (+R19..R21 canon)")

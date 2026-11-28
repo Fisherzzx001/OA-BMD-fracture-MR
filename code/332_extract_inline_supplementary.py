@@ -84,7 +84,7 @@ S30_REPRO = (
 
 HEADER = (
     "<!-- Standalone supplementary table extracted verbatim from\n"
-    "     docs/08_投稿稿_OA_BMD_fracture.md by code/332_extract_inline_supplementary.py.\n"
+    "     the manuscript's inline supplementary table; no internal path is retained.\n"
     "     Source slice sha256: {sha} . No statistic was rewritten. -->\n\n"
 )
 

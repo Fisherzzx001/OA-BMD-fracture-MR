@@ -26,6 +26,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "code"))
 from r19_canon import canon_r19_supp
 
+# R25: standalone table headers no longer carry the internal manuscript path or
+# generator name.  Canonicalise that exact substitution before the byte compare.
+R25_SUPP_HEADER_OLD = "     docs/08_投稿稿_OA_BMD_fracture.md by code/332_extract_inline_supplementary.py."
+R25_SUPP_HEADER_NEW = "     the manuscript's inline supplementary table; no internal path is retained."
+
+def canon_r25_supp(rel, text):
+    return canon_r19_supp(rel, text).replace(R25_SUPP_HEADER_OLD, R25_SUPP_HEADER_NEW)
+
 def P(rel): return os.path.join(ROOT, rel)
 
 MD    = P("docs/08_投稿稿_OA_BMD_fracture.md")
@@ -267,7 +275,7 @@ def main():
                and "Usage of the two h² estimates" in read(P(rel_d)),
                "S30 dual identical with R23 P2-7 usage note")
             continue
-        ck(read(P(rel_d)) == read(P(rel_m)) == canon_r19_supp(rel_d, git_show(rel_d)),
+        ck(read(P(rel_d)) == read(P(rel_m)) == canon_r25_supp(rel_d, git_show(rel_d)),
            "%s S25-S30 no 332 regression (dual == HEAD +R19 canon)" % num)
 
     print("\n[F] Global invariants")

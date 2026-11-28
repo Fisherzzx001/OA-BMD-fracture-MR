@@ -115,7 +115,7 @@ def main():
     print("\n[E. P1-5 / P1-9 / P2-8 cover dual]")
     for rel in COVER:
         t = read(rel)
-        ck("7/10 nominal under random effects" in t and "5/10 family-wise confirmed" in t,
+        ck("7/10 nominal under random effects" in t and "5/10 family-wise (extension-only)" in t,
            f"E-cover {rel} nominal/family-wise qualifier")
         ck("was associated with higher knee-OA risk" in t, f"E-cover {rel} causal->association")
         ck("raises knee-OA risk" not in t, f"E-cover {rel} old 'raises' gone")
