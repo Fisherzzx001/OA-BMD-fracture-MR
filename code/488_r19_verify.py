@@ -255,7 +255,7 @@ def main():
             ck(s not in t, f"E-{rel} stale README string gone: {s}")
         ck("is associated with higher knee-osteoarthritis risk yet lower fracture risk" in t,
            f"E-{rel} current title present")
-    ck("3987/4000" in read(MREADME) and "349/350" in read(MREADME) and
+    ck("3991/4000" in read(MREADME) and "349/350" in read(MREADME) and
        "S25–S37" in read(MREADME), "E-MR README current counts + supplement range")
     figdir = P("Manuscript_Ready/Figures/Main")
     expect = {"Figure1_rg_heatmap_13.png", "Figure2_MR_forest.png",
