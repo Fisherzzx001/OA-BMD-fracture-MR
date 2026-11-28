@@ -49,7 +49,7 @@ DESC_TAIL = (
     "supplementary tables, including five negative self-tests). Nine verification "
     "checks remain green (148 COMPLIANT: abstract 346/350, body 3992/4000, 50 refs, "
     "8 display items; 149b SAFE; 182 79/79; 310 99/99 NO REGRESSION; 331 31/31; "
-    "334 18/18; 336 docx Word-like 3997/4000 COMPLIANT; code/448 141/141; "
+    "334 18/18; 336 docx Word-like 3987/4000 COMPLIANT; code/448 141/141; "
     "code/450 65/65). No reported beta/SE/p/OR/CI changed relative to v2.7; no "
     "statistical analysis was re-run. Raw GWAS summary statistics are not "
     "redistributed; they are publicly published (cited in the manuscript) and "
@@ -78,7 +78,7 @@ NEW_NOTES = (
     "cross-carrier checks) and code/450 (65 cross-table numerical-consistency "
     "checks with five negative self-tests). Nine checks green (148 COMPLIANT: "
     "abstract 346/350, body 3992/4000 / 149b SAFE / 182 79/79 / 310 99/99 / "
-    "331 31/31 / 334 18/18 / 336 docx 3997 / 448 141/141 / 450 65/65). Manuscript "
+    "331 31/31 / 334 18/18 / 336 docx 3987 / 448 141/141 / 450 65/65). Manuscript "
     "SHA256 " + SHA + ". Concept DOI: https://doi.org/10.5281/zenodo.23400860 "
     "(archive is a versioned snapshot, not the submitted text; v2.7 archive 24248841 and earlier "
     "versions remain available)."
@@ -103,7 +103,7 @@ TAG_MSG = [
     "4537d4c) plus this release-preparation commit. Wording, table-definition and",
     "interpretive changes only: no reported beta/SE/p/OR/CI changed, no statistical",
     "analysis re-run. Nine checks green (148 346/3992 / 149b SAFE / 182 79/79 /",
-    "310 99/99 / 331 31/31 / 334 18/18 / 336 docx 3997 / 448 141/141 / 450 65/65).",
+    "310 99/99 / 331 31/31 / 334 18/18 / 336 docx 3987 / 448 141/141 / 450 65/65).",
     "Concept DOI: https://doi.org/10.5281/zenodo.23400860",
 ]
 

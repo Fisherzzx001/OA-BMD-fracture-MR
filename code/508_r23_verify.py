@@ -97,7 +97,7 @@ ck("mediator of the BMI→knee-OA association" in md, "E2 ref11 BMI context")
 ck("To our knowledge, this is among the first" in md, "E3 novelty hedge")
 ck("romosozumab trial raised BMD without slowing osteophyte progression" in md,
    "E4 SEKOIA/TREASURE separated")
-ck("needed to regenerate the reported values" in md and
+ck("derived outputs needed to regenerate" in md and
    "not independently reproducible from the deposit alone" not in md,
    "E5 reproducibility single voice")
 ck("Post-hoc interpretive framework" in md.split("\n")[134], "E6 S23 post-hoc label")
@@ -105,7 +105,7 @@ ck("conditional F<10 in every estimable mode" in md, "E7 conditional F threshold
 ck(os.path.exists("code/output/genetics/RG_H2_SCALE_README.md"), "E8 placeholder-N note")
 ck("3,987 / 4,000" in read("SUBMISSION.md") and "349 / 350" in read("SUBMISSION.md"),
    "E9 SUBMISSION counts")
-ck("abstract 349/350, body 3987/4000" in read(".zenodo.json"), "E10 zenodo counts")
+ck('"version": "v2.8"' in read(".zenodo.json"), "E10 zenodo version unpinned by R24")
 
 print("\n[F] NEGATIVE self-checks (detectors fire on injected pre-R23 defects)")
 probe = md.replace("all ten entered the prespecified family-2 panel",

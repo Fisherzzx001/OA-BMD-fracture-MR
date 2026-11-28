@@ -5,7 +5,7 @@
 New locked state (measured from code/504 output, not assumed):
     abstract 349 / 350, body 3987 / 4000, numeric multiset 3965, refs 50, display 8
 New declared numeric retirement (SET-wise, all from P0-4 audit-path removal):
-    {"0.312", "314", "342", "350", "351", "494", "495"}
+    {"0.312", "314", "342", "350", "351", "494", "495", "118"}
 New canon chain: canon_r24(canon_r23(...canon_r19(pre))) in 465/467/469.
 
 Idempotent: every replacement is counted; already-advanced files are skipped.
@@ -40,7 +40,7 @@ def rep(s, old, new, label, expected=None):
 
 OLD_RETIRED = 'RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086"}'
 NEW_RETIRED = ('RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", '
-               '"0.312", "314", "342", "350", "351", "494", "495"}')
+               '"0.312", "314", "342", "350", "351", "494", "495", "118"}')
 
 COUNT_GATES = [
     "457_p0_2_verify.py", "463_x1x6_verify.py", "465_p0p1p2_verify.py",

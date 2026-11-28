@@ -82,7 +82,7 @@ def main():
     # 2026-11-19 docs/157 P1-2: method-side author citation "Verbanck et al." adds 3 words
     # (3991 -> 3994 by round-14; -> 3998 by round-15; -> 3994 by round-18 P1-B word-neutral rewrite; -> 3998 by round-22 P1-6 F1 clarification)
     ck(words(body_zone(md)) == 3987, "A body word count 3998", words(body_zone(md)))
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     _lost = sorted(set(stats_nums(head)) - set(stats_nums(md)) - RETIRED)
     ck(not _lost and sum(stats_nums(md).values()) == 3965,
        "A numeric multiset n=3965, no token lost vs HEAD", f"lost={_lost[:8]}")
@@ -161,7 +161,7 @@ def main():
         ck("was excluded at instrument selection, before any clumping" in t, "F7 S12 wording")
         ck("Head (excluded at instrument selection)" in t, "F8 S12 table row")
         ck("Excluded a priori" not in t, "F9 S12 old wording gone")
-        ck("Provenance note (R22)." in t, "F10 S12 provenance note")
+        ck("Instrument-selection rule." in t, "F10 S12 selection rule")
         ck("extension site, Table S37" in t, "F11 gate-457 locked string retained (R22 form)")
     ck("Head (excluded at instrument selection)" in read(CSV), "F12 CSV wording")
     ck("Excluded a priori" not in read(CSV), "F13 CSV old wording gone")

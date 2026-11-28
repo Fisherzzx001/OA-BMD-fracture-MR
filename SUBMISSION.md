@@ -11,7 +11,7 @@ The uploadable archive is built by `code/150_build_submission_zip.py` → `Submi
 - Abstract: **349 / 350 words** OK
 - Highlights: **5 bullets**, each <= 85 characters OK
 - References: Vancouver, continuous 1–50 OK
-- Display items: Figure 1–5 + Graphical Abstract; Supplementary figures S1–S24
+- Display items: Figure 1–5 + Table 1–3 = 8 (OAC cap 8); Graphical Abstract and Supplementary figures S1–S24 supplied separately
 
 ## Files ready for upload
 | Item | File | Notes |
@@ -22,7 +22,7 @@ The uploadable archive is built by `code/150_build_submission_zip.py` → `Submi
 | Main figures | `Figures/Figure1_rg_heatmap_13`, `Figure2_MR_forest`, `Figure3_causal_network`, `Figure4_MR_scatter`, `Figure5_MRlap_overlap_correction` (`.png` + `.pdf`) | 5 main figures, exact stems |
 | Graphical Abstract | `Figures/GraphicalAbstract.png` (+ `.pdf`) | |
 | Supplementary figures | `Figures_v18_Suppl/SupplFig1`–`SupplFig24` (`.png`, with `.pdf`/`.tif` alongside) | S1–S24; assembled copies in `Manuscript_Ready/Figures/Supplementary/` |
-| Supplementary tables | `docs/Supplementary/Table_S*.md` | S8, S9, S12–S17, S25–S36 (S18–S24 retired); mirrored under `Manuscript_Ready/Supplementary/` |
+| Supplementary tables | `docs/Supplementary/Table_S*.md` | S8, S9, S12–S17, S25–S37 (S18–S24 retired); mirrored under `Manuscript_Ready/Supplementary/` |
 | CRediT author contributions | `docs/08` Author contributions table | |
 | Analysis code + outputs | public GitHub repo + Zenodo concept DOI | reproducibility material |
 
@@ -30,5 +30,5 @@ The uploadable archive is built by `code/150_build_submission_zip.py` → `Submi
 1. **Public GitHub repository** — DONE: <https://github.com/Fisherzzx001/OA-BMD-fracture-MR>.
 2. **Zenodo DOI** — DONE: concept DOI `10.5281/zenodo.23400860` (<https://doi.org/10.5281/zenodo.23400860>), minted via the GitHub–Zenodo integration; resolves to the latest archived release.
 3. **Data availability backfill** — DONE: real repository URL and DOI are in `docs/08`, the cover letter and the medRxiv title page. Revisions after the v2.8 archive snapshot are reflected in the repository and submitted text, not retroactively in the deposit.
-4. **Preregistration** — DONE: `docs/118_OSF预注册_OA_BMD_fracture.md` archived in the same Zenodo deposit; OSF mirror at <https://doi.org/10.17605/OSF.IO/CSMP7>.
+4. **Preregistration** — DONE: the authors' independent preregistration archived in the same Zenodo deposit; OSF mirror at <https://doi.org/10.17605/OSF.IO/CSMP7>.
 5. **Release v2.9** — PENDING: requires separate authorisation and a `.zenodo.json` version bump before publishing.

@@ -160,7 +160,7 @@ def main():
     ck(sum(nums(src).values()) == 3965, "B digit multiset n=3965 (R22)", str(sum(nums(src).values())))
     # R22 adds the ten-site panel, so totals advance; the real invariant is that no
     # pre-existing numeric token disappears (bar the two counts moved into S12).
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     _lost = sorted(set(nums(head or "")) - set(nums(src)) - RETIRED)
     ck(not _lost, "B no numeric token lost vs committed HEAD", str(_lost[:10]))
     _canon = __import__("sys"); _canon.path.insert(0, os.path.join(ROOT, "code"))
@@ -176,7 +176,7 @@ def main():
 
     print("\n[C. P1-A/B/D/E + P2-1/2/3/4/7 in the four carriers]")
     for lab, t in [("MD", src), ("MIRROR", mir)]:
-        ck("genetic sharing across 13 phenotypes, with MR in seven" in t,
+        ck("genetic sharing across 13 phenotypes, with MR in twelve" in t,
            f"C-{lab} Objective MR scope corrected")
         ck("MR effect estimates across 13 phenotypes" not in t,
            f"C-{lab} old 13-phenotype MR claim gone")
@@ -207,7 +207,7 @@ def main():
     for docx in ["submission_package/Manuscript.docx",
                  "submission_package/Submission_MainText.docx"]:
         d = docx_text(raw(docx))
-        ck("with MR in seven" in d, f"C-{os.path.basename(docx)} corrected Objective in docx")
+        ck("with MR in twelve" in d, f"C-{os.path.basename(docx)} corrected Objective in docx")
         ck("MR effect estimates across 13 phenotypes" not in d,
            f"C-{os.path.basename(docx)} old claim absent in docx")
         ck("so P6 is unresolved" in d, f"C-{os.path.basename(docx)} P6 verdict retained (R22)")

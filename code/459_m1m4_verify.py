@@ -151,8 +151,9 @@ def main():
                     "conditional F<10", "sensitivity bounds"]),
         ("S34", S34, ["Interpretive note (M3)", "femoral-neck DXA-BMD estimate from a different consortium",
                       "p=0.018", "bounds the absolute magnitude rather than certifying"]),
-        ("S33", S33, ["Interpretive note (M4→X3)", "docs/118_OSF预注册",
-                      "alpha = 0.005 for the ten pairwise contrasts", "analysis-defined, not prospectively preregistered"]),
+        ("S33", S33, ["Multiplicity families are analysis-defined",
+                      "analysis-defined correction families", "derived post-hoc predictions",
+                      "Bonferroni alpha=0.005"]),
     ]:
         t = read(paths[0])
         flat = norm(t)

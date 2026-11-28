@@ -60,8 +60,8 @@ BAD = ["1000G EUR panel unavailable", "panel unavailable",
 GOOD_BODY = ["Strict clumping completed for all ten sites",
              "no site is deferred for scope",
              "Instrument shortage drove no exclusion"]
-GOOD_S12 = ["Provenance note (R22)", "strict_clump_summary.csv",
-            "8,550,156 variants", "code/494_deferred_bmd_sites.py"]
+GOOD_S12 = ["Instrument-selection rule.", "strict_clump_summary.csv",
+            "8,550,156 variants", "229–345 GWS loci"]
 
 checks = []
 
@@ -124,7 +124,7 @@ def main():
         nm = os.path.dirname(p).split(os.sep)[-1]
         ck(not any(b in ts for b in BAD), f"C-{nm}/S12 no 'panel unavailable'")
         ck(all(squash(g) in ts for g in GOOD_S12), f"C-{nm}/S12 all 4 provenance markers present")
-        ck(t.count("Provenance note (R22)") == 1, f"C-{nm}/S12 exactly 1 provenance note")
+        ck(t.count("Instrument-selection rule.") == 1, f"C-{nm}/S12 exactly 1 selection rule")
         # five deferred reason cells rewritten
         n_new = t.count("extension site, Table S37")
         ck(n_new == 5, f"C-{nm}/S12 5 extension rows marked as analysed", n_new)
@@ -162,7 +162,7 @@ def main():
         hn, wn = stats_nums(head), stats_nums(body)
         # R22: ten-site panel adds numbers; the invariant is that no pre-R22
         # statistic disappears except the two GWS counts moved into S12/S37.
-        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
         lost = sorted(set(hn) - set(wn) - RETIRED)
         ck(not lost and len(wn) == 3965,
            "D no pre-R22 numeric token lost; multiset n=3965 (R22)",
@@ -176,7 +176,7 @@ def main():
     probe2 = "Strict clumping completed for all ten sites (Table S12)"
     ck(probe2 in probe2 and all(g in probe2 for g in [GOOD_BODY[0]]),
        "E-negative GOOD detector recognises injected new phrase")
-    ck("Provenance note (R22)" in "x Provenance note (R22) y",
+    ck("Instrument-selection rule." in "x Instrument-selection rule. y",
        "E-negative provenance detector fires")
     import io
     ck(len(list(csv.reader(io.StringIO("a,b,c,d,e\n1,2,3,4,5")))) == 2,

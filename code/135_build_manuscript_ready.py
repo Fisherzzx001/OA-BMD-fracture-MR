@@ -169,7 +169,7 @@ The independent OSF preregistration is **<https://doi.org/10.17605/OSF.IO/CSMP7>
 
 | File | Item |
 |---|---|
-| `01_Manuscript.md` | Full manuscript: title page, highlights, abstract, Introduction, Methods, Results, Discussion, figure legends, Tables 1–4, declarations, references, supplementary-material list |
+| `01_Manuscript.md` | Full manuscript: title page, highlights, abstract, Introduction, Methods, Results, Discussion, figure legends, Tables 1–3, declarations, references, supplementary-material list |
 | `02_Cover_letter.md` | Cover letter (no placeholders) |
 | `Figures/Main/` | Figure 1–5 and Graphical Abstract ({n_main_files} files) |
 | `Figures/Supplementary/` | Supplementary Figures S1–S24 ({n_supp_files} files, PNG/PDF/TIF) |

@@ -242,7 +242,7 @@ BODY_NEW = {
     "P2-3 directional pleiotropy flagged": "carries directional pleiotropy",
     # R19 P1-B further qualifies the critical 2/5 as nominal in Highlights;
     # the causal-downgrade assertion is preserved against the new landed string.
-    "P2-1 Highlights 因果降调(7/10 sites)": "raises knee-OA risk (7/10 nominal) and lowers fracture",
+    "P2-1 Highlights 因果降调(7/10 sites)": "associates with higher knee-OA risk (7/10 nominal), lower fracture risk",
     "P2-4 achieved power 标 post-hoc": "achieved power is computed post-hoc",
 }
 def flat(s):
@@ -269,7 +269,7 @@ for item, old in [
 # 补表实质断言（独立补表文件，不计正文词数）
 s14 = read("docs/Supplementary/Table_S14_ancestry.md")
 record("P1-2 S14 修正 12% 误标并说明几何平均",
-       "mislabeled the geometric-mean figure" in s14 and "geometric-mean overlap" in s14
+       "~12% figure refers to the geometric-mean overlap" in s14 and "geometric-mean overlap" in s14
        and "~34–36% on the literal 70%-of-BMD basis" in s14)
 record("P1-2 S14 MRlap 校正对照 vs GEFOS (1.475/1.521)",
        "1.475" in s14 and "1.521" in s14 and "not a strictly two-sample comparison" in s14)
@@ -282,14 +282,14 @@ record("P1-4 S17-a 三 K 口径调和",
        "K=0.0964" in s17 and "K=0.096 is" in s17 and "K=0.12 is an external population-prevalence" in s17)
 s33 = flat(read("docs/Supplementary/Table_S33_review_remediation.md"))
 record("P1-2 S33 Part A 三分母齐全 (4.10/11.83/34.10)",
-       "4.10%" in s33 and "11.83%" in s33 and "34.10%" in s33 and "Label correction" in s33)
+       "4.10%" in s33 and "11.83%" in s33 and "34.10%" in s33 and "Denominator convention" in s33)
 record("P1-2 S33 Part B MRlap relative shift",
        "−0.1222→−0.1409" in s33 and "1.475" in s33 and "1.521" in s33)
 record("P1-3 S33 Part C EUR-only 5/5 方向一致 + GO×FinnGen r_g",
        "Sign agrees" in s33 and "0.137" in s33 and "not publicly reconstructible" in s33)
 record("P2-2 S33 Part D 反向 79→69 + Egger 翻转",
        "79 harmonised instruments" in s33 and "p=0.0392" in s33 and "p=0.376" in s33
-       and "excluded from the deliverable" in s33)
+       and "earlier uncorrected-scale pipeline" in s33)
 s27s = read("docs/Supplementary/Table_S27_hip_oa_replication.md")
 record("P2-5 S27 标题/导语 cross-site 且非独立队列",
        "Within-study cross-site" in s27s and "not an independent cohort" in s27s)

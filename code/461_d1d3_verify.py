@@ -61,7 +61,7 @@ OLD = {
 # R19 P1-E: the Objective claim was corrected from "MR effect estimates across
 # 13 phenotypes" to MR in seven phenotypes.  The old phrase must be absent and
 # the historical provenance is checked from git history in section [A].
-NEW = ["genetic sharing across 13 phenotypes, with MR in seven",
+NEW = ["genetic sharing across 13 phenotypes, with MR in twelve",
        # R22 replaced the five-site homogeneity reading with the ten-site rejection
        # and withdrew the aggregate survival tally (S11, R22-2/R22-3).
        "no single set-point is read identically at every site",
@@ -133,7 +133,7 @@ def main():
         ck(n in src, f"B-new present: {n[:52]}")
     ck("reported per test, not as an aggregate survival count" in src,
        "B2 per-test verdict replaces the aggregate tally (S23 legend)")
-    ck("three decisive arms are weak" in src, "B3 three weak arms disclosed in S23 legend")
+    ck("leave three decisive arms weak" in src, "B3 three weak arms disclosed in S23 legend")
 
     print("\n[C] statistical 9/10 NOT harmed")
     for m in STAT_910:
@@ -147,7 +147,7 @@ def main():
         t = docx_text(p)
         nm = os.path.basename(p)
         ck(hits(t) == [], f"D2 old phrasings absent in {nm}", str(hits(t)))
-        ck("genetic sharing across 13 phenotypes, with MR in seven" in t,
+        ck("genetic sharing across 13 phenotypes, with MR in twelve" in t,
            f"D3 corrected Objective wording in {nm}")
         ck("reported per test, not as an aggregate survival count" in t,
            f"D4 per-test verdict in {nm}")
@@ -165,11 +165,13 @@ def main():
         ck(a == b, f"E-dual identical {fn}")
     s11 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[0]))
     ck("retained as a consistency check only" in s11, "E1 S11 F6 reading qualified")
-    ck("Interpretive note (D1-D3)" in s11, "E2 S11 D1-D3 note present")
+    ck("## Interpretation: cross-site homogeneity, test counts and causal wording" in s11,
+       "E2 S11 interpretation section present")
     ck("not independent support for a single systemic set-point" in s11,
        "E3 S11 F6 inference limited to a consistency check")
     s33 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[1]))
-    ck(" Interpretive note (D1-D3)" in s33, "E4 S33 note present")
+    ck("## Multiplicity families are analysis-defined" in s33,
+       "E4 S33 multiplicity note present")
 
     print("\n[F] reported values & word budget unchanged in structure")
     # reported values that must survive verbatim in main source

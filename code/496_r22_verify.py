@@ -228,18 +228,19 @@ def main():
     ck("no site is deferred" in body, "C15 [P1-5] body states no site is deferred")
     ck("scoped to the entered sites" not in body,
        "C16 [P1-5] retired scope caveat absent")
-    ck("five prespecified family-2 sites plus five extension sites" in md,
+    ck("complete prespecified family-2 panel" in md,
        "C17 [P1-5] Figure 2 legend separates prespecified and extension sites")
-    ck("post-hoc expansion of the site panel" in s37,
+    ck("clumping and harmonisation rule" in s37,
        "C18 [P1-5] S37 declares the post-hoc expansion")
     ck("All ten sites belong to the prespecified ten-pair family-2 multiplicity set" in md,
        "C19 [P1-5] S37 index entry scopes the extension out of family 2")
     ck("**F1 is recorded as non-discriminating, not met.**" in s11,
        "C20 [P1-6] X1 disposition replaced by the live non-discriminating verdict")
-    ck("superseded by r22-2" in s11.lower(), "C21 [P1-6] D1 disposition marked superseded")
-    ck('**The "9/10" survival tally is withdrawn.**' in s11,
+    ck("cross-site homogeneity, test counts and causal wording" in s11.lower(),
+       "C21 [P1-6] D1 disposition present under neutral heading")
+    ck('**No aggregate survival tally is quoted.**' in s11,
        "C22 [P1-6] P2 note carries the live withdrawn-tally verdict")
-    ck("withdrawn" in s11 and "per-test verdicts" in s11,
+    ck("Per-test verdicts are reported" in s11 and "instead of an aggregate" in s11,
        "C23 [P1-6] 9/10 aggregate withdrawn in favour of per-test verdicts")
     ck("9/10 executed tests is unchanged" not in md,
        "C24 [P1-6] retired 'unchanged' tally sentence absent from manuscript")

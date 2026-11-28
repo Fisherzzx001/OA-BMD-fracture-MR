@@ -85,8 +85,8 @@ NEW_SUPP = {
         ("S17e legs zero",       "the legs interval (−0.003 to +0.132)"),
         ("S17f exclusion",       "0.0897 / 0.0937 / 0.1047"),
         ("S17f incommensurable", "Forward and reverse β are **not** on one scale"),
-        ("S17g block",           "### S17-g. Three statistical distinctions behind the N3/N4/N5/N6 remediation"),
-        ("S17g no-values-change","No reported β/SE/p/OR/CI was changed by this remediation."),
+        ("S17g block",           "### S17-g. Three statistical distinctions"),
+        ("S17g no-values-change","No reported β/SE/p/OR/CI is affected."),
     ],
     "S14": [
         ("S14 N7 correction",    "Correction of an earlier over-reading (N7)"),

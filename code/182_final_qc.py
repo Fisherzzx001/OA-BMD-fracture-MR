@@ -301,7 +301,7 @@ miss_main = [f"Figure{i}" for i in range(1, 6)
              if not any(f.startswith("Figure%d_" % i) for f in main_files)]
 if not any(f.startswith("GraphicalAbstract") for f in main_files):
     miss_main.append("GraphicalAbstract")
-record("G. 物料清单", "主图 Figure 1–5 + Graphical Abstract (6)",
+record("G. 物料清单", "主图 Figure 1–5 + Table 1–3 = 8 display items; Graphical Abstract 另附",
        not miss_main, ("missing: " + str(miss_main)) if miss_main else "全部存在")
 
 miss_s = ["S%d" % i for i in range(1, 25)

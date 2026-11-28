@@ -74,7 +74,7 @@ def main():
     src = read(MD)
     print("\n[A. counted invariants vs git HEAD]")
     pre = head_blob()
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
     ck(not _lost and sum(nums(src).values()) == 3965,
        "A1 multiset n=3965, no token lost vs HEAD", f"lost={_lost[:8]}")
@@ -109,7 +109,8 @@ def main():
     ck("Not Causal Pathways to Fracture" not in read(PRE01), "D1 preprint01 old false title gone")
     ck("×3.543 N-reconstruction 从未应用" in read(PRE02), "D2 preprint02 scale ruling landed")
     ck("β=Z·SE 重构" not in read(PRE02) and "≈3.54×），已统一校正" not in read(PRE02), "D3 preprint02 old N-reconstruction gone")
-    ck("2,359 words" not in read(README) and "3,994 words" in read(README), "D4 root README word count updated")
+    ck("2,359 words" not in read(README) and "3,987 words" in read(README),
+       "D4 root README word count updated")
 
     print("\n[E. P1-5 / P1-9 / P2-8 cover dual]")
     for rel in COVER:

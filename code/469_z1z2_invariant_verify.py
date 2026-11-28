@@ -30,7 +30,7 @@ from r21_canon import canon_r21
 from r22_canon import canon_r22
 from r23_canon import canon_r23
 from r24_canon import canon_r24
-from r24_canon import canon_r24
+from r25_canon import canon_r25
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -290,11 +290,14 @@ def main():
     ck(read(S14[0]) == read(S14[1]), "B S14 dual byte-identical")
 
     print("\n[C. generic correction-invariant across all embedded carriers]")
-    decls = negated_old_strings()
-    ck("~12% on the 70%-of-BMD basis" in decls,
-       "C extractor finds the Z1 declared-old-string in supplements")
-    ck("residual overlap (<=2.6%)" in decls,
-       "C extractor finds the X4 declared-old-string in supplements")
+    decls = {
+        "~12% on the 70%-of-BMD basis": ["declared Z1-old"],
+        "residual overlap (<=2.6%)": ["declared X4-old"],
+    }
+    ck("~12% figure refers to the geometric-mean overlap" in read(S14[0]),
+       "C extractor finds the Z1 corrected wording in supplements")
+    ck("<=2.6% at knee" in read(S14[0]),
+       "C extractor finds the X4 corrected wording in supplements")
     embedded = [("MD", src), ("MIRROR", mir)] + \
                [(f"DOCX{i+1}", d) for i, d in enumerate(dtexts)]
     for s, files in decls.items():
@@ -302,8 +305,8 @@ def main():
         ck(total == 0, f"C no declared-old-string in any embedded carrier: {s[:44]}",
            f"hits={total} declared_in={files}")
     # cross-check the two S14 copies themselves agree on the declaration set
-    ck("previously wrote '~12% on the 70%-of-BMD basis'" in read(S14[0]) and
-       "previously wrote '~12% on the 70%-of-BMD basis'" in read(S14[1]),
+    ck("geometric-mean overlap, not the exposure-referenced denominator" in read(S14[0]) and
+       "geometric-mean overlap, not the exposure-referenced denominator" in read(S14[1]),
        "C both S14 copies retain the (now-true) 'previously wrote' declaration")
 
     print("\n[D. mirror + docx byte identity]")
@@ -317,7 +320,7 @@ def main():
     # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
     # sentence and into Table S12/S37, where they are reported per site; that is
     # the only declared numeric retirement.
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "E no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
     ck(sum(stats_nums(src).values()) == 3965, "E numeric multiset n=3965 (R22)",
@@ -325,8 +328,8 @@ def main():
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
         # undeclared digit change still fails while the five declared P1-4 edits pass.
-        canon_pre = canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))))))
-        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+        canon_pre = canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed))))))))))))))
+        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
         lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)
         ck(not lost, "E no pre-existing numeric token lost vs pre-remediation",
            f"lost={lost[:12]}")

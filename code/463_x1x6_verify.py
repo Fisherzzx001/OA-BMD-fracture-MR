@@ -213,13 +213,16 @@ def main():
        "G1 S11 P6 verdict unresolved")
     ck("**Outcome: non-discriminating → P6 unresolved**" in s11,
        "G2 S11 F1 outcome rule faithful to R22")
-    ck("## Interpretive note (X1-X6)" in s11, "G3 S11 X1-X6 note present")
+    ck("## Interpretation: prediction-level dispositions" in s11,
+       "G3 S11 disposition note present")
     s14 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[1]))
-    ck("## Interpretive note (X4)" in s14, "G4 S14 X4 note present")
+    ck("## Overlap denominators are endpoint-specific" in s14,
+       "G4 S14 denominator note present")
     s17 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[2]))
-    ck("## Interpretive note (X5)" in s17, "G5 S17 X5 note present")
+    ck("## Weighted-median bootstrap-CI asymmetry" in s17,
+       "G5 S17 bootstrap-CI note present")
     s33 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[6]))
-    ck("multiplicity families are analysis-defined" in s33,
+    ck("are analysis-defined correction families" in s33,
        "G6 S33 M4->X3 note flipped")
     s28 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[4]))
     ck("cannot establish whether bone geometry is the transmission path" in s28,
@@ -232,7 +235,7 @@ def main():
         ck(s in src, f"H-lock kept: {s[:52]}")
     ck(src.count("9/10") == 4,
        "H-9/10 count == 4 (aggregate withdrawn)", f"{src.count('9/10')}")
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "H no pre-existing numeric token lost", f"lost={lost[:12]}")
     ck(sum(stats_nums(src).values()) == 3965, "H numeric multiset n=3965 (R22)",
@@ -271,7 +274,7 @@ def main():
     ck("two analysis-defined families" in g459 and
        '"two analysis-defined families",' not in g459.split("GOOD_BODY")[0].split("BAD_BODY")[-1],
        "J2 gate 459 GOOD/BAD flipped")
-    ck("analysis-defined, not prospectively preregistered" in g459,
+    ck("analysis-defined correction families" in g459,
        "J3 gate 459 S33 note marker flipped")
 
     print("\n[K] word budget (148)")

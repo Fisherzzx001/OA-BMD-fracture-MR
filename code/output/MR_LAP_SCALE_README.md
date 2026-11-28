@@ -1,8 +1,12 @@
-# MRlap deposit — scale warning (R22 P2-8)
+# MRlap deposit — scale warning
 
 `code/output/mrlap_overlap_results.csv` was produced by MRlap v0.0.3.3 with its
 default 500-kb pruning. It re-clumps the instruments and reports beta on its own
-unstandardised raw scale; `observed_effect` is **not** the primary-table IVW beta.
+unstandardised raw scale; `observed_effect` is **not** the primary-table IVW beta. Transferring the
+relative displacement from this pruned instrument set onto the primary table
+assumes the relative correction is approximately instrument-set invariant;
+that assumption is not tested and the transferred values are a sensitivity
+bound only.
 
 | pair class | observed_effect / primary-table beta |
 | --- | --- |

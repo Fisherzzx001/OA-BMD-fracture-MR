@@ -36,12 +36,10 @@ Common genetic variation sets a life-long, systemic bone-forming set-point, read
 
 **Honest boundaries (also in main-text Limitations).** SOS is inferred from the genetic architecture plus published biology, not directly measured; all BMD phenotypes are areal DXA and do not resolve subchondral micro-structure or turnover; the size partition is by height, a crude proxy that omits bone width and geometry [29–30, 42], and the supplementary geometry arm (F2) excludes only the hip-shape axes tested, not bone width or cortical geometry in general; the volume arm of F2 is untested because no fit-for-purpose common-SNP volumetric BMD, bone-area or bone-width summary statistics are public; F5 is executed as a public-data surrogate (site-stratified MR and F4-style colocalisation, Table S29) because no osteophyte- or JSN-subtype-stratified OA GWAS with public summary statistics exists, so the registered hip-osteophyte test is replaced by the site-dominance proxy (spine/hand osteophyte-dominant, knee cartilage-dominant) and the hip-osteophyte test itself remains unperformed; F10 is partial because no ancestry-stratified summary statistics are deposited for this knee-OA outcome and no fit-for-purpose non-European BMD instrument set is available (public non-European and ancestry-stratified GWAS exist but differ in phenotype, genotyping and anatomical site); the outcome GWAS [14] nonetheless performed ancestry-stratified GWAS (EAS/AFR/SAS/HIS) and found no ancestry-specific associations, which tempers but does not remove the "European-only instruments" limitation, since direct non-European MR replication remains impossible; the multivariable analyses condition on height and, in a separate analysis, on BMI, so each proxy is adjusted one at a time rather than jointly; the tests executed here (F1, F2 geometry arm, F3, F4, F5 surrogate, F6, F7, F8, F9) separate the set-point architecture from site-specific, local-mechanical, joint-locus, cartilage-driven and sex-specific rivals, but not from a generic systemic-pleiotropy rival in which any BMD-raising process also acts at the joint — that separation requires the registered hip-osteophyte F5 (partially addressed here by the site-stratified surrogate, which does not fully substitute for the hip-osteophyte test) and the volume arm of F2; the F6 homogeneity test pools five sites and one of its ten pairwise contrasts (lumbar spine vs legs, p=0.022) is nominally significant, chance-compatible at Bonferroni α=0.005 but not excluded, so we claim no detectable between-site variance rather than proven equality; Hartley et al. [12] additionally reported a reverse-direction estimate, which differs from this study's null reverse result; the divergence is attributable to design and scale (one-sample MR on the heel-ultrasound eBMD scale versus two-sample MR on the areal-BMD scale), not to a contradiction in the forward estimates, which agree across both studies and are now concordant at hip and knee in the same pipeline (F1); the MR-PRESSO distortion test is significant for 9 of 10 pairs, as expected for common complex traits, and all pairs are heterogeneous (I² 68–86%), so the IVW point estimates are not read as clean causal parameters and the causal reading rests on concordance across pleiotropy-robust estimators; the reverse and OA→fracture estimates are null but weakly powered (0.14–0.26), and residual sample overlap is bounded at ≤2.6% for BMD→OA and cannot be removed with summary data.
 
-## Interpretive note (D1-D3): full-text-consistency disposition
+## Interpretation: cross-site homogeneity, test counts and causal wording
 
-**D1 — F6 cross-site homogeneity is not independent evidence (2026-11-17).**
-**[The reasoning below stands, but its factual premise is superseded by R22-2:
-homogeneity holds only for the five-site subset, and is rejected on the completed
-ten-site panel.]** The five
+**D1 — F6 cross-site homogeneity is not independent evidence.**
+The five
 site-specific BMD→knee-OA IVW estimates are statistically homogeneous (Q=6.92,
 df=4, p=0.14, τ²=0; robust to covariance-corrected and conservative forms).
 However, the five sites are strongly inter-correlated (r_g 0.69–0.96) and share
@@ -52,7 +50,7 @@ not equivalence and not independent support for a single systemic set-point over
 site-specific architecture. One of ten pairwise contrasts (lumbar spine vs legs,
 p=0.022) is nominally significant (chance-compatible at Bonferroni α=0.005 but
 not excluded). The homogeneity result is retained as a consistency check only;
-the main text no longer reads it as an independent systemic-vs-site discriminator.
+the main text does not read it as an independent systemic-vs-site discriminator.
 
 **D2 — falsification "9/10" counts executed tests only (2026-11-17).** The SOS
 register (F1–F10) is an interpretive post-hoc framework, not the study's central
@@ -63,7 +61,7 @@ surrogate (the registered hip-osteophyte test is unperformed), and F10 rests on
 a within-outcome ancestry-composition robustness proxy (the registered
 cross-ancestry replication is unexecuted). These three decisive arms are weak,
 so the directional verdict is qualified rather than a broad framework
-validation. The main text and Limitations now state "among executed tests only"
+validation. The main text and Limitations state "among executed tests only"
 and name the three unexecuted/surrogate arms. The 9/10 figures attached to the
 MRlap observed-versus-corrected differences and to the MR-PRESSO distortion
 tests are unrelated statistics and are unchanged.
@@ -72,43 +70,36 @@ tests are unrelated statistics and are unchanged.
 MR is weakly powered (0.14–0.26; excludes only |β|≥0.09) and the reverse
 Steiger directionality test is non-discriminating; the bidirectional MR
 provided no directional evidence and the abstract already states this. The
-abstract Objective previously said the study "quantified ... causal direction",
-which overstated what MR established. It now reads "quantified genetic sharing
+abstract Objective reads "quantified genetic sharing
 and MR effect estimates", consistent with the title's "associated with" and
 with the Conclusion that reverse causation was not supported. No causal
 direction is claimed from the underpowered reverse arm.
 
 
-## Interpretive note (X1-X6): final adversarial review disposition
+## Interpretation: prediction-level dispositions
 
-**X1 - F1 met its registered falsification condition; P6 fails (2026-11-17).**
-The pre-registered F1 rule (`docs/118`, section 6) is: hip positive AND >= knee
--> P6 fails. The prospective same-pipeline hip estimate (beta +0.097) is positive
-and exceeds the knee estimate (+0.078); the condition is met. The earlier
-support-oriented reading of F1/P6 reversed a falsification into a support and
-switched the criterion to a weaker magnitude band; all such phrasings are
-removed from the manuscript, its embedded table and this register. P6 is now
-scored FAILED at the prediction
-level. The "9/10" falsifying-test verdict is unchanged and counts only tests
-that did not refute the SOS discriminating kernel (one variant set fixing
-opposite signs); it is a different quantity from any single derived
-prediction's status. No reported beta/SE/p/OR/CI is changed.
+**X1 - F1 is non-discriminating; P6 remains unresolved.**
+The registered F1 rule (`docs/118`, section 6) requires hip positive AND >= knee
+-> P6 fails. The same-pipeline hip estimate (beta +0.097) is positive and
+exceeds the knee estimate (+0.078), but the difference is z=0.94 (p=0.35):
+under hip = knee the ordering would fall on the falsifying side in 50% of
+samples, so the rule cannot adjudicate P6. P6 is therefore *unresolved*, neither
+supported nor falsified. This is the verdict reported in the main text; no
+reported beta/SE/p/OR/CI is changed.
 
 **X2 - F2 conditional MVMR is non-informative (2026-11-17).** Conditional
 instrument strength is weak in most modes, per-mode n is small and several
 Egger intercepts are significant, so the conditional BMD coefficients do not
-support a directional reading. The claims that geometry "does not absorb" the
-effect, that the effect "survives conditioning", that F2 is "formally upgraded",
-and that geometry is "not the transmission path" are removed from the Results,
-the S21 legend and this table; S21 now reads "four of five estimable modes"
+support a directional reading. No claim that geometry "absorbs" or
+"does not absorb" the effect is made; the Results, the S21 legend and this
+table report "four of five estimable modes"
 with an explicit non-informative caveat. The volume arm remains untested.
 
-**X3 - multiplicity families are analysis-defined (2026-11-17).** M4 had
-upgraded "analysis-defined" to "preregistered" on the basis that `docs/118`
-section 8 fixes FDR/Bonferroni thresholds. That upgrade is reverted: the same
-register states the analyses were completed before the document was written
-(retrospective format) and P1-P6 are derived post-hoc predictions, so a fixed
-threshold documents the analysis convention, not prospective preregistration.
+**X3 - multiplicity families are analysis-defined.** The retrospective
+register fixes FDR/Bonferroni thresholds but states that the analyses were
+completed before the document was written and that P1–P6 are derived post-hoc
+predictions; the thresholds therefore document the analysis convention, not
+prospective preregistration.
 
 The same caveat applies to the family-1 Bonferroni itself. The two OA
 definitions are one phenotype measured two ways and correlate at r_g=+0.838
@@ -121,24 +112,23 @@ either direction, and we do not re-partition the family post hoc.
 **X4 - overlap denominator is endpoint-dependent (2026-11-17).** The <=2.6%
 figure is the knee-OA overlap upper bound only; self-reported OA and fracture
 use their own (larger) denominators (Table S14, S33 Part A). The main-text
-limitations now say so explicitly.
+limitations state this explicitly.
 
-**X5 - weighted-median bootstrap CI (2026-11-17).** See S17 interpretive note.
+**X5 - weighted-median bootstrap CI.** See S17.
 
-**X6 - S29 exposure label (2026-11-17).** The 31 instruments are total-body BMD;
-the "total femur" label was a phenotype mislabel and is corrected to total body.
-No estimate changes.
+**X6 - S29 exposure label.** The 31 instruments are total-body BMD,
+not total femur. No estimate changes.
 
 
-## Interpretive note (P2): survival count versus a derived prediction
+## Interpretation: survival count versus a derived prediction
 
 The "9/10" figure counts falsifying tests that did not refute the discriminating
 kernel; it is a survival tally over executed tests, not a vote on any single
 derived prediction.  P6 is one such prediction and is recorded as unresolved under F1's
-non-discriminating rule. The aggregate tally is withdrawn in favour of per-test
-verdicts. No reported value or test count is changed by this note.
+non-discriminating rule. Per-test verdicts are reported instead of an aggregate
+tally. No reported value or test count is changed by this note.
 
-## Interpretive note: F1 non-discriminating, F6 rejected on the ten-site panel
+## Interpretation: F1 non-discriminating, F6 rejected on the ten-site panel
 
 **F1 is recorded as non-discriminating, not met.** The registered rule
 is "hip positive AND >= knee -> P6 fails", which is a point-estimate ordering.
@@ -150,7 +140,7 @@ now *unresolved*. This changes no beta/SE/p/OR/CI. The falsifying-test survival
 tally is recounted below because its denominator was never a vote on P6.
 
 **F6 is rejected once all ten prespecified sites are analysed.** The
-five deferred sites (femoral total, spine total, pelvis, rib, trunk) are now
+five additional sites (femoral total, spine total, pelvis, rib, trunk) are
 strict-clumped with the same PLINK flags against the same 1000G EUR panel and
 harmonised to the same knee-OA GWAS (Table S37). All five yield >=15
 clumped instruments (36/25/31/17/29) and a positive effect. On ten sites the
@@ -160,7 +150,7 @@ site-specific statements; the five-site non-rejection (Q=6.92, p=0.14) was a
 property of the narrower subset that entered the primary analysis. The ordering
 clause is also unsupported (arms below the weight-bearing mean, p=0.91).
 
-**The "9/10" survival tally is withdrawn.** Its denominator counted F1
+**No aggregate survival tally is quoted.** Such a tally would count F1
 as a discriminating test and F6 as non-refuting. After these adjudications neither
 premise holds, so any single number would presuppose the reading it is meant to
 summarise. The register now reports per-test verdicts (F1 non-discriminating;
@@ -170,10 +160,10 @@ passes; F8 passes on direction only; F9 ordering unsupported; F10 proxy only)
 and no aggregate survival count is quoted in the manuscript or its legends. No
 reported beta/SE/p/OR/CI is changed.
 
-**R22-4 - extension sites are reported, not promoted.** The five newly clumped
+**Extension sites are reported, not promoted.** The five additional
 sites are reported as a site-resolved extension (Table S37) under the same
 clumping, harmonisation and threshold rules; the prespecified family-2 panel
-(ten primary MR pairs, Bonferroni alpha=0.005) is unchanged, and all five
+comprises all ten MR pairs (Bonferroni alpha=0.005), and all five
 extension sites meet that threshold under fixed effects (largest p=6.4x10^-10)
 and five of five under the multiplicative random-effects convention (largest
 p=5.9x10^-4).

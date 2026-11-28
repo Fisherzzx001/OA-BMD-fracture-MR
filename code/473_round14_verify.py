@@ -102,7 +102,7 @@ def main():
     ck(words(body_zone(md))==3987, "F1 body words 3987", words(body_zone(md)))
     ck(check_oac(md), "F2 OAC 148 compliant")
     pre=subprocess.check_output(["git","show","HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],cwd=ROOT).decode("utf-8")
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     lost = sorted(set(stats_nums(md)) - set(stats_nums(pre)))
     ck(not sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED) and
        sum(stats_nums(md).values()) == 3965,

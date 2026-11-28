@@ -242,7 +242,7 @@ def push():
             "4537d4c) plus this release-preparation commit. Wording, table-definition and "
             "interpretive changes only: no reported beta/SE/p/OR/CI changed, no statistical "
             "analysis re-run. Nine checks green (148 346/3992 / 149b SAFE / 182 79/79 / "
-            "310 99/99 / 331 31/31 / 334 18/18 / 336 docx 3997 / 448 141/141 / 450 65/65). "
+            "310 99/99 / 331 31/31 / 334 18/18 / 336 docx 3987 / 448 141/141 / 450 65/65). "
             "Concept DOI: https://doi.org/10.5281/zenodo.23400860")
         rc, out, err = git(["tag", "-a", TAG, "-m", tag_msg])
         print("[push] tag created at HEAD:", rc, err)

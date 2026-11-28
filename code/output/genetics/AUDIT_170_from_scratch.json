@@ -442,5 +442,6 @@
       ]
     ],
     "MDE": 0.302797259161034
-  }
+  },
+  "scale_note": "OR_str values in this audit file are on the unstandardised deposited scale; the manuscript and Table 2 report odds ratios after the case-control conversion 1/sqrt(K(1-K)) = 3.3887 (K=0.0964). The ratio between the two is a unit conversion, not a discrepancy."
 }

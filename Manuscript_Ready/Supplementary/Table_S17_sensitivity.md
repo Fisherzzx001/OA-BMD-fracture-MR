@@ -1,6 +1,7 @@
 ## Supplementary Table S17. Sensitivity analyses requested at review
 
-All values below are computed from first-party artefacts in the submission repository (`code/output/genetics/`); script `code/187_sensitivity_table.py` regenerates this file from those artefacts. No reported beta, SE, p-value or odds ratio is altered anywhere in this table.
+All values below are computed from first-party artefacts and are tabulated
+here for reproducibility. No reported beta, SE, p-value or odds ratio is altered anywhere in this table.
 
 ### S17-a. Uncertainty of the effect-scale reconstruction constant K
 
@@ -26,7 +27,8 @@ Reported values sit in the row 'Reported (median)' (factor 3.389, OR 1.060–1.0
 | leg | 2.29e-05 | 0.0976 | 0.0735 | 0.0283 | 85 |
 | femur neck | 0.000636 | 0.0547 | 0.0538 | 0.0157 | 68 |
 
-Significant at p<0.05 among the five prespecified family-2 sites: **5/5** under the fixed-effect model, **2/5** under the multiplicative convention used as primary, and **3/5** under an additive DerSimonian–Laird τ² implementation. All five point estimates are positive and all five agree in direction under every convention; only the significance count depends on the convention, which is why the causal reading rests on estimator concordance rather than on fixed-effect p-values. **R22 extension (Table S37).** The five previously deferred sites are all significant under fixed effects (largest p=6.4×10⁻¹⁰) and all five remain significant under the multiplicative random-effects convention (p=2.9×10⁻⁴ to 3.1×10⁻⁸), so on the complete ten-site panel the counts are **10/10** fixed-effect and **7/10** multiplicative random-effects; the three that do not survive random effects (arms, legs, femoral neck) are the three smallest effects. This does not change any number in the five-site table above, which remains the prespecified family-2 analysis.
+Significant at p<0.05 among the five prespecified family-2 sites: **5/5** under the fixed-effect model, **2/5** under the multiplicative convention used as primary, and **3/5** under an additive DerSimonian–Laird τ² implementation. All five point estimates are positive and all five agree in direction under every convention; only the significance count depends on the convention, which is why the causal reading rests on estimator concordance rather than on fixed-effect p-values. **Complete ten-site panel (Table S37).** The five additional sites are all significant under fixed effects (largest p=6.4×10⁻¹⁰) and all five remain significant under the multiplicative random-effects convention (p=2.9×10⁻⁴ to 3.1×10⁻⁸), so on the complete ten-site panel the counts are **10/10** fixed-effect and **7/10** multiplicative random-effects; the three that do not survive random effects (arms, legs, femoral neck) are the three smallest effects. This does not change any number in the five-site table above, which presents
+the primary subset of the ten-pair family-2 panel.
 
 ### S17-c. Change in the IVW estimate on removal of MR-PRESSO outliers (all ten pairs)
 
@@ -76,20 +78,20 @@ At arms and legs the most pleiotropy-robust single estimator is roughly one-thir
 
 The reverse analysis uses 69 OA instruments versus 16–31 per forward BMD site, yet its achieved power is 0.14–0.26 against 0.93–1.00 forward. Instrument count is not the driver of power: the exposure variance explained is. From `instrument_strength_steiger.csv`, forward BMD→OA pairs have R²_exposure 0.034–0.063, whereas the OA→BMD pairs have R²_exposure≈0.0003, because OA liability has low SNP heritability (h²=0.035) versus 0.26–0.39 for BMD. With near-zero exposure R² the non-centrality parameter stays small regardless of instrument number. The reverse MDE (0.089–0.090 in Table 3) is 2.8 × the fixed-effect IVW SE (≈0.032) and is a **design-sensitivity** quantity, not an exclusion bound: the exclusion limit is the 95% CI upper bound |β| + 1.96 SE = 0.0897 / 0.0937 / 0.1047 for OA→fracture / OA→BMD_total / OA→BMD_femoral_neck, all at or above the MDE and 16.9% above it at the femoral-neck site. Achieved power is post-hoc (observed) power, a deterministic function of the observed p value that cannot independently explain a null; see the Table 3 note for the full adjudication. Forward and reverse β are **not** on one scale — forward β is log-odds of OA per SD BMD, reverse β is SD of BMD per unit OA liability (the reverse exposure is a binary liability, not a 1-SD continuous trait) — so forward and reverse MDEs are not commensurable. The power asymmetry is driven by exposure variance explained (low OA h²), not by instrument count and not by a scale difference.
 
-### S17-g. Three statistical distinctions behind the N3/N4/N5/N6 remediation
+### S17-g. Three statistical distinctions
 
-**(i) A Bayesian posterior threshold is not a multiplicity control (N3).** PP.H4≥0.8 is a locus-level decision rule on a posterior probability under fixed priors (p1=p2=1×10⁻⁴, p12=5×10⁻⁶); it controls no frequentist FWER or FDR across the 31 loci. Multiplicity control in this study is confined to the two analysis-defined families in §5 (the 78 LDSC pairs and the ten primary MR pairs). Accordingly the 9/31-versus-0/31 endpoint split is a descriptive count, not multiplicity-adjusted inference. The archived paired-Wilcoxon statistics (one-sided 0.0043, exact two-sided 0.0086) are retained only as a descriptive record: PP.H4 values are locus-specific posteriors rather than sampled observations, so no sampling null distribution exists and the p values carry no frequentist interpretation; they are not used in §2/§3 or in any conclusion. No colocalisation claim is a confirmatory test.
+**(i) A Bayesian posterior threshold is not a multiplicity control.** PP.H4≥0.8 is a locus-level decision rule on a posterior probability under fixed priors (p1=p2=1×10⁻⁴, p12=5×10⁻⁶); it controls no frequentist FWER or FDR across the 31 loci. Multiplicity control in this study is confined to the two analysis-defined families in the Limitations (the 78 LDSC pairs and the ten primary MR pairs). Accordingly the 9/31-versus-0/31 endpoint split is a descriptive count, not multiplicity-adjusted inference. The archived paired-Wilcoxon statistics (one-sided 0.0043, exact two-sided 0.0086) are retained only as a descriptive record: PP.H4 values are locus-specific posteriors rather than sampled observations, so no sampling null distribution exists and the p values carry no frequentist interpretation; they are not used in §2/§3 or in any conclusion. No colocalisation claim is a confirmatory test.
 
-**(ii) Sign concordance is not robustness evidence (N4/N5).** Weighted-median point estimates fall to about one-third (arms) and two-fifths (legs) of IVW, the legs bootstrap interval crosses zero, and MR-PRESSO removes only the 0–3 detected outliers per pair while 9/10 global distortion tests remain significant. Outlier removal therefore addresses detectable outlying variants, not systematic (balanced) horizontal pleiotropy, and is not offered as robustness evidence. The multi-estimator grids (Figs S11/S20) show direction agreement only.
+**(ii) Sign concordance is not robustness evidence.** Weighted-median point estimates fall to about one-third (arms) and two-fifths (legs) of IVW, the legs bootstrap interval crosses zero, and MR-PRESSO removes only the 0–3 detected outliers per pair while 9/10 global distortion tests remain significant. Outlier removal therefore addresses detectable outlying variants, not systematic (balanced) horizontal pleiotropy, and is not offered as robustness evidence. The multi-estimator grids (Figs S11/S20) show direction agreement only.
 
-**(iii) MDE, exclusion limit and post-hoc power are distinct (N6).** MDE is design sensitivity at 80% power; the exclusion limit of a null result is the 95% CI upper bound; achieved power is post-hoc and circular as an explanation of non-significance. These are quantified in the Table 3 note and §S17-f. No reported β/SE/p/OR/CI was changed by this remediation.
+**(iii) MDE, exclusion limit and post-hoc power are distinct.** MDE is design sensitivity at 80% power; the exclusion limit of a null result is the 95% CI upper bound; achieved power is post-hoc and circular as an explanation of non-significance. These are quantified in the Table 3 note and §S17-f. No reported β/SE/p/OR/CI is affected.
 
 
-## Interpretive note (X5): weighted-median bootstrap-CI asymmetry
+## Weighted-median bootstrap-CI asymmetry
 
 S17-e discloses that the percentile bootstrap intervals for the weighted median
 are right-skewed (point estimate near the lower bound, e.g. arms +0.026 with
-0.019-0.217; legs interval crossing zero). The inferential boundary is now
+0.019-0.217; legs interval crossing zero). The inferential boundary is
 stated: with 16-31 instruments the Bowden weights (beta_exposure/SE_outcome)^2
 are highly uneven, so a few instruments dominate and the percentile bootstrap
 distribution acquires a long right tail; a point estimate lying near the lower

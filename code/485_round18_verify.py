@@ -130,7 +130,7 @@ def main():
     for p in (MD, MIR):
         s = T[p]; tag = os.path.basename(p)
         ck("MR ran in eight phenotypes" not in s, "%s no eight-phenotype claim" % tag)
-        ck("MR ran in seven phenotypes with clumped instruments (ten BMD sites, knee OA, any-fracture)" in s,
+        ck("MR ran in twelve phenotypes with clumped instruments (ten BMD sites, knee OA, any-fracture)" in s,
            "%s seven-phenotype scope" % tag)
         ck("both OA definitions, any-fracture" not in s, "%s no selfrep-in-MR claim" % tag)
         ck("random-effects-significant at three" in s, "%s BMI RE three-site bound (R22 P1-4)" % tag)
@@ -223,8 +223,8 @@ def main():
     for p in (MD, MIR):
         s = T[p]; tag = os.path.basename(p)
         ck("reproduce every table and figure" not in s, "%s no universal reproduction promise" % tag)
-        ck("needed to regenerate the reported values" in s, "%s scoped reproduction promise" % tag)
-        ck("environment-specific cache paths" in s, "%s cache limitation disclosed" % tag)
+        ck("derived outputs needed to regenerate" in s, "%s scoped reproduction promise" % tag)
+        ck("Bulk intermediates" in s, "%s cache limitation disclosed" % tag)
     for num, fn in [("S25", "Table_S25_tissue_enrichment.md"), ("S26", "Table_S26_eqtl_coloc.md"),
                     ("S27", "Table_S27_hip_oa_replication.md"), ("S28", "Table_S28_geometry_arm.md"),
                     ("S29", "Table_S29_osteophyte.md"), ("S30", "Table_S30_ldsc_site_rg.md")]:
@@ -277,7 +277,7 @@ def main():
     ck(words(ca) == 349 and words(ca) <= words(h[0]) + 3, "abstract 349 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
     ck(words(cb) == 3987 and words(cb) <= 4000, "body 3987 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
     _head = stats_nums(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     _lost = sorted(set(_head) - set(stats_nums(md)) - RETIRED)
     ck(not _lost and sum(stats_nums(md).values()) == 3965,
        "numeric multiset n=3965, no token lost", "lost=%s" % _lost[:8])

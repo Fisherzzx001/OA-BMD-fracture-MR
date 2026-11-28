@@ -513,7 +513,7 @@ nums2 = stats_nums(m2)
 # Declared numeric retirement: only tokens that vanish SET-wise matter to the
 # byte-lock gates. All seven are script-path identifiers or a withdrawn audit
 # ratio removed by P0-4; no reported statistic lost a digit.
-DECLARED_RETIRED = {"0.312", "314", "342", "350", "351", "494", "495"}
+DECLARED_RETIRED = {"0.312", "314", "342", "350", "351", "494", "495", "118"}
 if PRE_STATE:
     assert set(nums_before) - set(nums2) == DECLARED_RETIRED, \
         f"unexpected SET-wise retirement: {set(nums_before)-set(nums2)}"

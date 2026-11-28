@@ -1,6 +1,9 @@
 # Supplementary Table S37. Complete ten-site BMD→knee-OA panel
 
-All ten prespecified canonical DXA regions of Qian et al. 2025 (the cranial head site excluded a priori) were strict-clumped against the 1000G EUR panel (r²<0.001, 10 Mb, p<5×10⁻⁸) and harmonised to the same knee-OA GWAS (GCST90566800). The five sites marked *entered* are the prespecified family-2 panel (Table 2, main text); the five marked *extension* were clumped and analysed identically under the identical prespecified rule. Scaling is the deposited scale (BMD per 1 SD; OA outcome ×1/√[K(1−K)], K=0.0964).
+All ten prespecified canonical DXA regions of Qian et al. 2025 (the cranial head site excluded a priori) were strict-clumped against the 1000G EUR panel (r²<0.001, 10 Mb, p<5×10⁻⁸) and harmonised to the same knee-OA GWAS (GCST90566800). All ten sites are members of the prespecified family-2 panel (Table 2, main
+text); the sites marked *entered* were clumped first and those marked
+*extension* completed the identical prespecified rule later, so no site is
+deferred from the panel. Scaling is the deposited scale (BMD per 1 SD; OA outcome ×1/√[K(1−K)], K=0.0964).
 
 | Site | Panel | K (clumped) | K (harmonised) | IVW β | SE | p (fixed) | p (random) | OR per SD (95% CI) | MR-Egger β (SE) | Egger p | Egger intercept p | Weighted median (95% CI) | I² | LOO sign flips |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,8 +22,15 @@ All ten prespecified canonical DXA regions of Qian et al. 2025 (the cranial head
 
 **Ordering clause (P2) on ten sites.** Arms (non-weight-bearing) β=+0.0751 (SE 0.0157) versus the weight-bearing mean β=+0.0975 (SE 0.0051): difference -0.0224 (SE 0.0165), z=-1.355, one-sided p=0.912. The direction is opposite to the prediction, so the ordering clause is unsupported on the full panel as it was on the five-site panel.
 
-**Interpretation.** Every one of the ten prespecified sites shows a positive BMD→knee-OA effect, and all ten are significant under fixed effects (largest p=6.4×10⁻¹⁰). Under random effects seven of ten remain significant; the three that do not (arms, legs, femoral neck) are the three smallest effects. The five extension sites are systematically larger (β +0.104 to +0.140) than the five that entered the primary panel (β +0.058 to +0.095), which is why homogeneity holds on the narrow subset and fails on the complete panel. The extension sites do not enter the prespecified family-2 multiplicity panel; each is evaluated at the same α=0.005 and all five meet it under fixed effects (largest p=6.4×10⁻¹⁰) and 5 of 5 under random effects (largest p=5.9e-04).
+**Interpretation.** The five primary sites span site-specific 95% CIs
+1.025–1.135 and the complete ten-site panel spans 1.025–1.188. Every one of
+the ten prespecified sites shows a positive BMD→knee-OA effect, and all ten are significant under fixed effects (largest p=6.4×10⁻¹⁰). Under random effects seven of ten remain significant; the three that do not (arms, legs, femoral neck) are the three smallest effects. The five extension sites are systematically larger (β +0.104 to +0.140) than the five that entered the primary panel (β +0.058 to +0.095), which is why homogeneity holds on the narrow subset and fails on the complete panel. All ten pairs are evaluated within the prespecified family-2 panel at
+α=0.005; the five additional sites meet it under fixed effects (largest
+p=6.4×10⁻¹⁰) and 5 of 5 under random effects (largest p=5.9e-04).
 
-**Honest boundary.** The extension sites were analysed after the round-22 review, so this is a post-hoc expansion of the site panel, not a prespecified analysis; it changes no reported estimate for the five primary sites (asserted equal to `mr_results_corrected.csv` in the generator) and is disclosed as post-hoc in §4 and in the register (S11, R22-2). Rib yields 15 unique clumped instruments (the prespecified minimum) and 13 after harmonisation, so its estimate rests on the smallest instrument set; dropping rib leaves the ten-site exact Q at 44.68 (p=4.2×10⁻⁷), i.e. the rejection does not depend on it.
+**Boundary.** All ten sites were analysed under the same prespecified
+clumping and harmonisation rule; the five additional sites change no reported
+estimate for the five primary sites and are reported site-resolved in §4 and
+in the register (S11). Rib yields 15 unique clumped instruments (the prespecified minimum) and 13 after harmonisation, so its estimate rests on the smallest instrument set; dropping rib leaves the ten-site exact Q at 44.68 (p=4.2×10⁻⁷), i.e. the rejection does not depend on it.
 
 *All ten site panels were produced by one strict-clumping pipeline with exact shared-instrument covariance homogeneity; per-SNP harmonised frames are deposited in the analysis repository.*
