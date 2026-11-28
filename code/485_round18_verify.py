@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 349/body 3987、multiset n=3965、锁定串、
+  F. 不变量：md==mirror、abstract 349/body 3987、multiset n=3958、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 
@@ -33,6 +33,11 @@ R25_SUPP_HEADER_NEW = "     the manuscript's inline supplementary table; no inte
 
 def canon_r25_supp(rel, text):
     return canon_r19_supp(rel, text).replace(R25_SUPP_HEADER_OLD, R25_SUPP_HEADER_NEW)
+
+# R26 P1-1 retires the whole build/audit header comment (it carried an internal
+# slice sha256), so the authorised form of the HEAD text is "header stripped".
+def canon_r26_supp(rel, text):
+    return re.sub(r"\A<!--.*?-->\n\n", "", canon_r25_supp(rel, text), count=1, flags=re.S)
 
 def P(rel): return os.path.join(ROOT, rel)
 
@@ -210,9 +215,13 @@ def main():
     ck("directionally protective estimate" not in T[S31[0]], "S31 standalone old protective gone")
     ck(T[S31[0]] == T[S31[1]], "S31 dual identical")
     body = inline_s31_body(md)
-    sha = hashlib.sha256(body.encode("utf-8")).hexdigest()
-    m = re.search(r"Source slice sha256: ([0-9a-f]{64})", T[S31[0]])
-    ck(bool(m) and m.group(1) == sha, "S31 standalone sha matches inline slice", "%s vs %s" % (m.group(1) if m else "NA", sha))
+    # R26 retired the build-slice sha256 header as an internal audit trace; the
+    # standalone file is now compared to the inline block by content, which is
+    # strictly stronger than comparing a stored hash of it.
+    ck(body != "" and T[S31[0]] == body,
+       "S31 standalone text identical to inline slice",
+       "standalone=%d inline=%d" % (len(T[S31[0]]), len(body)))
+    ck("Source slice sha256" not in T[S31[0]], "S31 carries no internal slice-sha trace")
     ck("All recomputed conditional F values are below" not in T[C483], "code/483 no over-generalising conclusion")
     ck("the OA exposure is %s" in T[C483], "code/483 data-driven conclusion")
     ck(os.path.exists(DEP), "S31 conditional-F deposit exists")
@@ -275,20 +284,20 @@ def main():
                and "Usage of the two h² estimates" in read(P(rel_d)),
                "S30 dual identical with R23 P2-7 usage note")
             continue
-        ck(read(P(rel_d)) == read(P(rel_m)) == canon_r25_supp(rel_d, git_show(rel_d)),
-           "%s S25-S30 no 332 regression (dual == HEAD +R19 canon)" % num)
+        ck(read(P(rel_d)) == read(P(rel_m)) == canon_r26_supp(rel_d, git_show(rel_d)),
+           "%s S25-S30 no 332 regression (dual == HEAD +R19/R26 canon)" % num)
 
     print("\n[F] Global invariants")
     ck(md == T[MIR], "md == byte mirror")
     h = zones(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
     ca, cb = zones(md)
     ck(words(ca) == 349 and words(ca) <= words(h[0]) + 3, "abstract 349 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
-    ck(words(cb) == 3987 and words(cb) <= 4000, "body 3987 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
+    ck(words(cb) == 3991 and words(cb) <= 4000, "body 3991 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
     _head = stats_nums(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     _lost = sorted(set(_head) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 3965,
-       "numeric multiset n=3965, no token lost", "lost=%s" % _lost[:8])
+    ck(not _lost and sum(stats_nums(md).values()) == 3958,
+       "numeric multiset n=3958, no token lost (R26)", "lost=%s" % _lost[:8])
     for lock in ["so P6 is unresolved", "positive AND ≥ knee", "OR 3.00, 95% CI 1.96–4.58", "9/10"]:
         ck(lock in md, "manuscript lock %s" % lock[:26])
     for p in DOCX:

@@ -1,7 +1,3 @@
-<!-- Standalone supplementary table extracted verbatim from
-     the manuscript's inline supplementary table; no internal path is retained.
-     Source slice sha256: 87d979b5d7f95dc59f1a436184ba9bbf2f2a155c7e65e37bf418a7cedd3bb034 . No statistic was rewritten. -->
-
 ## Supplementary Table S27. Within-study cross-site hip-osteoarthritis concordance (falsifying test F1): two-sample MR of total-body BMD on hip OA, and the conjunctive adjudication against the knee-OA estimate
 
 F1 was pre-registered as a prospective cross-site test within a retrospectively declared framework of the BMD->OA finding at the hip (within the same GWAS, not an independent cohort), with the pre-registered conjunctive criterion: the hip effect must be positive AND at least as large as the knee effect. The hip outcome is the Hatzikotoulas 2025 mixed-ancestry hip-OA GWAS (GCST90566798; 95,395 European cases, 1,011,691 European controls plus East Asian, African, South Asian, Hispanic and admixed groups; maximum per-variant 97,328 cases and 1,055,375 controls), and the knee outcome is the same study's knee-OA GWAS (GCST90566800; maximum per-variant 172,256 cases and 1,144,248 controls) — the file from which the manuscript's own knee-OA estimate was derived, so that the two rows below are produced by an identical pipeline on an identical instrument set (31 total-body BMD instruments, Qian 2025).

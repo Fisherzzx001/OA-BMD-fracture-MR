@@ -23,6 +23,7 @@ from r23_canon import canon_r23
 from r24_canon import canon_r24
 from r25_canon import canon_r25
 from r26_canon import canon_r26
+from r27_canon import canon_r27
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -87,7 +88,7 @@ LOCK = [
     "non-informative for direction under weak conditional instruments",
     "multiplicity was controlled within two analysis-defined families",
     "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
-    "F2's decisive arm is unexecuted",
+    "F2's volumetric arm and F10 are unexecuted",
 ]
 
 def main():
@@ -161,9 +162,9 @@ def main():
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "G no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3965, "G numeric multiset n=3965 (R22)",
+    ck(sum(stats_nums(src).values()) == 3958, "G numeric multiset n=3958 (R26 trace cleanup)",
        sum(stats_nums(src).values()))
-    pa, pb = body_zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(pre)))))))))); ca, cb = body_zones(src)
+    pa, pb = body_zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r27(pre))))))))))); ca, cb = body_zones(src)
     ck(pa == ca, "G abstract zone byte-identical (+R19..R21 canon)")
     ck(pb == cb, "G body count zone byte-identical (+R19..R21 canon)")
     for s in LOCK:

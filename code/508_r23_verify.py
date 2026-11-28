@@ -50,7 +50,7 @@ manifest = z.read("MANIFEST.txt").decode("utf-8")
 readme = z.read("README.md").decode("utf-8")
 for tok in ("P0-", "docs/148", "门禁", "gate", "audit", "code/"):
     ck(tok not in manifest and tok not in readme, f"A7 no {tok!r} in MANIFEST/README")
-ck("3987" in manifest and "349" in manifest, "A8 MANIFEST locked counts")
+ck("3991" in manifest and "349" in manifest, "A8 MANIFEST locked counts")
 ck("authoritative inputs" in manifest, "A9 MANIFEST neutral data-source wording")
 
 print("\n[B] P0-4 -- audit trails removed from all reader-visible carriers")

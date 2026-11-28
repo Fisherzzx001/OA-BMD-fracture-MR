@@ -23,6 +23,7 @@ from r23_canon import canon_r23
 from r24_canon import canon_r24
 from r25_canon import canon_r25
 from r26_canon import canon_r26
+from r27_canon import canon_r27
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 REGISTER = os.path.join(ROOT, "docs", "118_OSF预注册_OA_BMD_fracture.md")
@@ -99,7 +100,7 @@ LOCK = [
     "non-informative for direction under weak conditional instruments",
     "multiplicity was controlled within two analysis-defined families",
     "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
-    "F2's decisive arm is unexecuted",
+    "F2's volumetric arm and F10 are unexecuted",
 ]
 
 def main():
@@ -190,7 +191,7 @@ def main():
                    f"G-{side}/S27 point-estimate caveat")
             else:
                 flat = " ".join(t.split())
-                ck("not a vote on any single derived prediction" in flat,
+                ck("No aggregate survival tally is quoted" in flat,
                    f"G-{side}/S11 survival-vs-prediction distinction")
 
     print("\n[H. full-text OLD-pattern zero residue]")
@@ -217,8 +218,8 @@ def main():
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "I-no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3965,
-       "I-numeric multiset n=3965 (R22 declared additions)",
+    ck(sum(stats_nums(src).values()) == 3958,
+       "I-numeric multiset n=3958 (R26 trace cleanup, 7 declared tokens)",
        sum(stats_nums(src).values()))
 
     print("\n[J. word-count zones untouched vs HEAD]")
@@ -230,7 +231,7 @@ def main():
         leg = t.find("## Figure legends")
         body = "\n".join(l for l in t[ae:leg].splitlines() if not l.strip().startswith("|"))
         return t[t.find("**Objective.**"):ae], body
-    pa, pb = zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(pre))))))))))
+    pa, pb = zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r27(pre)))))))))))
     ca, cb = zones(src)
     ck(ca == pa, "J-abstract region byte-identical to HEAD (+R19..R21 canon)")
     ck(cb == pb, "J-body region byte-identical to HEAD (+R19..R21 canon)")

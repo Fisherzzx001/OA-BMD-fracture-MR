@@ -32,6 +32,7 @@ from r23_canon import canon_r23
 from r24_canon import canon_r24
 from r25_canon import canon_r25
 from r26_canon import canon_r26
+from r27_canon import canon_r27
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -208,7 +209,7 @@ def canon_r18_round(t):
     return t
 
 
-N8 = ("(N8) Because the fracture control shares 70% of the BMD sample, its "
+N8 = ("Because the fracture control shares 70% of the BMD sample, its "
       "3.6–5.8-fold log-odds contrast with the one-sample estimate is "
       "down-weighted as a calibration anchor rather than treated as an "
       "independent replication; the EUR-only FinnGen check (S35) shares the "
@@ -241,7 +242,7 @@ LOCK = [
     "non-informative for direction under weak conditional instruments",
     "multiplicity was controlled within two analysis-defined families",
     "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
-    "F2's decisive arm is unexecuted",
+    "F2's volumetric arm and F10 are unexecuted",
 ]
 
 def main():
@@ -281,7 +282,7 @@ def main():
         ck(Z1_OLD not in d and "geometric-mean overlap" not in d,
            f"A-DOCX{i+1} does not carry the embedded S14 note (unchanged)")
 
-    print("\n[B. Z2 - standalone S14 duplicate (N8) sentence removed]")
+    print("\n[B. Z2 - standalone S14 duplicate sentence removed; (N8) tag retired]")
     for p in S14:
         lab = os.path.basename(os.path.dirname(p))
         t = read(p)
@@ -324,18 +325,22 @@ def main():
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "E no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3965, "E numeric multiset n=3965 (R22)",
+    ck(sum(stats_nums(src).values()) == 3958, "E numeric multiset n=3958 (R26 trace cleanup)",
        sum(stats_nums(src).values()))
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
         # undeclared digit change still fails while the five declared P1-4 edits pass.
+        # R26: the r27 substitutions are applied AFTER the whole chain, because the
+        # pre-remediation snapshot predates the R22 canon that creates the
+        # "6/10 ... three falling below the SE floor" wording they target.
         canon_pre = canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))))))))
+        canon_pre = canon_r27(canon_pre)
         RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
         lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)
         ck(not lost, "E no pre-existing numeric token lost vs pre-remediation",
            f"lost={lost[:12]}")
-        ck(sum(stats_nums(src).values()) == 3965,
-           "E numeric multiset n=3965 (R22 declared additions)",
+        ck(sum(stats_nums(src).values()) == 3958,
+           "E numeric multiset n=3958 (R26 trace cleanup, 7 declared tokens)",
            sum(stats_nums(src).values()))
         pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15..R21 canon)")

@@ -177,8 +177,12 @@ record("D. 理论段定位", "SOS 明确为待检验假设",
 # v2.4 (2026-11-12): P1-4 改稿把判别者明确收敛到 P4/共定位，F2 为"decisive arm 未执行"。
 # 旧串 "its decisive test ... remains unexecuted" 已被替换；实质要求（F2 决定性臂未执行、
 # 且判别性归于共定位）不降反升，故同步更新断言并新增 P4 判别性锚点。
+# R26 P1-3: 该句原将 F5/F10 与 F2 并列为 "unexecuted"，与 S11 的逐项裁决（F5 = public-data
+# surrogate，F10 = 已执行 proxy）矛盾。改写为按臂陈述，断言随之重定向并补旧串负向自检。
 record("D. 理论段定位", "F2 决定性臂标为未执行",
-       "F2's decisive arm is unexecuted" in t, "")
+       "F2's volumetric arm and F10 are unexecuted" in t, "")
+record("D. 理论段定位", "旧 F2/F5/F10 三合一 unexecuted 措辞已退役",
+       "F2's decisive arm is unexecuted" not in t, "")
 record("D. 理论段定位", "判别性收敛到 共定位判别者（非 F2）",
        "colocalisation split (9/31 fracture vs 0/31 knee-OA)" in t, "")
 record("D. 理论段定位", "Highlights 同步 untested hypothesis",

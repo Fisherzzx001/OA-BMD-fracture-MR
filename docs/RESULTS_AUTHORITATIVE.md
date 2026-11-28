@@ -27,13 +27,16 @@ by the downstream scripts `code/173`, `code/172`, `code/177`, `code/181`,
 MR-PRESSO companion is `mr_presso_results_corrected.csv` (SHA256 prefix
 recorded in the package MANIFEST).
 
-**Scale chain** (verified independently by `code/343_scale_chain_verify.py`):
+**Scale chain** (verified independently):
 the deposited GWAS summary statistics carry a placeholder exposure N=400,000;
-restoring the verified BMD N=31,873 multiplies each BMD β and SE by
-√(400,000/31,873)=3.5426 (per-SNP z unchanged). For the binary knee-OA outcome
-the linear-probability reconstruction is converted to log-odds by
-1/√[K(1−K)]=3.389 (K=0.0964, estimated not assumed). `mr_results.csv` is the
-pre-reconstruction raw output and must not be used to quote any manuscript value.
+the deposited BMD β and SE are already on the verified per-SD scale; no
+N-reconstruction was applied. The ×3.5426 factor (√[400,000/31,873]) is a rejected
+alternative, not an applied step: a variant-level comparison against GEFOS gives
+median(GEFOS/deposited β)=0.79, so applying ×3.5426 would over-inflate the exposure
+3.5-fold. For the binary knee-OA outcome the case-control conversion to log-odds is
+1/√[K(1−K)]=3.389 (K=0.0964, estimated not assumed), part of the log-OR definition
+and not an N-reconstruction. `mr_results.csv` is the pre-reconstruction raw output;
+the authoritative tabulated values are in `mr_results_corrected.csv`.
 
 ## Per-SNP instrument tables (STROBE-MR; P0-3)
 

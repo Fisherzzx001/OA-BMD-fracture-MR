@@ -76,17 +76,17 @@ def main():
     pre = head_blob()
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
-    ck(not _lost and sum(nums(src).values()) == 3965,
-       "A1 multiset n=3965, no token lost vs HEAD", f"lost={_lost[:8]}")
+    ck(not _lost and sum(nums(src).values()) == 3958,
+       "A1 multiset n=3958, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
     ck(src.count("9/10") == 4, "A2 '9/10' count == 4 (aggregate withdrawn)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)
     ck(len(words(c0a)) == 349, "A3 abstract word count 345", str(len(words(c0a))))
-    ck(len(words(c0b)) == 3987, "A4 body word count 3998", str(len(words(c0b))))
+    ck(len(words(c0b)) == 3991, "A4 body word count 3991 (R26)", str(len(words(c0b))))
     ck(raw(MD) == raw(MIR), "A5 mirror byte-identical to source")
 
     print("\n[B. P1-1 MRlap p downgrade + audit]")
     ck("were p<0.05 for 6/10 pairs" in src, "B1 counted body downgraded to 6/10 (R22)")
-    ck("nominally significant at 6/10 pairs, three below the SE bound" in src, "B2 Fig5 legend downgraded")
+    ck("nominally significant at 6/10 pairs, excluding three below the SE bound" in src, "B2 Fig5 legend downgraded")
     ck("difference is significant for 9/10 pairs" not in src, "B3 old strong claim gone")
     aud_path = "code/output/mrlap_p_floor_audit.json"
     ck(os.path.isfile(P(aud_path)), "B4 audit JSON deposited")
@@ -174,9 +174,12 @@ def main():
             inline_body = "".join(lines[i:end]).rstrip() + "\n"
             inline_sha = hashlib.sha256(inline_body.encode("utf-8")).hexdigest()
             break
-    m3 = re.search(r"Source slice sha256: ([0-9a-f]{64})", read(S31[0]))
-    ck(bool(m3) and m3.group(1) == inline_sha,
-       "I4 S31 standalone source-slice SHA matches inline", f"{m3.group(1) if m3 else 'NA'} vs {inline_sha}")
+    # R26 retired the build-slice sha256 header as an internal audit trace; the
+    # standalone file is compared to the inline block by content instead.
+    ck(inline_body != "" and read(S31[0]) == inline_body,
+       "I4 S31 standalone text identical to inline slice",
+       f"standalone={len(read(S31[0]))} inline={len(inline_body)}")
+    ck("Source slice sha256" not in read(S31[0]), "I4b S31 carries no internal slice-sha trace")
     for rel in S9:
         ck("conditional F below 4 in all but one mode" not in read(rel),
            f"I5-S9 {os.path.basename(os.path.dirname(rel))} old F2 phrase gone")

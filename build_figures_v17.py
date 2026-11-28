@@ -1182,7 +1182,10 @@ def graphical_abstract():
                 bbox=dict(boxstyle="round,pad=0.26", fc="white", ec="none", alpha=0.94))
 
     node(2.2, 7.9, 2.9, 1.25, "OA (knee)", C["purple"])
-    node(7.6, 6.5, 3.1, 1.55, "BMD\n(10 regional sites)", C["blue"])
+    # R26 P2-15: the subtitle "(10 regional sites)" overflowed the 3.1-wide box
+    # at fontsize 9; widen the box and drop one point so the parentheses stay
+    # inside the border.
+    node(7.6, 6.5, 3.6, 1.55, "BMD\n(10 regional sites)", C["blue"], fs=8.4)
     node(7.6, 1.9, 2.9, 1.25, "Fracture", C["sky"])
 
     arrow(6.95, 6.0, 6.95, 2.5, C["blue"], "Lower fracture\nOR 1.40–1.42", 8.95, 4.2, rad=-0.12)

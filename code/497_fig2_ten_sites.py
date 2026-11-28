@@ -32,6 +32,9 @@ GEN = os.path.join(ROOT, "code", "output", "genetics")
 FIGS = os.path.join(ROOT, "Figures_v17_Nature")
 MR_FIGS = os.path.join(ROOT, "Manuscript_Ready", "Figures", "Main")
 LEGACY = os.path.join(ROOT, "Figures")
+# R26 P2-8: the legacy flat copy directly under Manuscript_Ready/Figures is
+# part of the documented output set; generate it here so it cannot go stale.
+REDUNDANT = os.path.join(ROOT, "Manuscript_Ready", "Figures")
 
 LAB = {"BMD_femur_total": "Femoral total", "BMD_spine": "Spine total",
        "BMD_pelvis": "Pelvis", "BMD_rib": "Rib", "BMD_trunk": "Trunk"}
@@ -123,11 +126,13 @@ def main():
              "prespecified rule (Table S37); heterogeneity I² 56–86% (Table 2).",
              fontsize=6.8, color="#555")
 
-    for d in (FIGS, MR_FIGS, LEGACY):
+    for d in (FIGS, MR_FIGS, LEGACY, REDUNDANT):
         os.makedirs(d, exist_ok=True)
         for ext_ in ("png", "pdf"):
             fp = os.path.join(d, f"Figure2_MR_forest.{ext_}")
-            fig.savefig(fp, dpi=200)
+            # R26 P2-14: a left-aligned long panel title overflows the canvas at
+            # right=0.96; tighten the exported bounding box so no title is clipped.
+            fig.savefig(fp, dpi=200, bbox_inches="tight", pad_inches=0.06)
             print("->", fp)
     # Figure3_MR_forest.* is a byte-identical duplicate of Figure 2 in the
     # delivery set; keep the pair in sync so the two never diverge again.

@@ -25,6 +25,9 @@ OUT_DIRS = [
     os.path.join(ROOT, "Figures"),
     os.path.join(ROOT, "submission_package", "Figures"),
 ]
+# R26: the paper-facing supplementary figure copy is generated here too, so a
+# redraw can never leave Manuscript_Ready/ behind (png only, as deposited).
+PAPER_DIR = os.path.join(ROOT, "Manuscript_Ready", "Figures", "Supplementary")
 
 # ---- outcome palette -------------------------------------------------------
 GREEN  = "#2e7d32"; GREEN_F  = "#e7f1e7"
@@ -35,16 +38,18 @@ INK    = "#1c1c1c"
 
 # ---- hypothesis ------------------------------------------------------------
 HYP_TITLE = "Systemic Osteogenic Set-point (SOS) Hypothesis"
+# R26 P2-7: causal verbs downgraded to association wording, matching the
+# title / abstract / Figure 2 register (R25-P1).  No number is touched.
 HYP_BODY = [
     "One polygenic osteogenic set-point, operationalised as areal BMD,",
-    "protects the whole bone (lower fracture risk) yet raises knee-OA",
+    "is associated with lower fracture risk yet higher knee-OA",
     "risk at the joint via formation-side subchondral remodelling.",
 ]
 
 # ---- predictions P1-P6 ----------------------------------------------------
 # (id, title, [body lines], colour, face)
 PRED = [
-    ("P1", "Opposing endpoints", ["Fracture-protect +", "OA-raise (10/10 +)"], GREEN, GREEN_F),
+    ("P1", "Opposing endpoints", ["Fracture \u2193 +", "OA \u2191 (10/10 +)"], GREEN, GREEN_F),
     ("P2", "Systemic, not\nlocal-mechanical",
         ["Non-wt-bear arms", "b=+0.075*;", "ordering ns"], AMBER, AMBER_F),
     ("P3", "Diffuse polygenic", ["0/31 colocalise;", "direction-consistent,", "non-discriminating"], GREY, GREY_F),
@@ -214,7 +219,10 @@ def main():
                 fig.savefig(base + ".svg", bbox_inches="tight", pad_inches=0.04)
             except Exception as e:
                 print("svg skip:", e)
-    print("WROTE SupplFig23_SOS_framework to:", OUT_DIRS)
+    os.makedirs(PAPER_DIR, exist_ok=True)
+    fig.savefig(os.path.join(PAPER_DIR, "SupplFig23_SOS_framework.png"),
+                dpi=300, bbox_inches="tight", pad_inches=0.04)
+    print("WROTE SupplFig23_SOS_framework to:", OUT_DIRS + [PAPER_DIR])
 
 
 if __name__ == "__main__":

@@ -59,7 +59,7 @@ NEW_ALL = [
 
 # --- new text that is md/mirror-only (docx strips supplementary/index) ----
 NEW_MD_ONLY = [
-    ("N7 S14 main-text note",    "Adjudication of the negative intercepts (N7)"),
+    ("N7 S14 main-text note",    "*Adjudication of the negative intercepts.*"),
     ("S17 index (e)(f)(g)",      "(g) posterior thresholds"),
     ("N4/N5 S11 index entry",    "- **Figure S11.** Multi-estimator comparison grid for the ten MR pairs"),
     ("N4/N5 S20 index entry",    "- **Figure S20.** Multi-estimator comparison grid of the ten MR pairs"),
@@ -81,7 +81,7 @@ OLD_FORBIDDEN_ALL = [
 
 NEW_SUPP = {
     "S17": [
-        ("S17e N4 consequence",  "Inferential consequence (N4)"),
+        ("S17e N4 consequence",  "**Inferential consequence.** A percentile-bootstrap interval"),
         ("S17e legs zero",       "the legs interval (−0.003 to +0.132)"),
         ("S17f exclusion",       "0.0897 / 0.0937 / 0.1047"),
         ("S17f incommensurable", "Forward and reverse β are **not** on one scale"),
@@ -89,7 +89,7 @@ NEW_SUPP = {
         ("S17g no-values-change","No reported β/SE/p/OR/CI is affected."),
     ],
     "S14": [
-        ("S14 N7 correction",    "Correction of an earlier over-reading (N7)"),
+        ("S14 N7 correction",    "**Interpretation:** λ is an intercept, not a sample-overlap fraction"),
         ("S14 lambda r",         "Pearson r = −0.23"),
         ("S14 winner's curse",   "weak-instrument and winner's-curse correction"),
     ],

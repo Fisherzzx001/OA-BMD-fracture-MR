@@ -1,12 +1,6 @@
-<!-- Standalone supplementary table S25 (F3 tissue enrichment). Table values are extracted
-     The tissue label and perm-p column follow the manuscript's inline table.
-     No statistic was rewritten: the 27 trait x gene-set rows
-     are numerically identical to the inline table; only the skeletal_system_development tissue
-     label (bone -> mixed_skeletal*) and the added perm-p column match the inline interpretation. -->
-
 ## Supplementary Table S25. Bone-versus-cartilage tissue enrichment — permutation-calibrated competitive gene-set test (F3)
 
-Tissue specificity was tested by competitive gene-set enrichment with permutation calibration (code/342): SNPs were assigned to the nearest gene (±50 kb); gene-level association = −log10 of the minimum p across assigned SNPs; each GO set's mean was compared with background, calibrated by 10,000 permutations matched on gene length and chromosome. Because cartilage_development and chondrocyte_differentiation overlap (Jaccard 0.44) and skeletal-system-development is 67% shared with cartilage sets, a direct cartilage-minus-bone contrast (overlapping genes removed) was also tested. Bone-side sets: bone development, ossification; mixed: skeletal-system development (28/42 shared with cartilage); cartilage-side: cartilage development, chondrocyte differentiation, extracellular-matrix organisation, skeletal-joint morphogenesis. Sources: OA knee, total-body BMD, any-fracture.
+Tissue specificity was tested by competitive gene-set enrichment with permutation calibration: SNPs were assigned to the nearest gene (±50 kb); gene-level association = −log10 of the minimum p across assigned SNPs; each GO set's mean was compared with background, calibrated by 10,000 permutations matched on gene length and chromosome. Because cartilage_development and chondrocyte_differentiation overlap (Jaccard 0.44) and skeletal-system-development is 67% shared with cartilage sets, a direct cartilage-minus-bone contrast (overlapping genes removed) was also tested. Bone-side sets: bone development, ossification; mixed: skeletal-system development (28/42 shared with cartilage); cartilage-side: cartilage development, chondrocyte differentiation, extracellular-matrix organisation, skeletal-joint morphogenesis. Sources: OA knee, total-body BMD, any-fracture.
 
 | Trait | Gene set | Tissue | n (set) | mean −log10p set | mean −log10p bg | enrichment Δ | MWW p (1-sided) | perm p (length/chr-matched) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

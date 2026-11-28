@@ -1,7 +1,3 @@
-<!-- Standalone supplementary table extracted verbatim from
-     the manuscript's inline supplementary table; no internal path is retained.
-     Source slice sha256: 19fa8a1ce52a793629b949b209f6f1e7be65b910efa82f086f35ea64fd6ef13b . No statistic was rewritten. -->
-
 ## Supplementary Table S28. Geometry arm of the mass-versus-geometry decomposition (falsifying test F2): two-sample MR of ten hip-shape modes on hip OA and knee OA, plus a conditional BMD-plus-hip-shape multivariable MR
 
 Areal BMD fuses bone mass, size and geometry, so the BMD->OA effect could in principle be transmitted by bone geometry rather than by mass or formation. Height indexes stature but not bone width or geometry, leaving this split to F2. The ten statistical hip-shape modes (HSM1-HSM10) of Faber et al. 2025 (PMID 39574169; deposited in the GWAS Catalog as GCST90482704-GCST90482713) are derived from DXA imaging and encode geometry only, with no density component; they are used here as pure-geometry instruments in the same pipeline and with the same hip and knee outcomes as Table S27. Instruments are the genome-wide-significant lead variants of each mode (P < 5e-9, 193 distinct positions); exposure effects are the authors' reported betas with direction, and standard errors are derived from the reported P values. Hip-shape mode 5 yielded only one instrument and is not analysable. A conditional BMD-plus-hip-shape multivariable MR extending this screen is reported in the second part of this table.

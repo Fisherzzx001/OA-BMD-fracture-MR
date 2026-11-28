@@ -177,7 +177,7 @@ The independent OSF preregistration is **<https://doi.org/10.17605/OSF.IO/CSMP7>
 
 ## Verification state at build time
 
-- Word-compatible format: body 3987/4000 words; abstract 349/350 words; 50 references; 8 display items.
+- Word-compatible format: body 3991/4000 words; abstract 349/350 words; 50 references; 8 display items.
 - Supplementary figures S1–S24; the supplementary tables listed in the manuscript are included.
 - Placeholders in this folder: **{len(ph)}**
 

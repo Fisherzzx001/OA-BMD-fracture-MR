@@ -74,18 +74,13 @@ LEGACY = [
 # layer (not the manuscript body), consistent with the other standalone files.
 S30_REPRO = (
     "\n## Reproduction\n\n"
-    "`code/204_prep_oa_gwas_for_munge.py` → `code/205_run_ldsc_munge_rg.py "
-    "--weights standard` (exploratory baseline, placeholder BMD N) → "
-    "`code/206_summarise_ldsc_rg.py` → `code/207_bmd_verified_ldsc.py` "
-    "(verified N + `--merge-alleles`, this table). Machine-readable values: "
-    "`code/output/genetics/ldsc_rg_verified/verified_results.csv`; full "
-    "comparison and boundary notes: `COMPARISON.md` in the same directory.\n"
+    "Generated from the deposited LDSC pipeline (exploratory baseline, then a "
+    "verified-N run with allele harmonisation). Machine-readable values and "
+    "comparison notes are in the deposited replication material.\n"
 )
 
 HEADER = (
-    "<!-- Standalone supplementary table extracted verbatim from\n"
-    "     the manuscript's inline supplementary table; no internal path is retained.\n"
-    "     Source slice sha256: {sha} . No statistic was rewritten. -->\n\n"
+    ""
 )
 
 

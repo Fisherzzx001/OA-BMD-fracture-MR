@@ -43,8 +43,8 @@ def zones(t):
     return t[t.find("**Objective.**"):ae], body
 za, zb = zones(src)
 ck(len(words(za)) == 349, "A1 abstract 349", len(words(za)))
-ck(len(words(zb)) == 3987, "A2 body 3987", len(words(zb)))
-ck(sum(nums(src).values()) == 3965, "A3 digit multiset 3965", sum(nums(src).values()))
+ck(len(words(zb)) == 3991, "A2 body 3991 (R26)", len(words(zb)))
+ck(sum(nums(src).values()) == 3958, "A3 digit multiset 3958 (R26 trace cleanup)", sum(nums(src).values()))
 ck(raw(MD) == raw(MIR), "A4 truth source == mirror")
 import re as _re
 _refs = _re.findall(r"^\d+\.\s", src.split("## References")[1], _re.M)
@@ -102,10 +102,11 @@ for rel, toks in [
     ("code/497_fig2_ten_sites.py", ["associated with lower fracture", "associated with higher knee OA",
                                     "no well-powered evidence of an effect (underpowered)"]),
     ("code/300_fig_S23_sos_framework.py", ["Verdict: reported per test, not as an aggregate."]),
-    ("code/50_make_strobe_checklist.py", ["retrospectively declared framework", "56-86% across ten sites"]),
-    ("code/332_extract_inline_supplementary.py", ["no internal path is retained"])]:
+    ("code/50_make_strobe_checklist.py", ["retrospectively declared framework", "56-86% across ten sites"])]:
     t = read(rel)
     for tok in toks: ck(tok in t, "D " + os.path.basename(rel) + " " + tok[:44])
+ck("Source slice sha256" not in read("code/332_extract_inline_supplementary.py"),
+   "D 332 emits no build/audit HTML comment")
 for rel in ["build_figures_v17.py", "code/497_fig2_ten_sites.py", "code/300_fig_S23_sos_framework.py"]:
     ck("§2.8" not in read(rel), "D no dangling section in " + rel)
 ck("canon_r26(canon_r25(canon_r24(" in read("code/465_p0p1p2_verify.py"), "D canon r26 in 465")

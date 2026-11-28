@@ -209,7 +209,7 @@ def main():
     src = read(MD)
     ck("were p<0.05 for 6/10 pairs" in src,
        "E6 manuscript downgrades the difference to 6/10")
-    ck("the observed-versus-corrected difference was nominally significant at 6/10 pairs, three below the SE bound" in src,
+    ck("the observed-versus-corrected difference was nominally significant at 6/10 pairs, excluding three below the SE bound" in src,
        "E7 Figure 5 legend downgrades the difference claim")
     ck("difference is significant for 9/10 pairs" not in src and
        "difference 9/10, p<0.05 unstable" not in src,

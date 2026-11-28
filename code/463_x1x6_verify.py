@@ -95,7 +95,7 @@ STAT_LOCK = [
     "β=+0.097", "β=+0.078", "OR 1.102, 1.068–1.136",
     "Q=6.92, 4 df, p=0.14",
     "conditional F<10 in every estimable mode (below 4 in most)",
-    "F2's decisive arm is unexecuted",
+    "F2's volumetric arm and F10 are unexecuted",
     "were p<0.05 for 6/10 pairs",
     "MR-PRESSO distortion test was significant for 9/10 primary pairs",
     "reported per test, not as an aggregate survival count",
@@ -173,7 +173,7 @@ def main():
     ck("does not upgrade F2 to a directionally decisive test" in src,
        "D2 embedded S28 conclusion downgraded")
     ck("four of five estimable modes" in src, "D3 S21 legend mode count bounded")
-    ck("F2's decisive arm is unexecuted" in src,
+    ck("F2's volumetric arm and F10 are unexecuted" in src,
        "D4 D2 locked string preserved")
 
     print("\n[E] X3/X4/X5/X6 dispositions present")
@@ -238,7 +238,7 @@ def main():
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "H no pre-existing numeric token lost", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3965, "H numeric multiset n=3965 (R22)",
+    ck(sum(stats_nums(src).values()) == 3958, "H numeric multiset n=3958 (R26 trace cleanup)",
        sum(stats_nums(src).values()))
 
     print("\n[I] figure script + regenerated figure")

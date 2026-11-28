@@ -162,10 +162,12 @@ def main():
         hn, wn = stats_nums(head), stats_nums(body)
         # R22: ten-site panel adds numbers; the invariant is that no pre-R22
         # statistic disappears except the two GWS counts moved into S12/S37.
+        # R26: trace cleanup removed 7 path/marker tokens ((N7), (N8), (N11)x2,
+        # S30, S32, f10) with no statistical value -> total 3965 -> 3958.
         RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
         lost = sorted(set(hn) - set(wn) - RETIRED)
-        ck(not lost and len(wn) == 3965,
-           "D no pre-R22 numeric token lost; multiset n=3965 (R22)",
+        ck(not lost and len(wn) == 3958,
+           "D no pre-R22 numeric token lost; multiset n=3958 (R26 trace cleanup)",
            f"lost={lost[:10]} head={len(hn)} work={len(wn)}")
     except Exception as e:
         ck(False, "D-numeric comparison", str(e))

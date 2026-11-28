@@ -67,7 +67,9 @@ NEW = ["genetic sharing across 13 phenotypes, with MR in twelve",
        "no single set-point is read identically at every site",
        "a property of that narrower subset",
        "The verdict is reported per test, not as an aggregate survival count",
-       "F2's decisive arm is unexecuted; F5/F10 are unexecuted too",
+       # R26 P1-3: the three-in-one "unexecuted" clause contradicted the per-arm
+       # S11 register (F5 = public-data surrogate; F10 = executed proxy).
+       "F2's volumetric arm and F10 are unexecuted; F5 is a surrogate",
        "three decisive arms are weak"]
 STAT_910 = ["were p<0.05 for 6/10 pairs",
             "MR-PRESSO distortion test was significant for 9/10 primary pairs"]
@@ -164,10 +166,10 @@ def main():
         b = open(os.path.join(ROOT, "Manuscript_Ready", "Supplementary", fn), "rb").read()
         ck(a == b, f"E-dual identical {fn}")
     s11 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[0]))
-    ck("retained as a consistency check only" in s11, "E1 S11 F6 reading qualified")
+    ck("verdict is therefore site-specific" in s11, "E1 S11 F6 reading qualified")
     ck("## Interpretation: cross-site homogeneity, test counts and causal wording" in s11,
        "E2 S11 interpretation section present")
-    ck("not independent support for a single systemic set-point" in s11,
+    ck("cross-site consistency is not retained" in s11,
        "E3 S11 F6 inference limited to a consistency check")
     s33 = read(os.path.join(ROOT, "docs", "Supplementary", SUPP[1]))
     ck("## Multiplicity families are analysis-defined" in s33,
