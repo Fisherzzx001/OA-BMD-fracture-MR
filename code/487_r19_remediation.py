@@ -76,7 +76,7 @@ MD_OPS = [
      "This descriptive separation is neutral about whether", 1),
     ("B", "C-b4",
      "so attenuation reflects size confounding, not dilution by a null covariate.",
-     "so attenuation reflects size confounding, not dilution.", 1),
+     "so attenuation is size-consistent, not simple dilution.", 1),
     ("B", "C-b8",
      "the reverse estimates exclude only |β| above 0.090–0.105;",
      "reverse estimates exclude only |β| above 0.090–0.105;", 1),

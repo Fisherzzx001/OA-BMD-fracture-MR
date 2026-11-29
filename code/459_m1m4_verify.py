@@ -149,7 +149,7 @@ def main():
     for name, paths, markers in [
         ("S9", S9, ["Interpretive note (M1–M2)", "stature", "collider-condition",
                     "conditional F<10", "sensitivity bounds"]),
-        ("S34", S34, ["Interpretive note (M3)", "femoral-neck DXA-BMD estimate from a different consortium",
+        ("S34", S34, ["Interpretive limits", "femoral-neck DXA-BMD estimate from a different consortium",
                       "p=0.018", "bounds the absolute magnitude rather than certifying"]),
         ("S33", S33, ["Multiplicity families are analysis-defined",
                       "analysis-defined correction families", "derived post-hoc predictions",

@@ -261,7 +261,7 @@ COVER_EDITS = [
      "did not detect reverse causation or an OA→fracture pathway",
      "P2-12 cover reverse wording"),
     ("In the secondary BMI-conditioned MVMR (Table S16) the height-independent residual was not BMI-mediated. This is stated in the Methods (§2) and Strengths and limitations (§4).",
-     "The secondary BMI-conditioned MVMR (Table S16) is reported as a sensitivity bound with random-effects survival at three sites, as stated in the Methods (§2) and Strengths and limitations (§4).",
+     "The secondary BMI-conditioned MVMR (Table S16) is reported as a sensitivity bound with random-effects survival at three sites, as reported in Results §3 and Strengths and limitations §4.",
      "P2-12 cover BMI claim"),
     ("is, to our knowledge, the first MR to report opposing endpoint consequences",
      "is, to our knowledge, among the first MR reports of opposing endpoint consequences",

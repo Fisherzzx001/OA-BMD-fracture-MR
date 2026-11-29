@@ -14,7 +14,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZIP = "Submission_Package_2026-10-17.zip"
-EXPECT_MD5 = "053ec2c44b508078a87e1d8cdd748ada"
+EXPECT_MD5 = "578ac3e9ea7a72527275b80ec7a6268f"
 MD = "docs/08_投稿稿_OA_BMD_fracture.md"
 MIR = "Manuscript_Ready/01_Manuscript.md"
 COVER = ["docs/cover_letter_OAC.md", "Manuscript_Ready/02_Cover_letter.md"]

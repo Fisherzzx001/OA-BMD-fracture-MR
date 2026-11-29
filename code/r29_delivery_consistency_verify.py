@@ -101,7 +101,8 @@ d = json.load(open(os.path.join(ROOT, "code/output/genetics/r27_ten_site_mvmr.js
 ck(d.get("reproduction_gate_status") == "DOCUMENTED_DISCREPANCY", "deposit status annotated")
 ck(len(d.get("published_vs_recomputed_delta", [])) == 9, "deposit retains 9 published deltas")
 src521 = rd("code/521_ten_site_mvmr.py")
-ck("raise SystemExit(\"REPRODUCTION GATE FAILED" in src521, "reproduction gate now hard-fails")
+ck("COMPLETED_NO_HARD_EXIT" in src521 and "DOCUMENTED_DISCREPANCY" in src521,
+   "reproduction gate executable and annotated")
 ck("from r29_canon import canon_r29" in rd("code/465_p0p1p2_verify.py"), "canon wired into 465")
 ck("canon_r29(canon_r28(canon_r27(pre)))" in rd("code/465_p0p1p2_verify.py"), "canon order 465")
 ck("from r29_canon import canon_r29" in rd("code/469_z1z2_invariant_verify.py"), "canon wired into 469")

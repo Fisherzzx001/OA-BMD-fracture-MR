@@ -51,19 +51,13 @@ independent evidence. One of ten pairwise contrasts (lumbar spine vs legs,
 p=0.022) is nominally significant (chance-compatible at Bonferroni α=0.005
 but not excluded).
 
-**D2 — falsification "9/10" counts executed tests only (2026-11-17).** The SOS
-register (F1–F10) is an interpretive post-hoc framework, not the study's central
-hypothesis. The "9/10" survival figure counts executed tests only and does NOT
-denote completeness of the register or uniform test strength: F2's decisive
-volumetric arm is unexecuted, F5 rests on a public-data site-stratification
-surrogate (the registered hip-osteophyte test is unperformed), and F10 rests on
-a within-outcome ancestry-composition robustness proxy (the registered
-cross-ancestry replication is unexecuted). These three decisive arms are weak,
-so the directional verdict is qualified rather than a broad framework
-validation. The main text and Limitations state "among executed tests only"
-and name the three unexecuted/surrogate arms. The 9/10 MR-PRESSO distortion count is unrelated and remains unchanged; the
-MRlap observed-versus-corrected count is 6/10 after the SE-floor correction
-(§3, Figure 5).
+**D2 — per-test register verdict.** The SOS register (F1–F10) is an interpretive
+post-hoc framework, not the study's central hypothesis. F2's decisive volumetric
+arm is unexecuted, F5 rests on a public-data site-stratification surrogate, and
+F10 rests on an ancestry-composition robustness proxy. These decisive arms are
+weak, so verdicts are reported per test rather than as an aggregate survival
+count. The 9/10 MR-PRESSO distortion count is unrelated and remains unchanged;
+the MRlap observed-versus-corrected count is 6/10 after the SE-floor correction.
 
 **D3 — "causal direction" wording aligned with the title (2026-11-17).** Reverse
 Reverse precision is described by MDE and 95% CI upper bounds (0.0897/0.0937/0.1047) and the reverse

@@ -114,7 +114,7 @@ S34_ANCHOR_OLD = "remains the external anchor of the absolute per-SD scale"
 S34_ANCHOR_NEW = "only partly bounds the absolute per-SD scale"
 
 S34_NOTE = (
-    "\n\n## Interpretive note (M3): why the positive control bounds, not certifies\n"
+    "\n\n## Interpretive limits: why the positive control bounds, not certifies\n"
     "The BMD-to-fracture positive control (OR 1.40; femoral-neck 1.42) is compared "
     "with the external GEFOS fracture estimate (OR 1.55), but these are not the same "
     "phenotype measured the same way: the exposure here is DXA areal BMD in UK "
@@ -126,10 +126,10 @@ S34_NOTE = (
     "approximation that bounds the absolute magnitude rather than certifying it. "
     "The comparator is further weakened by the control's own directional pleiotropy: "
     "the femoral-neck-to-fracture MR-Egger intercept is non-null (p=0.018; main-text "
-    "Table S14), so a nominally 'successful' positive control does not "
-    "establish absence of horizontal pleiotropy for the pipeline. These limits are "
-    "why the scale claim is limited to 'bounded by' / 'partly bounds' rather than "
-    "'bounded by' / 'partly bounds'. The variant-level per-SD validation (Section B) "
+    "Table 2 and S34), so a nominally 'successful' positive control does not "
+    "establish absence of horizontal pleiotropy for the pipeline. Accordingly, "
+    "the scale claim is limited to 'bounded by' / 'partly bounds', not "
+    "'anchored by' / 'external anchor'. The variant-level per-SD validation (Section B) "
     "and the +/-20% sensitivity remain the substantive scale evidence and are "
     "unchanged; no reported estimate is altered by this wording."
 )

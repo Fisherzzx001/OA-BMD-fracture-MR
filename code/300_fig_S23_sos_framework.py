@@ -54,8 +54,8 @@ PRED = [
         ["Non-wt-bear arms", "b=+0.075*;", "ordering ns"], AMBER, AMBER_F),
     ("P3", "Diffuse polygenic", ["0/31 colocalise;", "direction-consistent,", "non-discriminating"], GREY, GREY_F),
     ("P4", "Size a separable\npartial component",
-        ["67-91% non-size;", "volume arm", "untested"], AMBER, AMBER_F),
-    ("P5", "Constitutional\nasymmetry", ["Reverse null;", "underpowered", "(0.14-0.26)"], AMBER, AMBER_F),
+        ["Size component;", "no share claimed;", "volume arm untested"], AMBER, AMBER_F),
+    ("P5", "Constitutional\nasymmetry", ["Reverse null;", "bounded by 95%", "CI limits"], AMBER, AMBER_F),
     # R22 (2026-11-25): F1 is non-discriminating (z=0.94, p=0.35) so P6 is
     # unresolved, and F6 rejects cross-site readout homogeneity on ten sites.
     ("P6", "Site-pathway\ndominance", ["F1 non-discriminating;", "F6 refutes readout"], GREY, GREY_F),

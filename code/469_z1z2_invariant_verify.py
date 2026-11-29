@@ -35,6 +35,7 @@ from r26_canon import canon_r26
 from r27_canon import canon_r27
 from r28_canon import canon_r28
 from r29_canon import canon_r29
+from r30_canon import canon_r30
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -337,7 +338,7 @@ def main():
         # pre-remediation snapshot predates the R22 canon that creates the
         # "6/10 ... three falling below the SE floor" wording they target.
         canon_pre = canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))))))))
-        canon_pre = canon_r29(canon_r28(canon_r27(canon_pre)))
+        canon_pre = canon_r30(canon_r29(canon_r28(canon_r27(canon_pre))))
         RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
                  "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2", "15.4", "28.5", "38.5", "87"}  # R27 + R29 retired share tokens
         lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)

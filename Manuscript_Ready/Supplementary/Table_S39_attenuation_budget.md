@@ -1,4 +1,4 @@
-# Supplementary Table S39. Attenuation budget: a computable exposure-side inflation
+# Supplementary Table S39. Attenuation budget: descriptive diagnostics
 
 Three descriptive diagnostics are numerically concordant in magnitude but measure overlapping, not independent, mechanisms related to winner's curse and weak-instrument bias:
 

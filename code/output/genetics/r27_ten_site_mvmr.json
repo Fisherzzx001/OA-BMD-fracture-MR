@@ -9,6 +9,80 @@
     "height": 100,
     "bmi": 100
   },
+  "reproduction_gate_status": "DOCUMENTED_DISCREPANCY",
+  "reproduction_gate_execution": "COMPLETED_NO_HARD_EXIT",
+  "published_table_baseline": {
+    "height": {
+      "Total body": 0.063,
+      "Femoral neck": 0.049,
+      "Lumbar spine": 0.068,
+      "Arms": 0.065,
+      "Legs": 0.04
+    },
+    "bmi": {
+      "Total body": 0.069,
+      "Femoral neck": 0.06,
+      "Lumbar spine": 0.09,
+      "Arms": 0.041,
+      "Legs": 0.043
+    }
+  },
+  "published_vs_recomputed_delta": [
+    [
+      "S9",
+      "Total body",
+      0.0583,
+      0.063
+    ],
+    [
+      "S9",
+      "Femoral neck",
+      0.0462,
+      0.049
+    ],
+    [
+      "S9",
+      "Lumbar spine",
+      0.0604,
+      0.068
+    ],
+    [
+      "S9",
+      "Arms",
+      0.0589,
+      0.065
+    ],
+    [
+      "S9",
+      "Legs",
+      0.0369,
+      0.04
+    ],
+    [
+      "S16",
+      "Total body",
+      0.0657,
+      0.069
+    ],
+    [
+      "S16",
+      "Femoral neck",
+      0.0621,
+      0.06
+    ],
+    [
+      "S16",
+      "Lumbar spine",
+      0.0829,
+      0.09
+    ],
+    [
+      "S16",
+      "Arms",
+      0.0356,
+      0.041
+    ]
+  ],
   "n_sites": {
     "height": 10,
     "bmi": 10
@@ -619,62 +693,5 @@
         "second": "bmi"
       }
     ]
-  },
-  "reproduction_gate_status": "DOCUMENTED_DISCREPANCY",
-  "published_vs_recomputed_delta": [
-    [
-      "S9",
-      "Total body",
-      0.0583,
-      0.063
-    ],
-    [
-      "S9",
-      "Femoral neck",
-      0.0462,
-      0.049
-    ],
-    [
-      "S9",
-      "Lumbar spine",
-      0.0604,
-      0.068
-    ],
-    [
-      "S9",
-      "Arms",
-      0.0589,
-      0.065
-    ],
-    [
-      "S9",
-      "Legs",
-      0.0369,
-      0.04
-    ],
-    [
-      "S16",
-      "Total body",
-      0.0657,
-      0.069
-    ],
-    [
-      "S16",
-      "Femoral neck",
-      0.0621,
-      0.06
-    ],
-    [
-      "S16",
-      "Lumbar spine",
-      0.0829,
-      0.09
-    ],
-    [
-      "S16",
-      "Arms",
-      0.0356,
-      0.041
-    ]
-  ]
+  }
 }

@@ -490,7 +490,7 @@ def fig5():
           "Associated with higher OA\nβ = +0.058 to +0.140\n10 sites; 7/10 nominal, extension sites family-wise",
           3.72, 4.55, rad=0.10)
     arrow(3.35, 2.25, 6.65, 2.25, C["grey"],
-          "No well-powered evidence (power 0.14; excludes only |β| > 0.090–0.105)",
+          "Null; bounded by 95% CI upper limits (0.0897–0.1047)",
           5.0, 1.25, rad=0.0, ls=(0, (4, 2.2)), lw=1.8)
     arrow(2.30, 3.10, 3.75, 6.95, C["grey"],
           "Genetic correlation only\nr_g = +0.12 to +0.25 (20/20 q<0.05)",
@@ -499,10 +499,20 @@ def fig5():
     ax.text(5.0, 9.35, "Shared genetic architecture, diverging endpoint effects",
             ha="center", va="center", fontsize=9.5, fontweight="bold")
     ax.text(5.0, 0.12, "Solid arrows: MR-supported associations (survive MR-PRESSO, leave-one-out and\n"
-            "MRlap sample-overlap correction, Sample overlap).   Dashed arrows: not well powered / uninformative.",
+            "MRlap sample-overlap correction, Sample overlap).   Dashed arrows: bounded by 95% CI limits / uninformative.",
             ha="center", va="center", fontsize=6.2, color=C["ink"],
             bbox=dict(boxstyle="round,pad=0.35", fc="#F4F4F4", ec="none"))
     save(fig, "Figure5_causal_network")
+    # R30: keep the delivery name byte-fresh without breaking the legacy
+    # code/132 rename chain (which still expects Figure5_causal_network).
+    for _ext in (".png", ".pdf", ".tif"):
+        _src = os.path.join(OUT, "Figure5_causal_network" + _ext)
+        if os.path.exists(_src):
+            shutil.copy2(_src, os.path.join(OUT, "Figure3_causal_network" + _ext))
+    _p = os.path.join(PROJECT, "Figures", "Figure3_causal_network.png")
+    if os.path.isdir(os.path.dirname(_p)) and os.path.exists(
+            os.path.join(OUT, "Figure5_causal_network.png")):
+        shutil.copy2(os.path.join(OUT, "Figure5_causal_network.png"), _p)
 
 
 # ======================================================================
@@ -649,55 +659,62 @@ def fig7():
 # Figure 8 — 统计功效
 # ======================================================================
 def fig8():
+    # R30: this panel is a design-sensitivity display.  It deliberately does
+    # not plot observed/achieved power, which is a deterministic transform of
+    # the observed p value and cannot explain a null (Table 3 note, S17-g).
     pw = D["power"].copy()
     pw["pair"] = [plab(e, o) for e, o in zip(pw.exposure, pw.outcome)]
-    pw = pw.sort_values("power_observed")
+    pw = pw.sort_values("abs_z", ascending=False)
 
     fig = plt.figure(figsize=(7.2, 3.6))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 1.0], wspace=0.44)
     axa, axb = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
 
     z = np.linspace(0, 17, 500)
-    power = stats.norm.sf(1.96 - z) + stats.norm.cdf(-1.96 - z)
-    axa.plot(z, power, color="black", lw=1.6)
-    for _, r in pw.iterrows():
-        col = C["blue"] if r.verdict == "powered" else C["vermillion"]
-        axa.scatter([r.abs_z], [r.power_observed], s=42,
-                    facecolor=col if r.verdict == "powered" else "none",
-                    edgecolor=col, linewidths=1.2, zorder=4)
+    design_power = stats.norm.sf(1.96 - z) + stats.norm.cdf(-1.96 - z)
+    axa.plot(z, design_power, color="black", lw=1.6)
     axa.axhline(0.8, color=C["grey"], lw=1.0, ls=(0, (5, 2.5)))
     axa.axvline(2.80, color=C["orange"], lw=1.1, ls=(0, (1.5, 2)))
-    axa.text(0.55, 0.83, "80% power", fontsize=6.5, color=C["grey"])
+    axa.text(0.55, 0.83, "80% design power", fontsize=6.5, color=C["grey"])
     axa.text(2.95, 0.30, "|z| = 2.80\n(MDE)", fontsize=6.2, color=C["orange"])
     axa.set_xlabel("|β| / SE  (standardised effect size)", fontsize=8)
-    axa.set_ylabel("Achieved power (two-sided α = 0.05)", fontsize=8)
+    axa.set_ylabel("Design power at a specified true effect", fontsize=8)
     axa.set_ylim(0, 1.05)
-    axa.set_title("Achieved power vs effect size", fontsize=8.5, pad=6)
+    axa.set_title("Design sensitivity, not observed power", fontsize=8.5, pad=6)
     panel_label(axa, "a")
 
     y = np.arange(len(pw))
-    cols = [C["blue"] if v >= 0.8 else C["vermillion"] for v in pw.power_observed]
-    axb.barh(y, pw.power_observed.values, color=cols, edgecolor="white", height=0.68)
+    cols = [C["blue"] if v >= 2.80 else C["vermillion"] for v in pw.abs_z]
+    axb.barh(y, pw.abs_z.values, color=cols, edgecolor="white", height=0.68)
     for k, (_, r) in enumerate(pw.iterrows()):
-        axb.text(min(r.power_observed + 0.02, 1.0), k,
-                 f"{r.power_observed:.2f}  (K={int(r.K)})", va="center", fontsize=6.0,
+        axb.text(min(float(r.abs_z) + 0.18, 16.6), k,
+                 f"{float(r.abs_z):.2f}  (K={int(r.K)})", va="center", fontsize=6.0,
                  color=C["ink"])
     axb.set_yticks(y)
     axb.set_yticklabels(pw.pair.values, fontsize=6.4)
-    axb.axvline(0.8, color=C["orange"], lw=1.1, ls=(0, (1.5, 2)))
-    axb.set_xlim(0, 1.28)
-    axb.set_xlabel("Achieved power at the observed point estimate", fontsize=8)
-    axb.set_title("Per-pair achieved power", fontsize=8.5, pad=6)
+    axb.axvline(1.96, color=C["grey"], lw=1.0, ls=(0, (5, 2.5)))
+    axb.axvline(2.80, color=C["orange"], lw=1.1, ls=(0, (1.5, 2)))
+    axb.text(1.99, -0.2, "95% CI", fontsize=6.2, color=C["grey"])
+    axb.text(2.90, -0.2, "MDE", fontsize=6.2, color=C["orange"])
+    axb.set_xlim(0, 17)
+    axb.set_xlabel("Observed |β| / SE (standardised)", fontsize=8)
+    axb.set_title("Observed |z| vs design thresholds", fontsize=8.5, pad=6)
     panel_label(axb, "b", x=-0.22)
 
     PLOTTED["Figure8"] = {
-        "panel_a_curve_power_at_z2.8": float(stats.norm.sf(1.96 - 2.80) + stats.norm.cdf(-1.96 - 2.80)),
+        "panel_a_design_power_at_z2.8": float(stats.norm.sf(1.96 - 2.80) + stats.norm.cdf(-1.96 - 2.80)),
         "pairs": [{"pair": r.pair, "K": int(r.K), "abs_z": float(r.abs_z),
-                   "power": float(r.power_observed), "MDE": float(r.MDE_beta_80pct),
-                   "verdict": r.verdict} for _, r in pw.iterrows()],
-        "source": "mr_power.csv (identical to manuscript Table 4)",
+                   "MDE": float(r.MDE_beta_80pct), "verdict": r.verdict} for _, r in pw.iterrows()],
+        "source": "mr_power.csv (design thresholds only; no observed-power column)",
     }
     save(fig, "Figure8_MR_power")
+    # R30: the delivered name lives in Figures_v18_Suppl and is read by code/135.
+    _d = os.path.join(PROJECT, "Figures_v18_Suppl")
+    os.makedirs(_d, exist_ok=True)
+    for _ext in (".png", ".pdf", ".tif"):
+        _src = os.path.join(OUT, "Figure8_MR_power" + _ext)
+        if os.path.exists(_src):
+            shutil.copy2(_src, os.path.join(_d, "SupplFig16_mr_power" + _ext))
 
 
 # ======================================================================

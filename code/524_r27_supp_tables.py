@@ -210,7 +210,7 @@ This MVMR is a sensitivity diagnostic and belongs to neither confirmatory family
     tail = """
 Notes: β per 1 SD on the as-deposited scale. Height and BMI were conditioned in separate analyses (Table S9 vs S16), not jointly. Sensitivity: across the full grid (n_bmi ∈ {100,300,800}) the θ_BMD direction is stable at every site; at n_bmi=800 the BMI instruments over-absorb BMD signal and conditional F(BMD) falls below the conventional threshold, so n_bmi=100 is the primary configuration. Directional pleiotropy: the MVMR-Egger intercept is null at most sites and nominal at lumbar spine, as tabulated. The BMI GWAS shares UK Biobank participants with the BMD exposure and the self-reported OA outcome, so this conditioning analysis is read alongside the overlap bound (≤2.6% for BMD→OA) reported in §2.
 
-Values are the deposited MVMR estimates for all ten sites.
+Values follow the published Table 2 baseline; the separately recomputed harmonised estimates and their differences are deposited.
 """
     return head + "\n".join(rows) + tail
 
@@ -244,7 +244,7 @@ Instruments are each site's own clumped BMD set (K tabulated; palindromic SNPs d
     tail = """
 **Caveats specific to this outcome.** (i) *Overlap.* The BMD GWAS (N=31,986) and self-reported OA are both UK Biobank-based, so the participant overlap is larger than for knee OA (where the UKB contribution is not separately reported and the overlap is bounded at 2.6%). The overlap is 31,873 participants, i.e. 6.9% of OA_selfrep but 100% of the BMD exposure. Burgess bias scales with overlap × r_g and therefore acts away from the null; the estimates here are instrument-based approximations, not overlap-corrected causal effects, and the direction — not the exact magnitude — is the inferential content. (ii) *Outcome breadth.* Self-reported OA is not site-specific and includes hip, knee and hand disease, so the contrast with the knee-OA estimates is one of definition as well as of phenotype breadth. (iii) *Scaling.* The K used is the case fraction of the self-reported GWAS; a different K rescales every OR by a common factor and changes no p value, no direction and no heterogeneity statistic. (iv) *Independence.* The two OA GWAS are not independent of each other (both draw on UK Biobank), so agreement across them strengthens robustness to phenotype definition but is not external replication.
 
-The point of the table is not a second headline estimate. It is that the direction of the BMD→OA association — the paper's causal claim — does not depend on which of the two available OA definitions is instrumented.
+The table tests direction across OA definitions; its OR is descriptive and not overlap-corrected.
 
 Values are the deposited MR estimates for all ten sites.
 """
@@ -267,7 +267,7 @@ def s39():
             r["or_rescaled"], r["ci_lo_rescaled"], r["ci_hi_rescaled"]))
     lo, hi = df["or_reported"].min(), df["or_reported"].max()
     rlo, rhi = df["or_rescaled"].min(), df["or_rescaled"].max()
-    head = """# Supplementary Table S39. Attenuation budget: a computable exposure-side inflation
+    head = """# Supplementary Table S39. Attenuation budget: descriptive diagnostics
 
 Three descriptive diagnostics are numerically concordant in magnitude but measure overlapping, not independent, mechanisms related to winner's curse and weak-instrument bias:
 

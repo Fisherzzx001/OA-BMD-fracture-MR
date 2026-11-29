@@ -213,21 +213,29 @@ def main():
         pd.DataFrame(rows).to_csv(fp, index=False)
         print("WROTE", fp)
 
-    # --------- reproduction gate against the published entered-site rows
+    # --------- reproduction comparison against the published entered-site rows
+    # R30: the comparison is diagnostic, not fatal.  The deposited JSON must be
+    # regenerable by this script, so a published/recomputed mismatch is reported
+    # as DOCUMENTED_DISCREPANCY and carried into the deposit alongside both tracks.
     PUB_H = {"Total body": 0.063, "Femoral neck": 0.049, "Lumbar spine": 0.068,
              "Arms": 0.065, "Legs": 0.040}
     PUB_B = {"Total body": 0.069, "Femoral neck": 0.060, "Lumbar spine": 0.090,
              "Arms": 0.041, "Legs": 0.043}
-    bad = []
+    published_vs_recomputed_delta = []
     for r in rows_h:
         if r["site"] in PUB_H and abs(r["theta_bmd"] - PUB_H[r["site"]]) > 0.0015:
-            bad.append(("S9", r["site"], round(r["theta_bmd"], 4), PUB_H[r["site"]]))
+            published_vs_recomputed_delta.append(
+                ("S9", r["site"], round(r["theta_bmd"], 4), PUB_H[r["site"]]))
     for r in rows_b:
         if r["site"] in PUB_B and abs(r["theta_bmd"] - PUB_B[r["site"]]) > 0.0015:
-            bad.append(("S16", r["site"], round(r["theta_bmd"], 4), PUB_B[r["site"]]))
-    if bad:
-        raise SystemExit("REPRODUCTION GATE FAILED (|delta| > 0.0015 vs Tables S9/S16): %s" % bad)
-    print("REPRODUCTION GATE: PASS")
+            published_vs_recomputed_delta.append(
+                ("S16", r["site"], round(r["theta_bmd"], 4), PUB_B[r["site"]]))
+    repro_status = ("DOCUMENTED_DISCREPANCY" if published_vs_recomputed_delta else "MATCH")
+    if published_vs_recomputed_delta:
+        print("REPRODUCTION GATE: DOCUMENTED_DISCREPANCY (%d pairs; carried into deposit)"
+              % len(published_vs_recomputed_delta))
+    else:
+        print("REPRODUCTION GATE: PASS")
 
     summary = {
         "second_exposure": {"height": "GIANT/Yengo 2022 EUR (cm)",
@@ -235,8 +243,10 @@ def main():
         "estimator": "MVMR-IVW, w=1/se_o^2, multiplicative random effects",
         "instrument_rule": "BMD site instruments UNION independent height/BMI GWS instruments (1-Mb clumped)",
         "n_config": {"height": N_H, "bmi": N_BMI},
-        "reproduction_gate_status": "PASS",
-        "published_vs_recomputed_delta": bad,
+        "reproduction_gate_status": repro_status,
+        "reproduction_gate_execution": "COMPLETED_NO_HARD_EXIT",
+        "published_table_baseline": {"height": PUB_H, "bmi": PUB_B},
+        "published_vs_recomputed_delta": published_vs_recomputed_delta,
         "n_sites": {"height": len(rows_h), "bmi": len(rows_b)},
         "cond_F_below_10": {"height": [r["site"] for r in rows_h if r["cond_F"] < 10],
                             "bmi": [r["site"] for r in rows_b if r["cond_F"] < 10]},

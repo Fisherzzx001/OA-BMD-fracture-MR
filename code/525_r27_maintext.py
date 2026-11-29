@@ -123,7 +123,7 @@ op("B-res-pca",
 
 op("A-res-selfrep",
    "The positive control was comparably heterogeneous (I² 78–83%); its null Egger intercept (p=0.558) supports balanced pleiotropy, so I² inflates the SE rather than the point estimate.",
-   "The positive control was comparably heterogeneous (I² 78–83%); its null Egger intercept (p=0.558) supports balanced pleiotropy, so I² inflates the SE rather than the point estimate. Against self-reported OA the direction held at every site, 9/10 meeting family-wise significance (median OR 1.14; I² 21–45%; Table S38).")
+   "The positive control was comparably heterogeneous (I² 78–83%); its null Egger intercept (p=0.558) supports balanced pleiotropy, so I² inflates the SE rather than the point estimate. Against self-reported OA the direction held at every site, 9/10 at exploratory α (median OR 1.14; I² 21–45%; Table S38).")
 
 op("A-res-mvmr",
    "How much of the BMD→OA effect is skeletal size? Height conditioning attenuated it 9.5–33.2% across two univariable baselines (13.5–33.2% vs primary Table 2; 9.5–21.2% vs MVMR-set; primary n_h=100/EUR; Tables S9/S10, Fig. S10), leaving 67–91% height-independent (point-estimate decomposition; intervals in S9; under random effects only total-body survives, p=0.036).",
@@ -135,7 +135,7 @@ op("A-res-bmi",
 
 op("A-res-control",
    "The 20–23% log-odds gap is not sampling error alone (distinct BMD sub-phenotypes and munge pipelines) and bounds, rather than certifies, the absolute scale; the variant-level cross-check (Table S34) gave median(GEFOS/deposited β)=0.79, confirming the deposited BMD β is on the true per-SD scale, so no reconstruction was required.",
-   "That gap is neither sampling error nor a difference of sub-phenotype: instruments selected at p<5×10⁻⁸ in a GWAS of N≈31,873 carry winner's-curse inflation, and the factor implied by the variant cross-check (median(GEFOS/deposited β)=0.79, i.e. ×1.266) moves the two control ORs to 1.53 and 1.56 against the GEFOS 1.55 reference, a residual below 2% (Table S39). The deposited BMD β is therefore on the true per-SD scale and no reconstruction was required; the same factor displaces the ten OA estimates to OR 1.076–1.194, leaving z, p and rank unchanged.")
+   "That gap is exposure-side inflation within comparator limits: instruments selected at p<5×10⁻⁸ in a GWAS of N≈31,873 carry winner's-curse inflation, and the factor implied by the variant cross-check (median(GEFOS/deposited β)=0.79, i.e. ×1.266) moves the two control ORs to 1.53 and 1.56 against the GEFOS 1.55 reference, a residual below 2% (Table S39). The deposited BMD β is therefore on the true per-SD scale and no reconstruction was required; the same factor displaces the ten OA estimates to OR 1.076–1.194, leaving z, p and rank unchanged.")
 
 op("C-res-power",
    "These were weakly powered (0.14–0.26; Table 3) and exclude only |β| above their 95% CI upper bounds (0.090–0.105; Table 3 note).",
@@ -214,7 +214,7 @@ op("T-p28-height",
 
 op("T-leg-null",
    "red open circles the three null pairs (power 0.14–0.26, excluding only |β|≥0.09)",
-   "red open circles the three null pairs (excluding only |β|≥0.09)")
+   "red open bars are the three null pairs (0.09 is MDE, not the exclusion bound)")
 
 op("T-leg-power",
    "because reverse-MR power is only 0.14–0.26 and the reverse Steiger is underpowered",
@@ -279,7 +279,7 @@ op("T-p32-cells2",
 
 op("T-p34-first",
    "To our knowledge, this is among the first direct MR tests of OA→any-fracture, excluding large but not moderate effects.",
-   "Among the first direct MR tests of OA→any-fracture, it excludes large but not moderate effects.")
+   "One of few direct MR tests of OA→any-fracture, it excludes large but not moderate effects.")
 
 op("T-p34-p16",
    "P1–P6 are post-hoc derived predictions, disclosed as such in the preregistration (Data availability), which also discloses unexecuted test arms (F2 volume, F10 cross-ancestry).",
