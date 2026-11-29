@@ -95,9 +95,22 @@ LOCK = [
 def main():
     src = read(SRC); mir = read(MIRROR)
     dtexts = [docx_text(p) for p in DOCX]
-    pre = subprocess.check_output(
-        ["git", "show", "HEAD:docs/08_投稿稿_OA_BMD_fracture.md"],
-        cwd=ROOT).decode("utf-8")
+    # history-walk: take the newest revision that still predates R27. Anchored
+    # on a token introduced only in R27, so the check stays valid after this
+    # remediation commit moves HEAD forward (same pattern as code/469).
+    R27_MARK = "MR ran in 13 phenotypes"
+    pre = None
+    for c in subprocess.check_output(
+            ["git", "rev-list", "HEAD", "--", "docs/08_投稿稿_OA_BMD_fracture.md"],
+            cwd=ROOT).decode().split():
+        blob = subprocess.check_output(
+            ["git", "show", f"{c}:docs/08_投稿稿_OA_BMD_fracture.md"],
+            cwd=ROOT).decode("utf-8")
+        if R27_MARK not in blob:
+            pre = blob
+            break
+    if pre is None:
+        raise SystemExit("no pre-R27 snapshot found in history")
 
     print("\n[A. Y1 - two LDSC chains cross-referenced]")
     for lab, t in [("MD", src), ("MIRROR", mir)]:
