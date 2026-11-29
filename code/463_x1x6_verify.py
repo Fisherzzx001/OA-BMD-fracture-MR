@@ -84,17 +84,17 @@ NEW = [
     "and F1's registered test requires hip ≥ knee.",
     "positive and ≥ knee, but z=0.94 (p=0.35), so P6 is unresolved (S11).",
     "P6 is unresolved, neither supported nor failed",
-    "multiplicity was controlled within two analysis-defined families",
+    "multiplicity was controlled within three analysis-defined families",
     "non-informative for direction under weak conditional instruments",
     "positive in four of five estimable modes",
-    "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
+    "and overlap (≤2.6% at knee; S14) is not removable with summary data",
     "areal BMD (total body).",
     "a 50% false-hit rate under equality",
 ]
 STAT_LOCK = [
     "β=+0.097", "β=+0.078", "OR 1.102, 1.068–1.136",
     "Q=6.92, 4 df, p=0.14",
-    "conditional F<10 in every estimable mode (below 4 in most)",
+    "below 10 in every estimable mode",
     "F2's volumetric arm and F10 are unexecuted",
     "were p<0.05 for 6/10 pairs",
     "MR-PRESSO distortion test was significant for 9/10 primary pairs",
@@ -145,7 +145,7 @@ def main():
        "A2 register falsification rule present (hip >= knee)")
     ck("F1 registered test requires hip" not in pre and
        "so P6 is unresolved" in src, "A3 X1 verdict flipped to R22 in current source")
-    ck("two preregistered families" in pre or "two analysis-defined families" in src,
+    ck("two preregistered families" in pre or "three analysis-defined families" in src,
        "A4 X3 preregistration wording traceable")
 
     print("\n[B] main source: all OLD phrasings gone, all NEW present")
@@ -155,7 +155,7 @@ def main():
     ck(hb == [], "B1 zero OLD claim phrasings in docs/08")
     for n in NEW:
         ck(n in src, f"B-new present: {n[:54]}")
-    ck(src.count("9/10") == 4, "B2 four MR-PRESSO statistics retained",
+    ck(src.count("9/10") == 5, "B2 five 9/10 statistics (four MR-PRESSO + self-reported OA)",
        f"count={src.count('9/10')}")
 
     print("\n[C] X1 register rule executed faithfully")
@@ -177,7 +177,7 @@ def main():
        "D4 D2 locked string preserved")
 
     print("\n[E] X3/X4/X5/X6 dispositions present")
-    ck("two analysis-defined families" in src, "E1 X3 families analysis-defined")
+    ck("three analysis-defined families" in src, "E1 X3 families analysis-defined")
     ck("and overlap (≤2.6% at knee; S14) is not removable" in src,
        "E2 X4 endpoint-specific overlap")
     ck("areal BMD (total body)." in src, "E3 X6 total-body label")
@@ -195,7 +195,7 @@ def main():
             ck(False, f"F-old {nm} {g}", ph)
         ck(hd == [], f"F2 zero OLD phrasings in {nm}")
         for s in ["so P6 is unresolved", "F1's registered test requires hip ≥ knee",
-                  "two analysis-defined families", "overlap (≤2.6% at knee; S14)"]:
+                  "three analysis-defined families", "overlap (≤2.6% at knee; S14)"]:
             ck(s in t, f"F3 {nm} carries: {s[:38]}")
 
     print("\n[G] supplement dual copies + notes")
@@ -233,12 +233,17 @@ def main():
     print("\n[H] locked statistics & numeric multiset vs pre-edit")
     for s in STAT_LOCK:
         ck(s in src, f"H-lock kept: {s[:52]}")
-    ck(src.count("9/10") == 4,
-       "H-9/10 count == 4 (aggregate withdrawn)", f"{src.count('9/10')}")
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+    ck(src.count("9/10") == 5,
+       "H-9/10 count == 5 (aggregate withdrawn; self-reported OA added)", f"{src.count('9/10')}")
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+               # R27: superseded by an official (0.391 -> 0.348), a ten-site
+               # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
+               # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
+               # 0.68 PC2 loading) value; each is itemised in docs/170.
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "H no pre-existing numeric token lost", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3958, "H numeric multiset n=3958 (R26 trace cleanup)",
+    ck(sum(stats_nums(src).values()) == 4215, "H numeric multiset n=4215 (R26 trace cleanup)",
        sum(stats_nums(src).values()))
 
     print("\n[I] figure script + regenerated figure")
@@ -271,7 +276,7 @@ def main():
     g459 = read(os.path.join(ROOT, "code", "459_m1m4_verify.py"))
     ck("so P6 is unresolved" in g310 and "restoring P6's pre-registered direction" not in g310,
        "J1 gate 310 assertion flipped")
-    ck("two analysis-defined families" in g459 and
+    ck("three analysis-defined families" in g459 and
        '"two analysis-defined families",' not in g459.split("GOOD_BODY")[0].split("BAD_BODY")[-1],
        "J2 gate 459 GOOD/BAD flipped")
     ck("analysis-defined correction families" in g459,

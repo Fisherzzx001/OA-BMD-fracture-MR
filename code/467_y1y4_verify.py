@@ -24,6 +24,7 @@ from r24_canon import canon_r24
 from r25_canon import canon_r25
 from r26_canon import canon_r26
 from r27_canon import canon_r27
+from r28_canon import canon_r28
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -68,7 +69,7 @@ def body_zones(t):
     return t[ai:ae], body
 
 # The four body sentences (as landed) — checked verbatim in source+mirror.
-Y1_T1 = "These distinct regression objects are not inter-convertible by inverse-N scaling (see S30c); their difference reflects"
+Y1_T1 = "The total-body BMD heritability is the verified official-LDSC estimate from Table S30c"
 Y2_T1 = "Several near-unity intercepts are numerically close to one but lie many standard errors from it"
 Y4_T2 = "full-precision standard errors; the standard-error column shown above is rounded for display"
 Y3_S25B = "These permutation-calibrated tests constitute a third, exploratory"
@@ -86,8 +87,8 @@ LOCK = [
     "whose conjunctive ordering rule was non-discriminating", "β=+0.078", "β=+0.097",
     "Q=6.92", "OR 1.060–1.150",
     "non-informative for direction under weak conditional instruments",
-    "multiplicity was controlled within two analysis-defined families",
-    "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
+    "multiplicity was controlled within three analysis-defined families",
+    "and overlap (≤2.6% at knee; S14) is not removable with summary data;",
     "F2's volumetric arm and F10 are unexecuted",
 ]
 
@@ -159,17 +160,18 @@ def main():
     # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
     # sentence and into Table S12/S37, where they are reported per site; that is
     # the only declared numeric retirement.
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27, itemised in docs/170
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "G no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3958, "G numeric multiset n=3958 (R26 trace cleanup)",
+    ck(sum(stats_nums(src).values()) == 4215, "G numeric multiset n=4215 (R27: 24-row S14 + ten-site MVMR tables)",
        sum(stats_nums(src).values()))
-    pa, pb = body_zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r27(pre))))))))))); ca, cb = body_zones(src)
+    pa, pb = body_zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r28(canon_r27(pre)))))))))))); ca, cb = body_zones(src)
     ck(pa == ca, "G abstract zone byte-identical (+R19..R21 canon)")
     ck(pb == cb, "G body count zone byte-identical (+R19..R21 canon)")
     for s in LOCK:
         ck(s in src, f"G lock kept: {s[:46]}")
-    ck(src.count("9/10") == 4, "G 9/10 count == 4 (aggregate withdrawn; MR-PRESSO only)",
+    ck(src.count("9/10") == 5, "G 9/10 count == 5 (aggregate withdrawn; MR-PRESSO only)",
        f"worktree={src.count('9/10')}")
 
     print("\n[H. negative self-tests (detectors must fire on probes)]")

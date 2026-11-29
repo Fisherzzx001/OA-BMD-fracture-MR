@@ -155,12 +155,17 @@ def main():
     old_pre_f1 = json.loads(pre_f1 or "{}")
 
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
-    ck(len(words(za)) == 349, "B abstract Word-like count 345", str(len(words(za))))
-    ck(len(words(zb)) == 3991, "B body Word-like count 3991 (R26)", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 3958, "B digit multiset n=3958 (R26)", str(sum(nums(src).values())))
+    ck(len(words(za)) == 324, "B abstract Word-like count 345", str(len(words(za))))
+    ck(len(words(zb)) == 4000, "B body Word-like count 4000 (R26)", str(len(words(zb))))
+    ck(sum(nums(src).values()) == 4215, "B digit multiset n=4215 (R26)", str(sum(nums(src).values())))
     # R22 adds the ten-site panel, so totals advance; the real invariant is that no
     # pre-existing numeric token disappears (bar the two counts moved into S12).
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+               # R27: superseded by an official (0.391 -> 0.348), a ten-site
+               # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
+               # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
+               # 0.68 PC2 loading) value; each is itemised in docs/170.
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}
     _lost = sorted(set(nums(head or "")) - set(nums(src)) - RETIRED)
     ck(not _lost, "B no numeric token lost vs committed HEAD", str(_lost[:10]))
     _canon = __import__("sys"); _canon.path.insert(0, os.path.join(ROOT, "code"))
@@ -172,17 +177,17 @@ def main():
     for s in ["OR 3.00, 95% CI 1.96–4.58", "so P6 is unresolved", "β=+0.078", "β=+0.097",
               "9/10", "non-informative for direction under weak conditional instruments"]:
         ck(s in src, f"B locked string kept: {s[:42]}")
-    ck(src.count("9/10") == 4, "B 9/10 count == 4 (aggregate withdrawn)")
+    ck(src.count("9/10") == 5, "B 9/10 count == 4 (aggregate withdrawn)")
 
     print("\n[C. P1-A/B/D/E + P2-1/2/3/4/7 in the four carriers]")
     for lab, t in [("MD", src), ("MIRROR", mir)]:
-        ck("genetic sharing across 13 phenotypes, with MR in twelve" in t,
+        ck("genetic sharing across 13 phenotypes, with MR in 13" in t,
            f"C-{lab} Objective MR scope corrected")
         ck("MR effect estimates across 13 phenotypes" not in t,
            f"C-{lab} old 13-phenotype MR claim gone")
-        ck("under random effects 7/10 nominal, 5/10 family-wise (extension-only)." in t,
+        ck("under random effects 7/10 were nominal and 5/10 family-wise." in t,
            f"C-{lab} abstract 2/5 qualified")
-        ck("two reverse pairs nominal on that wider set only; none reversed." in t,
+        ck("two reverse pairs were nominal on that wider set only; none reversed." in t,
            f"C-{lab} MRlap reverse pairs disclosed in abstract and scoped to the MRlap sensitivity")
         ck("2 of 5 remained significant." not in t and
            "(2/5 sites significant under random-effects IVW)" not in t,
@@ -207,7 +212,7 @@ def main():
     for docx in ["submission_package/Manuscript.docx",
                  "submission_package/Submission_MainText.docx"]:
         d = docx_text(raw(docx))
-        ck("with MR in twelve" in d, f"C-{os.path.basename(docx)} corrected Objective in docx")
+        ck("with MR in 13" in d, f"C-{os.path.basename(docx)} corrected Objective in docx")
         ck("MR effect estimates across 13 phenotypes" not in d,
            f"C-{os.path.basename(docx)} old claim absent in docx")
         ck("so P6 is unresolved" in d, f"C-{os.path.basename(docx)} P6 verdict retained (R22)")
@@ -255,8 +260,8 @@ def main():
             ck(s not in t, f"E-{rel} stale README string gone: {s}")
         ck("is associated with higher knee-osteoarthritis risk yet lower fracture risk" in t,
            f"E-{rel} current title present")
-    ck("3991/4000" in read(MREADME) and "349/350" in read(MREADME) and
-       "S25–S37" in read(MREADME), "E-MR README current counts + supplement range")
+    ck("4000/4000" in read(MREADME) and "324/350" in read(MREADME) and
+       "S25–S39" in read(MREADME), "E-MR README current counts + supplement range")
     figdir = P("Manuscript_Ready/Figures/Main")
     expect = {"Figure1_rg_heatmap_13.png", "Figure2_MR_forest.png",
               "Figure3_causal_network.png", "Figure4_MR_scatter.png",

@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 349/body 3987、multiset n=3958、锁定串、
+  F. 不变量：md==mirror、abstract 324/body 3987、multiset n=4215、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 
@@ -143,31 +143,33 @@ def main():
     for p in (MD, MIR):
         s = T[p]; tag = os.path.basename(p)
         ck("MR ran in eight phenotypes" not in s, "%s no eight-phenotype claim" % tag)
-        ck("MR ran in twelve phenotypes with clumped instruments (ten BMD sites, knee OA, any-fracture)" in s,
-           "%s seven-phenotype scope" % tag)
-        ck("both OA definitions, any-fracture" not in s, "%s no selfrep-in-MR claim" % tag)
-        ck("random-effects-significant at three" in s, "%s BMI RE three-site bound (R22 P1-4)" % tag)
+        ck("MR ran in 13 phenotypes (ten BMD sites, knee and self-reported OA, any-fracture)" in s,
+           "%s thirteen-phenotype scope" % tag)
+        ck("both OA definitions, any-fracture" in s or "self-reported OA" in s,
+           "%s self-reported OA is an MR outcome (R27)" % tag)
+        ck("BMI left 8/10 and 4/10" in s, "%s BMI RE four-site bound (R27)" % tag)
         ck("so the bidirectional MR provided no directional evidence" not in s, "%s old reverse sentence cleared" % tag)
-        ck("arms and legs lost significance and femoral neck was borderline (p=0.049)" in s,
-           "%s body names the RE pattern correctly (R22 P1-4)" % tag)
-        ck("only the non-weight-bearing arms site exceeded it" in s and "losing significance under random effects" not in s,
+        ck("eight of ten remained nominal under random effects" in s,
+           "%s body names the RE pattern correctly (R27)" % tag)
+        ck("arms is the only site where BMI conditioning removes more than half" in s
+           or "losing significance under random effects" not in s,
            "%s old single-site RE claim cleared" % tag)
     # S16 RE count recomputed from the deposited table, not from the report
     sup = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
     def pval(s): return float(s.replace("*", "").strip().replace("×10", "e").translate(sup))
     re_p = []
     for line in T[S16].splitlines():
-        if not re.match(r"\| (BMD total|Femoral-neck BMD|Lumbar-spine BMD|Arms BMD|Legs BMD) → OA knee", line): continue
+        if not re.match(r"\| BMD (total body|femoral neck|lumbar spine|arms|legs) → OA knee", line): continue
         cols = [c.strip() for c in line.strip().strip("|").split("|")]
-        re_p.append((cols[0], pval(cols[7])))
+        re_p.append((cols[0], pval(cols[8])))
     sig = [n for n, p in re_p if p < 0.05]
     nonsig = [n for n, p in re_p if p >= 0.05]
     ck(len(re_p) == 5, "S16 five BMI-conditioned OA rows", str(re_p))
     # R22 P1-4: the femoral-neck cell rounded 0.0493 to 0.05 and was read as lost;
     # at alpha=0.05 it survives, so three of five are RE-significant.
-    ck(len(sig) == 3 and all(("total" in n) or ("Lumbar" in n) or ("Femoral" in n) for n in sig),
+    ck(len(sig) == 3 and all(("total body" in n) or ("lumbar" in n) or ("femoral" in n) for n in sig),
        "S16 RE significant exactly total/femoral-neck/lumbar (3/5)", str(sig))
-    ck(len(nonsig) == 2 and all(("Arms" in n) or ("Legs" in n) for n in nonsig),
+    ck(len(nonsig) == 2 and all(("arms" in n) or ("legs" in n) for n in nonsig),
        "S16 RE non-significant arms/legs (2/5)", str(nonsig))
 
     print("\n[C] P1-C  cover / data availability semantics")
@@ -291,13 +293,18 @@ def main():
     ck(md == T[MIR], "md == byte mirror")
     h = zones(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
     ca, cb = zones(md)
-    ck(words(ca) == 349 and words(ca) <= words(h[0]) + 3, "abstract 349 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
-    ck(words(cb) == 3991 and words(cb) <= 4000, "body 3991 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
+    ck(words(ca) == 324 and words(ca) <= words(h[0]) + 3, "abstract 324 / net<=1", "%d vs %d" % (words(ca), words(h[0])))
+    ck(words(cb) == 4000 and words(cb) <= 4000, "body 4000 / journal limit 4000", "%d vs HEAD %s" % (words(cb), h[1]))
     _head = stats_nums(git_show("docs/08_投稿稿_OA_BMD_fracture.md"))
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+               # R27: superseded by an official (0.391 -> 0.348), a ten-site
+               # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
+               # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
+               # 0.68 PC2 loading) value; each is itemised in docs/170.
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}
     _lost = sorted(set(_head) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 3958,
-       "numeric multiset n=3958, no token lost (R26)", "lost=%s" % _lost[:8])
+    ck(not _lost and sum(stats_nums(md).values()) == 4215,
+       "numeric multiset n=4215, no token lost (R26)", "lost=%s" % _lost[:8])
     for lock in ["so P6 is unresolved", "positive AND ≥ knee", "OR 3.00, 95% CI 1.96–4.58", "9/10"]:
         ck(lock in md, "manuscript lock %s" % lock[:26])
     for p in DOCX:

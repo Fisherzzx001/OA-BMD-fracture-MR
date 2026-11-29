@@ -7,11 +7,11 @@
 ==============================================================================
 1. Per-site IVW recomputation (validation against Table 3)
 ==============================================================================
-  Total body     IVW beta=+0.023121  SE=0.003694  p=3.856e-10   Table3 OK
-  Femoral neck   IVW beta=+0.017090  SE=0.005003  p=6.362e-04   Table3 OK
-  Lumbar spine   IVW beta=+0.027913  SE=0.004833  p=7.696e-09   Table3 OK
-  Arms           IVW beta=+0.022179  SE=0.004635  p=1.712e-06   Table3 OK
-  Legs           IVW beta=+0.017718  SE=0.004184  p=2.291e-05   Table3 OK
+  Total body     IVW beta=+0.078340  SE=0.012515  p=3.856e-10   Table3 OK
+  Femoral neck   IVW beta=+0.057905  SE=0.016953  p=6.362e-04   Table3 OK
+  Lumbar spine   IVW beta=+0.094575  SE=0.016377  p=7.696e-09   Table3 OK
+  Arms           IVW beta=+0.075146  SE=0.015705  p=1.712e-06   Table3 OK
+  Legs           IVW beta=+0.060032  SE=0.014177  p=2.291e-05   Table3 OK
 
 ==============================================================================
 2. Instrument overlap between site sets (shared SNPs)
@@ -45,7 +45,7 @@
 ==============================================================================
   conservative rho=0.3: Q=  7.102  (df=4)
   conservative rho=0.5: Q=  7.653  (df=4)
-  pooled theta (exact) = +0.02083
+  pooled theta (exact) = +0.07059
   Q naive (independence)      =   3.564  df=4
   Q exact (shared-instr cov)  =   6.924  df=4
   p (naive)  = 0.4682
@@ -59,23 +59,23 @@
   as the single-set-point claim requires; a site-specific /
   local-architecture rival predicts heterogeneity and is not supported.
 
-  random-effects (DL): tau^2=0.00e+00  theta_RE=+0.02163 (95% CI +0.01778 to +0.02547)
+  random-effects (DL): tau^2=0.00e+00  theta_RE=+0.07327 (95% CI +0.06024 to +0.08631)
   tau^2 = 0 -> no detectable between-site variance.
 
 ==============================================================================
 5. Paired within-SNP homogeneity tests (exact variance of the difference)
 ==============================================================================
   pair                         n_shared beta_A - beta_B   SE_diff       z  p_two-sided
-  Total body - Femoral neck           6        +0.00603   0.00533   +1.13       0.2583
-  Total body - Lumbar spine          15        -0.00479   0.00367   -1.30       0.1919
-  Total body - Arms                  12        +0.00094   0.00340   +0.28       0.7814
-  Total body - Legs                  15        +0.00540   0.00302   +1.79       0.0733
-  Femoral neck - Lumbar spine         6        -0.01082   0.00602   -1.80       0.0724
-  Femoral neck - Arms                 4        -0.00509   0.00559   -0.91       0.3630
-  Femoral neck - Legs                 4        -0.00063   0.00555   -0.11       0.9099
-  Lumbar spine - Arms                 7        +0.00573   0.00496   +1.16       0.2480
-  Lumbar spine - Legs                 9        +0.01019   0.00444   +2.29       0.0217
-  Arms - Legs                         9        +0.00446   0.00365   +1.22       0.2220
+  Total body - Femoral neck           6        +0.02043   0.01808   +1.13       0.2583
+  Total body - Lumbar spine          15        -0.01623   0.01244   -1.30       0.1919
+  Total body - Arms                  12        +0.00319   0.01151   +0.28       0.7814
+  Total body - Legs                  15        +0.01831   0.01022   +1.79       0.0733
+  Femoral neck - Lumbar spine         6        -0.03667   0.02041   -1.80       0.0724
+  Femoral neck - Arms                 4        -0.01724   0.01895   -0.91       0.3630
+  Femoral neck - Legs                 4        -0.00213   0.01879   -0.11       0.9099
+  Lumbar spine - Arms                 7        +0.01943   0.01682   +1.16       0.2480
+  Lumbar spine - Legs                 9        +0.03454   0.01505   +2.29       0.0217
+  Arms - Legs                         9        +0.01511   0.01238   +1.22       0.2220
   (one of the ten contrasts - lumbar spine vs legs, p=0.022 - reaches nominal
    significance; under ten tests this is compatible with chance (Bonferroni
    alpha=0.005), and the pre-specified omnibus Q above stays non-significant.)
@@ -84,13 +84,13 @@
 6. P2 pre-specified clauses
 ==============================================================================
   clause (comparative): arms >= femoral neck
-    beta_arms - beta_femneck = +0.00509  SE=0.00559  z=+0.91
+    beta_arms - beta_femneck = +0.01724  SE=0.01895  z=+0.91
     one-sided p=0.182, two-sided p=0.363
     -> directionally observed but UNDER-POWERED (consistent with S11);
        the systemic content of P2 does not rest on this contrast.
 
   clause (systemic-not-local): non-weight-bearing arms effect != 0
-    beta_arms = +0.02218  SE=0.00464  z=+4.78  p=1.71e-06
+    beta_arms = +0.07515  SE=0.01571  z=+4.78  p=1.71e-06
     -> a local-mechanical rival (effect runs through knee loading /
        joint-proximal bone) predicts a null arm-site effect; the observed
        highly significant positive effect falsifies that rival.
@@ -116,13 +116,13 @@
          and contributes nothing to any of the five forward estimates.
 
   (b) leave-one-locus-out IVW (drop the locus, recompute):
-      WNT16 (bone-formation locus)     Total body    : beta +0.02312 -> +0.02649 (+14.6%), SE 0.00369 -> 0.00409, p -> 9.04e-11, dropped-SNP ratio=+0.0081
-      WNT16 (bone-formation locus)     Femoral neck  : beta +0.01709 -> +0.01702 (-0.4%), SE 0.00500 -> 0.00518, p -> 1.02e-03, dropped-SNP ratio=+0.0180
-      WNT16 (bone-formation locus)     Lumbar spine  : beta +0.02791 -> +0.02840 (+1.7%), SE 0.00483 -> 0.00497, p -> 1.11e-08, dropped-SNP ratio=+0.0195
-      WNT16 (bone-formation locus)     Arms          : beta +0.02218 -> +0.02934 (+32.3%), SE 0.00464 -> 0.00566, p -> 2.17e-07, dropped-SNP ratio=+0.0076
-      WNT16 (bone-formation locus)     Legs          : beta +0.01772 -> +0.02123 (+19.8%), SE 0.00418 -> 0.00486, p -> 1.27e-05, dropped-SNP ratio=+0.0077
-      SOX6 (chondrogenesis TF)         Femoral neck  : beta +0.01709 -> +0.01859 (+8.8%), SE 0.00500 -> 0.00530, p -> 4.47e-04, dropped-SNP ratio=+0.0046
-      SOX6 (chondrogenesis TF)         Arms          : beta +0.02218 -> +0.02328 (+4.9%), SE 0.00464 -> 0.00479, p -> 1.16e-06, dropped-SNP ratio=+0.0056
+      WNT16 (bone-formation locus)     Total body    : beta +0.07834 -> +0.08976 (+14.6%), SE 0.01251 -> 0.01385, p -> 9.04e-11, dropped-SNP ratio=+0.0274
+      WNT16 (bone-formation locus)     Femoral neck  : beta +0.05791 -> +0.05768 (-0.4%), SE 0.01695 -> 0.01756, p -> 1.02e-03, dropped-SNP ratio=+0.0610
+      WNT16 (bone-formation locus)     Lumbar spine  : beta +0.09457 -> +0.09622 (+1.7%), SE 0.01638 -> 0.01684, p -> 1.11e-08, dropped-SNP ratio=+0.0659
+      WNT16 (bone-formation locus)     Arms          : beta +0.07515 -> +0.09940 (+32.3%), SE 0.01571 -> 0.01917, p -> 2.17e-07, dropped-SNP ratio=+0.0257
+      WNT16 (bone-formation locus)     Legs          : beta +0.06003 -> +0.07192 (+19.8%), SE 0.01418 -> 0.01647, p -> 1.27e-05, dropped-SNP ratio=+0.0261
+      SOX6 (chondrogenesis TF)         Femoral neck  : beta +0.05791 -> +0.06299 (+8.8%), SE 0.01695 -> 0.01794, p -> 4.47e-04, dropped-SNP ratio=+0.0156
+      SOX6 (chondrogenesis TF)         Arms          : beta +0.07515 -> +0.07886 (+4.9%), SE 0.01571 -> 0.01622, p -> 1.16e-06, dropped-SNP ratio=+0.0190
       -> every leave-one-locus-out estimate stays positive and statistically
          significant; no single annotated locus drives the effect.
 
@@ -136,7 +136,7 @@
      pairwise: 1 of 10 contrasts nominally significant (lumbar vs legs, p=0.022;
                Bonferroni alpha=0.005) -> chance-compatible
   P2 comparative clause (arms >= femoral neck): z=+0.91, one-sided p=0.182 (under-powered)
-  P2 systemic-not-local clause: arms beta=+0.02218, p=1.7e-06 -> local-mechanical rival falsified
+  P2 systemic-not-local clause: arms beta=+0.07515, p=1.7e-06 -> local-mechanical rival falsified
   F7: GDF5 not an instrument at any site; WNT16/SOX6 leave-one-out moves beta
       by -0.4% to +32.3% (never changes direction or significance); the effect
       does not depend on any single locus, joint or bone

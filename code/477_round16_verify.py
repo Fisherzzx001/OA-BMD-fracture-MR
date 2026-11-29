@@ -112,9 +112,9 @@ def main():
 
     print("\n[A] locked invariants")
     ck(md == mir, "A1 md==mirror byte-identical")
-    ck(aw == 349, "A2 abstract 349", aw)
-    ck(bw == 3991, "A3 body 3991 (R26)", bw)
-    ck(sum(nums.values()) == 3958, "A4 numeric multiset n=3958 (R26 trace cleanup)", sum(nums.values()))
+    ck(aw == 324, "A2 abstract 324", aw)
+    ck(bw == 4000, "A3 body 4000 (R26)", bw)
+    ck(sum(nums.values()) == 4215, "A4 numeric multiset n=4215 (R26 trace cleanup)", sum(nums.values()))
     ck("OR 3.00, 95% CI 1.96–4.58" in md, "A5 149b locked OR string")
     ck("carries an OA OR of 3.00" not in md, "A6 old OA-OR mislabel gone")
     ck("so P6 is unresolved" in md, "A7 P6 verdict kept (R22)")
@@ -123,9 +123,10 @@ def main():
     ck(all("carries an OA OR of 3.00" not in docx_text(p) for p in DOCX), "A10 docx old label gone")
 
     print("\n[B] P0-1 Hardcastle semantic + S21 figure")
-    ck("high bone mass; enthesophyte OR 3.00, 95% CI 1.96–4.58 [39]" in md, "B1 main-text semantic label")
+    ck("phenotype-level bone-forming triad (enthesophyte OR 3.00, 95% CI 1.96–4.58 [39])" in md,
+       "B1 main-text semantic label")
     ck("for enthesophytes in HBM cases versus controls" in md, "B2 figure-caption semantic label")
-    ck(md.count("high bone mass; enthesophyte OR 3.00") == 1
+    ck(md.count("phenotype-level bone-forming triad (enthesophyte OR 3.00") == 1
        and md.count("for enthesophytes in HBM cases versus controls") == 1,
        "B3 both semantic labels appear exactly once")
     src = read(C263)
@@ -164,7 +165,7 @@ def main():
 
     print("\n[E] P1-3 SUBMISSION.md")
     sub = read(SUBM)
-    for label, x in [("body", "3,987 / 4,000"), ("abstract", "349 / 350"),
+    for label, x in [("body", "4,000 / 4,000"), ("abstract", "324 / 350"),
                      ("refs", "1–50"), ("doi", "23400860"),
                      ("figures", "Figure 1–5"), ("suppl", "S1–S24")]:
         ck(x in sub, "E1 " + label + " current")

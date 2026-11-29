@@ -173,11 +173,11 @@ The independent OSF preregistration is **<https://doi.org/10.17605/OSF.IO/CSMP7>
 | `02_Cover_letter.md` | Cover letter (no placeholders) |
 | `Figures/Main/` | Figure 1–5 and Graphical Abstract ({n_main_files} files) |
 | `Figures/Supplementary/` | Supplementary Figures S1–S24 ({n_supp_files} files, PNG/PDF/TIF) |
-| `Supplementary/` | Independent supplementary tables S8–S9, S12–S17, S25–S37; Table S10 (MVMR grid); Table S11 (SOS predictions and falsifying tests); STROBE-MR checklist. |
+| `Supplementary/` | Independent supplementary tables S8–S9, S12–S17, S25–S39; Table S10 (MVMR grid); Table S11 (SOS predictions and falsifying tests); STROBE-MR checklist. |
 
 ## Verification state at build time
 
-- Word-compatible format: body 3991/4000 words; abstract 349/350 words; 50 references; 8 display items.
+- Word-compatible format: body 4000/4000 words; abstract 324/350 words; 50 references; 8 display items.
 - Supplementary figures S1–S24; the supplementary tables listed in the manuscript are included.
 - Placeholders in this folder: **{len(ph)}**
 

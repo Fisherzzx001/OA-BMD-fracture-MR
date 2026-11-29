@@ -42,9 +42,9 @@ def zones(t):
     body = "\n".join(l for l in t[ae:leg].splitlines() if not l.strip().startswith("|"))
     return t[t.find("**Objective.**"):ae], body
 za, zb = zones(src)
-ck(len(words(za)) == 349, "A1 abstract 349", len(words(za)))
-ck(len(words(zb)) == 3991, "A2 body 3991 (R26)", len(words(zb)))
-ck(sum(nums(src).values()) == 3958, "A3 digit multiset 3958 (R26 trace cleanup)", sum(nums(src).values()))
+ck(len(words(za)) == 324, "A1 abstract 324", len(words(za)))
+ck(len(words(zb)) == 4000, "A2 body 4000 (R26)", len(words(zb)))
+ck(sum(nums(src).values()) == 4215, "A3 digit multiset 4215 (R26 trace cleanup)", sum(nums(src).values()))
 ck(raw(MD) == raw(MIR), "A4 truth source == mirror")
 import re as _re
 _refs = _re.findall(r"^\d+\.\s", src.split("## References")[1], _re.M)
@@ -52,15 +52,15 @@ ck(len(_refs) == 50, "A5 refs == 50", len(_refs))
 
 print("\n[B] R25 scientific wording landed")
 GOOD = [
-    "under random effects 7/10 nominal, 5/10 family-wise (extension-only).",
-    "5/10 family-wise, extension-only",
+    "under random effects 7/10 were nominal and 5/10 family-wise.",
+    "under random effects only the five completed later",
     "shows opposing bone and joint effects",
-    "67–91% height-independent by estimate",
+    "62–87% height-independent by estimate",
     "The knee-OA null is endpoint-split",
-    "fixed-effect 95% CIs 1.025–1.188",
-    "must satisfy 3 assumptions",
+    "site-specific 95% CIs",
+    "must satisfy relevance",
     "all ten entered MR; Methods",
-    "(see S30c); their difference reflects",
+    "The total-body BMD heritability is the verified official-LDSC estimate",
 ]
 for s in GOOD:
     ck(s in src, "B-MD " + s[:52])

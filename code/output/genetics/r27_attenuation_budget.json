@@ -1,0 +1,33 @@
+{
+  "factor": 1.2658227848101264,
+  "source_median_ratio": 0.79,
+  "mrlap_median_displacement_pct": 20.5,
+  "positive_control_log_ratio": 1.3024995325974706,
+  "or_envelope": {
+    "reported": [
+      1.0596145421728707,
+      1.149984357052188
+    ],
+    "rescaled": [
+      1.0760508561724735,
+      1.1935077169087485
+    ]
+  },
+  "positive_control": [
+    {
+      "site": "total",
+      "or_observed": 1.40092616883291,
+      "or_rescaled": 1.5322716161021963
+    },
+    {
+      "site": "femur_neck",
+      "or_observed": 1.4200041098093088,
+      "or_rescaled": 1.5587327031233729
+    },
+    {
+      "site": "OA_knee",
+      "or_observed": 1.0275717495515349,
+      "or_rescaled": 1.0350279939722793
+    }
+  ]
+}

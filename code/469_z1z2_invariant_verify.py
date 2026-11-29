@@ -33,6 +33,7 @@ from r24_canon import canon_r24
 from r25_canon import canon_r25
 from r26_canon import canon_r26
 from r27_canon import canon_r27
+from r28_canon import canon_r28
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -240,8 +241,8 @@ LOCK = [
     "so P6 is unresolved (S11).", "whose conjunctive ordering rule was non-discriminating",
     "β=+0.078", "β=+0.097", "Q=6.92", "OR 1.060–1.099",
     "non-informative for direction under weak conditional instruments",
-    "multiplicity was controlled within two analysis-defined families",
-    "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
+    "multiplicity was controlled within three analysis-defined families",
+    "and overlap (≤2.6% at knee; S14) is not removable with summary data;",
     "F2's volumetric arm and F10 are unexecuted",
 ]
 
@@ -322,10 +323,11 @@ def main():
     # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
     # sentence and into Table S12/S37, where they are reported per site; that is
     # the only declared numeric retirement.
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+                 "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "E no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3958, "E numeric multiset n=3958 (R26 trace cleanup)",
+    ck(sum(stats_nums(src).values()) == 4215, "E numeric multiset n=4215 (R27: 24-row S14 + ten-site MVMR tables)",
        sum(stats_nums(src).values()))
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
@@ -334,19 +336,20 @@ def main():
         # pre-remediation snapshot predates the R22 canon that creates the
         # "6/10 ... three falling below the SE floor" wording they target.
         canon_pre = canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))))))))
-        canon_pre = canon_r27(canon_pre)
-        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+        canon_pre = canon_r28(canon_r27(canon_pre))
+        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+                 "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27
         lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)
         ck(not lost, "E no pre-existing numeric token lost vs pre-remediation",
            f"lost={lost[:12]}")
-        ck(sum(stats_nums(src).values()) == 3958,
-           "E numeric multiset n=3958 (R26 trace cleanup, 7 declared tokens)",
+        ck(sum(stats_nums(src).values()) == 4215,
+           "E numeric multiset n=4215 (R27: 24-row S14 + ten-site MVMR tables)",
            sum(stats_nums(src).values()))
         pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15..R21 canon)")
         ck(prb == cb, "E counted-body zone byte-identical to pre-remediation (+W+P+R15..R21 canon)")
-        ck(src.count("9/10") == 4,
-           "E 9/10 count == 4 (aggregate withdrawn; MR-PRESSO only)",
+        ck(src.count("9/10") == 5,
+           "E 9/10 count == 5 (aggregate withdrawn; MR-PRESSO only)",
            f"worktree={src.count('9/10')}")
     for s in LOCK:
         ck(s in src, f"E lock kept: {s[:44]}")

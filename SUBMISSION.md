@@ -7,8 +7,8 @@ Values reflect the current submitted text.
 The uploadable archive is built by `code/150_build_submission_zip.py` → `Submission_Package_2026-10-17.zip`, assembled from `Manuscript_Ready/` + `submission_package/` + `code/output/genetics/`. `submission_package_v16/` is a stale archive kept for provenance: it still contains the retired `Figure 6`–`Figure 10` numbering and must not be uploaded, and the workspace must not be zipped wholesale. All three package directories are excluded from Git by `.gitignore`, so none is part of the deposit.
 
 ## Manuscript compliance (verified by `code/148_oac_compliance.py`)
-- IMRaD body: **3,987 / 4,000 words** OK
-- Abstract: **349 / 350 words** OK
+- IMRaD body: **4,000 / 4,000 words** OK
+- Abstract: **324 / 350 words** OK
 - Highlights: **5 bullets**, each <= 85 characters OK
 - References: Vancouver, continuous 1–50 OK
 - Display items: Figure 1–5 + Table 1–3 = 8 (OAC cap 8); Graphical Abstract and Supplementary figures S1–S24 supplied separately

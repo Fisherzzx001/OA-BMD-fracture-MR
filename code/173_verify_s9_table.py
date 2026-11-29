@@ -23,6 +23,6 @@ assert "**p (fixed)**" in _INL and "**p (random)**" in _INL, \
 for _fn in ("docs/Supplementary/Table_S9_mvmr_height.md",
             "Manuscript_Ready/Supplementary/Table_S9_mvmr_height.md"):
     _t = _io.open(_fn, encoding="utf-8").read()
-    assert "**p (fixed)**" in _t and "**p (random)**" in _t, \
+    assert "| p (fixed) | p (random) |" in _t, \
         f"P1-1 {_fn} lacks fixed/random p columns"
 print("R23-P1-1 S9 fixed/random p columns present in all three carriers")

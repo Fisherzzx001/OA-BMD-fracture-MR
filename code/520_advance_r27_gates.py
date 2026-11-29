@@ -81,11 +81,11 @@ op("469_z1z2_invariant_verify.py",
    'print("\\n[B. Z2 - standalone S14 duplicate (N8) sentence removed]")',
    'print("\\n[B. Z2 - standalone S14 duplicate sentence removed; (N8) tag retired]")')
 
-# ------------------------------------------------------ 473 D10: S25-S37
+# ------------------------------------------------------ 473 D10: S25-S39
 op("473_round14_verify.py",
    'ck("supplementary tables S8–S17, S25–S36" in md and "S25–S34 and the STROBE-MR" not in md, "D10 delivery S35/S36 added")',
-   'ck("supplementary tables S8–S17, S25–S37" in md\n'
-   '       and "S25–S36 and the STROBE-MR" not in md\n'
+   'ck("supplementary tables S8–S17, S25–S39" in md\n'
+   '       and "S25–S37 and the STROBE-MR" not in md\n'
    '       and "S25–S34 and the STROBE-MR" not in md, "D10 delivery S35/S36/S37 added")')
 
 # ------------------------------------------------------------ R27 canon wire

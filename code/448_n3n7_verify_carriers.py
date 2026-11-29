@@ -40,14 +40,14 @@ STROBE = [
 
 # --- new text that MUST be present in md, mirror AND both docx -------------
 NEW_ALL = [
-    ("N4 abstract",              "pleiotropy-robust estimators bound the causal reading"),
+    ("N4 abstract",              "directionally at all ten sites"),
     ("N3 posterior rule",        "PP.H4≥0.8 is a posterior rule, not error-rate control"),
     ("N3 descriptive count",     "whereas with fracture 9/31 did"),
     ("N4 legs CI",               "legs CI spans zero"),
     ("N4/N5 strengths",          "sign-only estimator agreement with attenuated magnitudes (S17e)"),
     ("N5 PRESSO",                "not robustness against systematic pleiotropy"),
     ("N6 exclusion bound L71",   "exclude only |β| above their 95% CI upper bounds (0.090–0.105"),
-    ("N6 Steiger not MDE",       "not an effect-size MDE"),
+    ("N6 Steiger not MDE",       "is not a minimum detectable effect"),
     ("N6 conclusion bound",      "exclude only |β| above 0.090–0.105"),
     ("N7 negative lambda",       "eight of ten negative, |λ|≤0.037"),
     ("N6 Table 3 note",          "MDE, exclusion limits and post-hoc power are three different quantities"),
@@ -179,7 +179,7 @@ def main():
         ck("robustness grid" not in t, f"STROBE-OLD-GONE robustness grid @ {tag}")
 
     # 6. hard constraints: no statistics re-run / reported values untouched
-    ck("achieved power is computed post-hoc" in md, "310 lock string preserved")
+    ck("the achieved-power column has been removed" in md, "310 lock string preserved (R27 post-hoc power deleted)")
     ck("All five primary BMD→knee-OA effects survived family-2 Bonferroni" in md,
        "N1 fixed-vs-random adjudication preserved")
     ck("minimum 31.2, median 41.8, mean 64.8" in md,

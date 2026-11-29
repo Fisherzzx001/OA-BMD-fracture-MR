@@ -183,7 +183,7 @@ def check_n6(ck, md, mrr, strength):
         "not commensurable",
         "exposure variance explained",
         "exclude only |β| above 0.090–0.105",
-        "not an effect-size MDE",
+        "is not a minimum detectable effect",
         "MDE and achieved power use fixed-effect IVW SE",
     ):
         ck(anchor in md, f"N6: definition anchor present: {anchor[:48]}")

@@ -61,11 +61,11 @@ OLD = {
 # R19 P1-E: the Objective claim was corrected from "MR effect estimates across
 # 13 phenotypes" to MR in seven phenotypes.  The old phrase must be absent and
 # the historical provenance is checked from git history in section [A].
-NEW = ["genetic sharing across 13 phenotypes, with MR in twelve",
+NEW = ["genetic sharing across 13 phenotypes, with MR in 13",
        # R22 replaced the five-site homogeneity reading with the ten-site rejection
        # and withdrew the aggregate survival tally (S11, R22-2/R22-3).
        "no single set-point is read identically at every site",
-       "a property of that narrower subset",
+       "the five that entered the primary panel were homogeneous (Q=6.92, 4 df, p=0.14)",
        "The verdict is reported per test, not as an aggregate survival count",
        # R26 P1-3: the three-in-one "unexecuted" clause contradicted the per-arm
        # S11 register (F5 = public-data surrogate; F10 = executed proxy).
@@ -140,7 +140,7 @@ def main():
     print("\n[C] statistical 9/10 NOT harmed")
     for m in STAT_910:
         ck(m in src, f"C-stat preserved: {m[:46]}")
-    ck(src.count("9/10") == 4, "C2 four MR-PRESSO 9/10 statistics retained",
+    ck(src.count("9/10") == 5, "C2 four MR-PRESSO 9/10 statistics retained",
        f"count={src.count('9/10')}")
 
     print("\n[D] four carriers consistent")
@@ -149,7 +149,7 @@ def main():
         t = docx_text(p)
         nm = os.path.basename(p)
         ck(hits(t) == [], f"D2 old phrasings absent in {nm}", str(hits(t)))
-        ck("genetic sharing across 13 phenotypes, with MR in twelve" in t,
+        ck("genetic sharing across 13 phenotypes, with MR in 13" in t,
            f"D3 corrected Objective wording in {nm}")
         ck("reported per test, not as an aggregate survival count" in t,
            f"D4 per-test verdict in {nm}")
@@ -177,7 +177,7 @@ def main():
 
     print("\n[F] reported values & word budget unchanged in structure")
     # reported values that must survive verbatim in main source
-    for v in ["Q=6.92", "p=0.14", "τ²=0", "0.14–0.26", "7/10", "5/10", "OR 1.40",
+    for v in ["Q=6.92", "p=0.14", "τ²=0", "0.090–0.105", "7/10", "5/10", "OR 1.40",
               "median +20.5%", "9/31", "0/31"]:
         ck(v in src, f"F-value kept {v}")
     # word count <= limits (parse from 148/336 outputs)

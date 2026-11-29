@@ -214,18 +214,21 @@ def main():
     ck("156 reverse instruments" in body, "C4 [P1-2] body discloses 156 vs 69 instruments")
     ck("nominal on that wider set only" in abs_,
        "C5 [P1-2] abstract qualifies the reverse null")
-    ck("only total-body survives" in body, "C6 [P1-3] body: RE survival at one site")
+    ck("6/10 were nominal and three met α=0.005" in body,
+       "C6 [P1-3] body: RE survival stated at the ten-site count")
     ck("height-independent by point estimate" in body,
        "C7 [P1-3] body labels 67-91% as a point estimate")
     ck("p (random)" in s9 and "p (fixed)" in s9, "C8 [P1-3] S9 tabulates fixed and random p")
     ck("0.036" in s9, "C9 [P1-3] S9 carries total-body RE p=0.036")
-    ck("random-effects-significant at three" in abs_,
-       "C10 [P1-4] abstract counts three RE-significant primary sites")
-    ck("borderline (p=0.049)" in body, "C11 [P1-4] body: femoral neck borderline p=0.049")
+    ck("BMI left 8/10 and 4/10" in abs_,
+       "C10 [P1-4] abstract counts four RE-significant sites after BMI")
+    ck("eight of ten remained nominal under random effects" in body and "0.0493" in s16,
+       "C11 [P1-4] body: BMI RE count named; femoral neck p=0.0493 kept in S16")
     ck("0.0493" in s16, "C12 [P1-4] S16 shows 0.0493 not 0.05")
     ck("| 0.05 |" not in s16, "C13 [P1-4] S16 no rounded 0.05 cell remains")
     ck("ten sites" in body, "C14 [P1-5] body covers ten sites")
-    ck("no site is deferred" in body, "C15 [P1-5] body states no site is deferred")
+    ck("Strict clumping completed for all ten" in body,
+       "C15 [P1-5] body states strict clumping completed at every site")
     ck("scoped to the entered sites" not in body,
        "C16 [P1-5] retired scope caveat absent")
     ck("complete prespecified family-2 panel" in md,
@@ -280,10 +283,10 @@ def main():
     # ---------------- E. locked counts ----------------
     print("\n[E. locked counts]")
     aw, bw = words(abs_), words(body)
-    ck(aw == 349 and aw <= 350, "E1 abstract 349/350", aw)
-    ck(bw == 3987 and bw <= 4000, "E2 body 3987/4000", bw)
+    ck(aw == 324 and aw <= 350, "E1 abstract 324/350", aw)
+    ck(bw == 4000 and bw <= 4000, "E2 body 4000/4000 (R27)", bw)
     n = sum(stats_nums(md).values())
-    ck(n == 3965, "E3 numeric multiset n=3965", n)
+    ck(n == 4215, "E3 numeric multiset n=4215 (R27)", n)
     refs = [l for l in md.split("\n") if re.match(r"^\d+\.\s", l)]
     ck(len(refs) == 50, "E4 references 50", len(refs))
 
@@ -307,7 +310,7 @@ def main():
     pa, pb = body_zone(pre) if pre else ("", "")
     FIRE = [("A12", "OR 1.060–1.150"), ("B7", "Q=48.07"),
             ("C4", "156 reverse instruments"), ("C5", "nominal on that wider set only"),
-            ("C1", "6/10"), ("C15", "no site is deferred"),
+            ("C1", "6/10"), ("C15", "Strict clumping completed for all ten"),
             ("C14", "all ten sites"), ("C7", "height-independent by point estimate")]
     for tag, s in FIRE:
         ck(s not in pre, f"F {tag}: detector fires on pre-R22 ({s!r} absent)")

@@ -50,7 +50,7 @@ manifest = z.read("MANIFEST.txt").decode("utf-8")
 readme = z.read("README.md").decode("utf-8")
 for tok in ("P0-", "docs/148", "门禁", "gate", "audit", "code/"):
     ck(tok not in manifest and tok not in readme, f"A7 no {tok!r} in MANIFEST/README")
-ck("3991" in manifest and "349" in manifest, "A8 MANIFEST locked counts")
+ck("4000" in manifest and "324" in manifest, "A8 MANIFEST locked counts")
 ck("authoritative inputs" in manifest, "A9 MANIFEST neutral data-source wording")
 
 print("\n[B] P0-4 -- audit trails removed from all reader-visible carriers")
@@ -70,7 +70,7 @@ ck(not _code, "B code/ paths only in Data availability (here: none)", str(_code[
 print("\n[C] P1-1 -- S9 p columns in all carriers")
 ck("**p (fixed)**" in md and "**p (random)**" in md, "C1 inline S9 p columns")
 for i,x in enumerate(s9):
-    ck("**p (fixed)**" in x and "**p (random)**" in x, f"C2 standalone S9[{i}] p columns")
+    ck("| p (fixed) |" in x and "| p (random) |" in x, f"C2 standalone S9[{i}] p columns")
 ck(s9[0] == s9[1], "C3 S9 dual byte-identical")
 delta = "A diagonal delta-method approximation"
 for i,x in enumerate(s9):
@@ -83,7 +83,8 @@ ck("All ten sites belong to the prespecified ten-pair family-2 multiplicity set"
    "D3 L663 family-2 set")
 ck("whose falsification condition was met" not in md and
    "conjunctive ordering rule was non-discriminating" in md, "D4 F1 data-availability verdict")
-ck("established at all ten" not in md and "observed consistently at all ten" in md,
+ck("established at all ten" not in md
+   and "The effect was consistent across all ten prespecified sites" in md,
    "D5 conclusion softened")
 for i,x in enumerate(s27):
     ck(not re.search(r"registered rule\s+alone determines that P6 fails", x),
@@ -92,18 +93,19 @@ for i,x in enumerate(s11):
     ck("**Outcome: non-discriminating → P6 unresolved**" in x, f"D7 S11[{i}] live verdict")
 
 print("\n[E] P2 -- precision, reproducibility, conditional F")
-ck("OR 1.06–1.10 at the five prespecified sites" in md, "E1 OR range scoped")
+ck("OR 1.060–1.150 per SD higher BMD" in md, "E1 OR range scoped to the ten sites")
 ck("mediator of the BMI→knee-OA association" in md, "E2 ref11 BMI context")
-ck("To our knowledge, this is among the first" in md, "E3 novelty hedge")
-ck("romosozumab trial raised BMD without slowing osteophyte progression" in md,
+ck("among the first" not in md, "E3 no unhedged novelty claim")
+ck("TREASURE found no osteophyte progression despite greater BMD gain" in md,
    "E4 SEKOIA/TREASURE separated")
 ck("derived outputs needed to regenerate" in md and
    "not independently reproducible from the deposit alone" not in md,
    "E5 reproducibility single voice")
-ck("Post-hoc interpretive framework" in md.split("\n")[134], "E6 S23 post-hoc label")
-ck("conditional F<10 in every estimable mode" in md, "E7 conditional F threshold")
+ck("**Supplementary Figure S23.** Post-hoc interpretive framework." in md,
+   "E6 S23 post-hoc label")
+ck("below 10 in every estimable mode" in md, "E7 conditional F threshold")
 ck(os.path.exists("code/output/genetics/RG_H2_SCALE_README.md"), "E8 placeholder-N note")
-ck("3,987 / 4,000" in read("SUBMISSION.md") and "349 / 350" in read("SUBMISSION.md"),
+ck("4,000 / 4,000" in read("SUBMISSION.md") and "324 / 350" in read("SUBMISSION.md"),
    "E9 SUBMISSION counts")
 ck('"version": "v2.8"' in read(".zenodo.json"), "E10 zenodo version unpinned by R24")
 

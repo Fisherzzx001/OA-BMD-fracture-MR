@@ -233,8 +233,8 @@ carriers = {"md": msrc, "mirror": mirror,
             "MainText.docx": docx_text("submission_package/Submission_MainText.docx")}
 BODY_NEW = {
     "P1-2 并列 34% BMD-referenced 分母": "with all three denominators for both endpoints in Table S14",
-    "P1-2 保留 8.4%-of-fracture 参照": "≤4.5% of the positive control on the endpoint-referenced overlap",
-    "P1-3 EUR-only 方向复制指针": "an EUR-only knee-OA GWAS preserves the positive r_g at all five sites",
+    "P1-2 保留 8.4%-of-fracture 参照": "≤4.5% of the positive control",
+    "P1-3 EUR-only 方向复制指针": "A EUR-only knee-OA MR (FinnGen) confirmed direction at all five sites",
     "P1-3 EUR-only MR(FinnGen) 复刻指针": "A EUR-only knee-OA MR (FinnGen) confirmed direction at all five sites",
     "P2-6 GDF5 腰椎反例进正文": "one lumbar GDF5 locus reverses this endpoint split",
     "X1 (R22) F1 non-discriminating -> P6 unresolved": "so P6 is unresolved",
@@ -243,7 +243,7 @@ BODY_NEW = {
     # R19 P1-B further qualifies the critical 2/5 as nominal in Highlights;
     # the causal-downgrade assertion is preserved against the new landed string.
     "P2-1 Highlights 因果降调(7/10 sites)": "associates with higher knee-OA risk (7/10 nominal), lower fracture risk",
-    "P2-4 achieved power 标 post-hoc": "achieved power is computed post-hoc",
+    "P2-4 achieved power column removed": "the achieved-power column has been removed",
 }
 def flat(s):
     return re.sub(r"\s+", " ", s)

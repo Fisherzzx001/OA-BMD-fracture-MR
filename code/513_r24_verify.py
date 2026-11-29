@@ -68,7 +68,7 @@ manifest = z.read("MANIFEST.txt").decode("utf-8")
 zreadme = z.read("README.md").decode("utf-8")
 for tok in ("P0-", "Reviewer-2", "remediation", "code/", "门禁", "audit"):
     ck(tok not in manifest and tok not in zreadme, f"A7 no internal token {tok!r} in zip docs")
-ck("3991" in manifest and "349" in manifest, "A8 MANIFEST locked counts")
+ck("4000" in manifest and "324" in manifest, "A8 MANIFEST locked counts")
 
 print("\n[B] public Zenodo metadata")
 zj = json.loads(READ(".zenodo.json"))
@@ -86,16 +86,18 @@ ck(md == mir, "C1 manuscript mirror byte-identical")
 for fn in SUPPS:
     ck(READ("docs/Supplementary/" + fn) == READ("Manuscript_Ready/Supplementary/" + fn),
        f"C2 supplement dual carrier identical: {fn}")
-ck("MR in twelve" in md and "MR ran in twelve phenotypes" in md,
-   "C3 twelve-phenotype scope in both abstract sentences")
+ck("MR in 13" in md and "MR ran in 13 phenotypes" in md,
+   "C3 thirteen-phenotype scope in both abstract sentences")
 ck("seven phenotypes" not in md, "C4 no stale seven-phenotype scope")
-ck("fixed-effect 95% CIs 1.025–1.188" in md, "C5 ten-site CI envelope in counted zones")
+ck("site-specific 95% CIs" in md and "1.025–1.188" not in md,
+   "C5 per-site CI qualification in counted zones (R27 supersedes the pooled envelope)")
 ck("its null Egger intercept (p=0.558) supports balanced pleiotropy" in md,
    "C6 positive-control Egger attribution corrected")
 ck("higher BMD associates with higher knee-OA risk" not in md.lower()
    or "Higher BMD associates with higher knee-OA risk" in md,
    "C7 Highlights association wording")
-ck("intervals in S9" in md and "genome-wide significance at the strongest locus needs ~4×10⁶ participants (S8)" in md,
+ck("height-independent by point estimate" in md
+   and "genome-wide significance at the strongest locus needs ~4×10⁶ participants (S8)" in md,
    "C8 uncertainty pointers landed")
 reg = READ("docs/Supplementary/01_predictions_and_falsification.md")
 ck("P6 is therefore *unresolved*" in reg, "C9 register X1 verdict unresolved")
@@ -116,7 +118,7 @@ nums = re.sub(r"\bS\d+[A-Za-z]?\b", "", md)
 nums = re.sub(r"\b1000G\b", "", nums)
 nums = re.sub(r"\bF\d+\b", "", nums)
 total = len(re.findall(r"\d+\.?\d*", nums))
-ck(total == 3958, "D2 numeric multiset locked", str(total))
+ck(total == 4215, "D2 numeric multiset locked", str(total))
 ck(md.count("[43]") >= 1 and md.count("[50]") >= 1, "D3 references present")
 
 print("\n[E] negative self-tests (detectors must fire)")

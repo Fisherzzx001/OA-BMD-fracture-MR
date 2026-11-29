@@ -72,20 +72,20 @@ BAD_BODY = [
 ]
 # strings that MUST be present on the manuscript carrier
 GOOD_BODY = [
-    "67–91% height-independent by estimate; BMI leaves it positive (collider-prone bound).",
-    "a stature proxy only",
+    "62–87% height-independent by estimate; BMI leaves it positive (collider-prone bound).",
+    "62–87% is height-independent and not BMI-mediated in MVMR",
     "The absolute per-SD scale is bounded by the BMD",
     "The positive control was directionally concordant",
-    "within two analysis-defined families",
-    "correction family 1 of two analysis-defined multiplicity families",
-    "67–91% is height-independent by point estimate, not BMI-mediated (collider-prone sensitivity bound)",
+    "within three analysis-defined families",
+    "correction family 1 of three analysis-defined multiplicity families",
+    "62–87% is height-independent by point estimate and not BMI-mediated (collider-prone bound)",
     "only partly bounds the absolute per-SD scale",
     "a stature-proxy-attributable share",
 ]
 # reported values that must remain verbatim (independent of this wording edit)
 LOCKED = [
-    "p=0.018", "OR 1.55, 1.48–1.63", "67–91%", "9.5–33.2%",
-    "α=0.005", "α=0.05/78", "conditional F<10",
+    "p=0.018", "OR 1.55, 1.48–1.63", "62–87%", "13.5–38.5%",
+    "α=0.005", "α=0.05/78", "below 10 in every estimable mode",
     "median(GEFOS/deposited β)=0.79", "±20%",
 ]
 
@@ -126,7 +126,7 @@ def main():
        "B1 collider caveat still present verbatim in Methods L61")
     ck("height indexes stature not bone geometry" in body,
        "B2 stature-not-geometry caveat retained in Results L81")
-    ck("conditional F<10 in every estimable mode (below 4 in most)" in body,
+    ck("below 10 in every estimable mode" in body,
        "B3 F2 conditional-F<4 non-informativity retained")
     ck("conditional F below 4 in all but one mode" not in body,
        "B3-neg pre-R20 F2 phrase gone")
@@ -141,13 +141,13 @@ def main():
         tag = os.path.basename(dp)
         for s in BAD_BODY:
             ck(norm(s) not in dt, f"C-{tag} BAD absent: {s[:44]}")
-        for s in ["collider-prone", "two analysis-defined", "stature proxy",
+        for s in ["collider-prone", "three analysis-defined", "height-independent by estimate",
                   "directionally concordant", "bounded by the BMD"]:
             ck(s in dt, f"C-{tag} GOOD present: {s}")
 
     # ---- D. supplement notes (dual) ----
     for name, paths, markers in [
-        ("S9", S9, ["Interpretive note (M1-M2)", "stature", "collider conditioning",
+        ("S9", S9, ["Interpretive note (M1–M2)", "stature", "collider-condition",
                     "conditional F<10", "sensitivity bounds"]),
         ("S34", S34, ["Interpretive note (M3)", "femoral-neck DXA-BMD estimate from a different consortium",
                       "p=0.018", "bounds the absolute magnitude rather than certifying"]),

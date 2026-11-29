@@ -24,6 +24,7 @@ from r24_canon import canon_r24
 from r25_canon import canon_r25
 from r26_canon import canon_r26
 from r27_canon import canon_r27
+from r28_canon import canon_r28
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 REGISTER = os.path.join(ROOT, "docs", "118_OSF预注册_OA_BMD_fracture.md")
@@ -98,8 +99,8 @@ LOCK = [
     "whose conjunctive ordering rule was non-discriminating",
     "β=+0.078", "β=+0.097", "Q=6.92", "OR 1.060–1.150",
     "non-informative for direction under weak conditional instruments",
-    "multiplicity was controlled within two analysis-defined families",
-    "and overlap (≤2.6% at knee; S14) is not removable with summary data.",
+    "multiplicity was controlled within three analysis-defined families",
+    "and overlap (≤2.6% at knee; S14) is not removable with summary data;",
     "F2's volumetric arm and F10 are unexecuted",
 ]
 
@@ -208,18 +209,19 @@ def main():
     # R22 withdrew the aggregate "9/10" survival tally (S11, R22-3); the four
     # surviving occurrences are the MR-PRESSO distortion counts, which are a
     # different statistic and must remain verbatim.
-    ck(src.count("9/10") == 4, "I-9/10 count == 4 (MR-PRESSO only; aggregate withdrawn)",
+    ck(src.count("9/10") == 5, "I-9/10 count == 5 (MR-PRESSO + self-reported OA; aggregate withdrawn)",
        f"worktree={src.count('9/10')}")
     ck("MR-PRESSO distortion test was significant for 9/10 primary pairs" in src,
        "I-MR-PRESSO 9/10 statistic retained verbatim")
     # R22 moves the per-site GWS counts (229 rib / 345 trunk) out of the body
     # sentence and into Table S12/S37, where they are reported per site; that is
     # the only declared numeric retirement.
-    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+    RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27, itemised in docs/170
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "I-no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 3958,
-       "I-numeric multiset n=3958 (R26 trace cleanup, 7 declared tokens)",
+    ck(sum(stats_nums(src).values()) == 4215,
+       "I-numeric multiset n=4215 (R27: 24-row S14 + ten-site MVMR tables)",
        sum(stats_nums(src).values()))
 
     print("\n[J. word-count zones untouched vs HEAD]")
@@ -231,7 +233,7 @@ def main():
         leg = t.find("## Figure legends")
         body = "\n".join(l for l in t[ae:leg].splitlines() if not l.strip().startswith("|"))
         return t[t.find("**Objective.**"):ae], body
-    pa, pb = zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r27(pre)))))))))))
+    pa, pb = zones(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r28(canon_r27(pre))))))))))))
     ca, cb = zones(src)
     ck(ca == pa, "J-abstract region byte-identical to HEAD (+R19..R21 canon)")
     ck(cb == pb, "J-body region byte-identical to HEAD (+R19..R21 canon)")

@@ -107,9 +107,8 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
     manifest = (
         f"Submission_Package_2026-10-17\n"
         f"Built: {datetime.datetime.now().isoformat(timespec='seconds')}\n"
-        f"Manuscript main body words: 3991 (OAC cap 4000; Word-compatible count that includes numerals)\n"
-        f"  same text on a plain whitespace-token count (numerals excluded): 3973\n"
-        f"Abstract words: 349 (OAC cap 350, structured)\n"
+        f"Manuscript main body words: 4000 (OAC cap 4000; Word-compatible count that includes numerals)\n"
+        f"Abstract words: 324 (OAC cap 350, structured)\n"
         f"References: 50 (OAC cap 50)\n"
         f"Display items: Figure 1-5 + Table 1-3 = 8 (OAC cap 8)\n"
         f"--- table source data ---\n"

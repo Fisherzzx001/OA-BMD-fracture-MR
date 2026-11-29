@@ -14,7 +14,7 @@ This repository holds the analysis code and reproduction material for the manusc
   - Bayesian colocalisation (coloc.abf; WNT16, SOX6, GDF5 + all 31 BMD instrument loci)
   - Multivariable MR conditioning on adult height (Yengo 2022) — grid n_h ∈ {0,100,300,1,000}, EUR and EUR_noUKB
 - `code/output/` — intermediate outputs (clumping logs, MRlap outputs, the MVMR height-grid CSV).
-- `docs/08_投稿稿_OA_BMD_fracture.md` — the OAC-compliant full-length manuscript (IMRaD body 3,987 words; abstract 349 words; 5 Highlights).
+- `docs/08_投稿稿_OA_BMD_fracture.md` — the OAC-compliant full-length manuscript (IMRaD body 4,000 words; abstract 324 words; 5 Highlights).
 - `docs/Supplementary/` — supplementary tables S8–S9, S12–S17, S25–S37, the STROBE-MR checklist, and the SOS-theory predictions/falsifying tests.
 - `Figures/` — high-resolution PNGs for figures S1–S8 and the Graphical Abstract (copied from the figure package at submission time).
 

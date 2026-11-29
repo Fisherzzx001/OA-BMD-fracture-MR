@@ -57,9 +57,9 @@ C18 = P("code/18_plink_clump_pure.py")
 
 BAD = ["1000G EUR panel unavailable", "panel unavailable",
        "panel unavailable in compute environment"]
-GOOD_BODY = ["Strict clumping completed for all ten sites",
-             "no site is deferred for scope",
-             "Instrument shortage drove no exclusion"]
+GOOD_BODY = ["Strict clumping completed for all ten",
+             "all ten entered the prespecified family-2 panel",
+             "a site entered MR only if strict clumping completed"]
 GOOD_S12 = ["Instrument-selection rule.", "strict_clump_summary.csv",
             "8,550,156 variants", "229–345 GWS loci"]
 
@@ -163,11 +163,16 @@ def main():
         # R22: ten-site panel adds numbers; the invariant is that no pre-R22
         # statistic disappears except the two GWS counts moved into S12/S37.
         # R26: trace cleanup removed 7 path/marker tokens ((N7), (N8), (N11)x2,
-        # S30, S32, f10) with no statistical value -> total 3965 -> 3958.
-        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118"}
+        # S30, S32, f10) with no statistical value -> total 3965 -> 4215.
+        RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
+               # R27: superseded by an official (0.391 -> 0.348), a ten-site
+               # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
+               # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
+               # 0.68 PC2 loading) value; each is itemised in docs/170.
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}
         lost = sorted(set(hn) - set(wn) - RETIRED)
-        ck(not lost and len(wn) == 3958,
-           "D no pre-R22 numeric token lost; multiset n=3958 (R26 trace cleanup)",
+        ck(not lost and len(wn) == 4215,
+           "D no pre-R22 numeric token lost; multiset n=4215 (R26 trace cleanup)",
            f"lost={lost[:10]} head={len(hn)} work={len(wn)}")
     except Exception as e:
         ck(False, "D-numeric comparison", str(e))

@@ -190,7 +190,7 @@ record("D. 理论段定位", "Highlights 同步 untested hypothesis",
 
 # STROBE-MR item 5 (assumptions) must state all three IV assumptions in Methods (§2 MR)
 record("D. 理论段定位", "STROBE-MR item 5 三假设在正文显式陈述",
-       all(k in t for k in ["Valid instruments must satisfy 3 assumptions",
+       all(k in t for k in ["Valid instruments must satisfy relevance",
                             "relevance", "independence from exposure", "exclusion restriction"]), "")
 
 # Supplementary checklist must use the official 20-item form and the correct (JAMA) citation
@@ -239,7 +239,7 @@ record("D. 理论段定位", "P1: GWAS 访问日期已写入 Data availability",
 record("D. 理论段定位", "R3-3: [7-8] 引用堆叠已拆为 [7, 8]",
        "[7, 8]" in t and "[7–8]" not in t, "")
 record("D. 理论段定位", "E2: 摘要 Design 段已拆为两句且 ≤350",
-       "using BMD→fracture as the positive control." in t, "")
+       "with BMD→fracture as positive control." in t, "")
 
 # ---------------------------------------------------------------- Section E
 art = {MANU: read(MANU), CL: read(CL)}
