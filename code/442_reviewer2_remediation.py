@@ -220,13 +220,13 @@ EDITS = [
     # ---- Trim 5: L99 heterogeneity sentence ----
     (
         "All pairs are heterogeneous; reverse and OA→fracture estimates are null but weakly powered "
-        "(0.14–0.26), and residual overlap is bounded at ≤2.6% and cannot be removed with summary data.",
+        "(MDE 0.0896; exclusion bounds 0.0897–0.1047), and residual overlap is bounded at ≤2.6% and cannot be removed with summary data.",
         "All pairs are heterogeneous; reverse and OA→fracture estimates are null but weakly powered "
-        "(0.14–0.26), and residual overlap (≤2.6%) cannot be removed with summary data.",
+        "(MDE 0.0896; exclusion bounds 0.0897–0.1047), and residual overlap (≤2.6%) cannot be removed with summary data.",
         "All pairs are heterogeneous; reverse and OA→fracture estimates are null but weakly powered "
-        "(0.14–0.26), and residual overlap is bounded at ≤2.6% and cannot be removed with summary data.",
+        "(MDE 0.0896; exclusion bounds 0.0897–0.1047), and residual overlap is bounded at ≤2.6% and cannot be removed with summary data.",
         "All pairs are heterogeneous; reverse and OA→fracture estimates are null but weakly powered "
-        "(0.14–0.26), and residual overlap (≤2.6%) cannot be removed with summary data.",
+        "(MDE 0.0896; exclusion bounds 0.0897–0.1047), and residual overlap (≤2.6%) cannot be removed with summary data.",
         "and residual overlap (≤2.6%) cannot be removed with summary data",
         "L99 hetero trim",
     ),

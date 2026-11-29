@@ -157,7 +157,7 @@ def main():
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
     ck(len(words(za)) == 324, "B abstract Word-like count 345", str(len(words(za))))
     ck(len(words(zb)) == 4000, "B body Word-like count 4000 (R26)", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 4215, "B digit multiset n=4215 (R26)", str(sum(nums(src).values())))
+    ck(sum(nums(src).values()) == 4201, "B digit multiset n=4201 (R26)", str(sum(nums(src).values())))
     # R22 adds the ten-site panel, so totals advance; the real invariant is that no
     # pre-existing numeric token disappears (bar the two counts moved into S12).
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
@@ -165,7 +165,10 @@ def main():
                # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
                # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
                # 0.68 PC2 loading) value; each is itemised in docs/170.
-               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2",
+               # R29: share tokens retired when the same-set baseline replaced the
+               # height-independent-share claim (same four tokens as code/457).
+               "15.4", "28.5", "38.5", "87"}
     _lost = sorted(set(nums(head or "")) - set(nums(src)) - RETIRED)
     ck(not _lost, "B no numeric token lost vs committed HEAD", str(_lost[:10]))
     _canon = __import__("sys"); _canon.path.insert(0, os.path.join(ROOT, "code"))
@@ -185,7 +188,7 @@ def main():
            f"C-{lab} Objective MR scope corrected")
         ck("MR effect estimates across 13 phenotypes" not in t,
            f"C-{lab} old 13-phenotype MR claim gone")
-        ck("under random effects 7/10 were nominal and 5/10 family-wise." in t,
+        ck("under random effects 7/10 were nominal and 5/10 family-wise (extension-only)." in t,
            f"C-{lab} abstract 2/5 qualified")
         ck("two reverse pairs were nominal on that wider set only; none reversed." in t,
            f"C-{lab} MRlap reverse pairs disclosed in abstract and scoped to the MRlap sensitivity")

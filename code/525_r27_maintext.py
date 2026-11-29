@@ -53,7 +53,7 @@ op("B-abs-mr",
 
 op("C-abs-verb-ci",
    "Genetically higher BMD raised knee-OA risk directionally at all ten sites — OR 1.060–1.150 across sites (fixed-effect 95% CIs 1.025–1.188) — and protected against fracture (OR 1.40, 95% CI 1.34–1.46 per SD lower BMD; p=3.7×10⁻⁵¹).",
-   "Genetically higher BMD was associated with higher knee-OA risk directionally at all ten sites — OR 1.060–1.150 (site-specific 95% CIs) — and with lower fracture risk (OR 1.40, 95% CI 1.34–1.46 per SD higher BMD; p=3.7×10⁻⁵¹).")
+   "Genetically higher BMD was associated with higher knee-OA risk directionally at all ten sites — OR 1.060–1.150 (site-specific 95% CIs) — and with lower fracture risk (OR 1.40, 95% CI 1.34–1.46 per SD lower BMD; p=3.7×10⁻⁵¹).")
 
 op("D-abs-i2",
    "Heterogeneity was high (I² 56–86%) but matched the positive control (78–83%), so pleiotropy-robust estimators bound the causal reading; under random effects 7/10 nominal, 5/10 family-wise (extension-only).",
@@ -61,15 +61,15 @@ op("D-abs-i2",
 
 op("A-abs-mvmr",
    "Conditioning on height attenuated the OA effect by 9.5–33.2% (a stature proxy only); BMI conditioning left it positive and fixed-effect-significant at all five sites but random-effects-significant at three (−3.8% to +45.9%, one strengthened), so 67–91% of the joint effect is independent of height conditioning and not BMI-mediated in MVMR, though not resolved into bone mass versus other skeletal pathways.",
-   "Height conditioning attenuated it by 14–39% at all ten sites, leaving 6/10 nominal and 3/10 family-wise; BMI left 8/10 and 4/10, so 62–87% is height-independent and not BMI-mediated in MVMR. A second OA definition (self-reported) reproduced the direction at all ten sites (9/10 family-wise; median OR 1.14).")
+   "Height conditioning shifted it by −15.8% to +25.3% (eight attenuated, two strengthened), leaving 6/10 nominal and 3/10 family-wise; BMI left 8/10 and 4/10, so no height-independent share is claimed. A second OA definition (self-reported) reproduced direction at all ten sites (9/10 at α=0.005, exploratory; median OR 1.14).")
 
 op("C-abs-power",
    "Reverse estimates were non-significant and underpowered (power 0.14–0.26).",
-   "Reverse estimates excluded only |β| above their upper confidence bounds.")
+   "Reverse estimates excluded only |β| above their CI bounds.")
 
 op("C-abs-mrlap",
    "MRlap moved ten from the null (median 20.5%); two reverse pairs nominal on that wider set only; none reversed.",
-   "MRlap moved all ten estimates away from the null (median 20.5%); two reverse pairs were nominal on that wider set only; none reversed.")
+   "MRlap moved all ten estimates from the null (median 20.5%); two reverse pairs were nominal on that wider set only; none reversed.")
 
 op("A-abs-budget",
    "These estimates do not support changing prescribing practice; one placebo-controlled strontium trial reported structural benefit, though strontium's DXA artefact and cardiovascular restriction qualify it; a romosozumab trial raised BMD without slowing osteophyte progression; three years is not lifelong exposure.",
@@ -77,7 +77,7 @@ op("A-abs-budget",
 
 op("A-abs-conclusion",
    "One genetically indexed bone phenotype shows opposing bone and joint effects, 67–91% height-independent by estimate; BMI leaves it positive (collider-prone bound). The joint effect is modest per SD (OR 1.06–1.10 at the five prespecified sites, ±20% scale uncertainty) at a ubiquitous exposure.",
-   "One genetically indexed bone phenotype shows opposing bone and joint effects, 62–87% height-independent by estimate; BMI leaves it positive (collider-prone bound). The joint effect is modest per SD (OR 1.06–1.15 at the ten prespecified sites, ±20% scale uncertainty; 1.08–1.19 under a bounded inflation of 27%) at a ubiquitous exposure.")
+   "One genetically indexed bone phenotype shows opposing bone and joint effects; height and BMI conditioning leave the joint estimate positive (collider-prone bounds). The joint effect is modest per SD (OR 1.06–1.15 at the ten prespecified sites, ±20% scale uncertainty; 1.08–1.19 under a bounded inflation of 27%) at a ubiquitous exposure.")
 
 # =================================================================== methods
 op("B-met-datasets",
@@ -127,7 +127,7 @@ op("A-res-selfrep",
 
 op("A-res-mvmr",
    "How much of the BMD→OA effect is skeletal size? Height conditioning attenuated it 9.5–33.2% across two univariable baselines (13.5–33.2% vs primary Table 2; 9.5–21.2% vs MVMR-set; primary n_h=100/EUR; Tables S9/S10, Fig. S10), leaving 67–91% height-independent (point-estimate decomposition; intervals in S9; under random effects only total-body survives, p=0.036).",
-   "How much of the BMD→OA effect is skeletal size? Height conditioning attenuated it 13.5–38.5% at all ten sites against the Table 2 baseline (Tables S9/S10, Fig. S10), leaving 62–87% height-independent; the five later sites attenuated no more (15.4–28.5%) than the primary ones (13.5–33.2%), so their larger univariable effects are not a stature artefact. Under random effects 6/10 remained nominal and three met α=0.005 (spine, pelvis, trunk), none primary-panel; conditional F exceeded 10 throughout.")
+   "How much of the BMD→OA effect is skeletal size? On the same-set baseline height conditioning shifted it by −15.8% to +25.3% (Tables S9/S10, Fig. S10), eight attenuating and two strengthening; the published Table 2 baseline gives 13.5–33.2%, so no height-independent share is claimed. Under random effects 6/10 remained nominal and three met α=0.005 (spine, pelvis, trunk), none primary-panel; conditional F exceeded 10 throughout.")
 
 op("A-res-bmi",
    "A parallel BMI-conditioned MVMR (Table S16) left θ_BMD positive and fixed-effect-significant at all five sites (total-body +0.069, p=2.6×10⁻⁸), changing by −3.8% to +45.9% (one strengthened) — below the height attenuation at four of five sites; only the non-weight-bearing arms site exceeded it (45.9% vs 13.5%); under random effects arms and legs lost significance and femoral neck was borderline (p=0.049).",
@@ -206,11 +206,11 @@ op("T-p31-cells",
 # ------------------------------------------- stale-number and trace cleanup
 op("T-p14-highlights",
    "- Size pathway 9.5–33.2%; 67–91% height-independent (point estimate), not BMI-mediated.",
-   "- Size pathway 13.5–38.5%; 62–87% height-independent (point estimate), not BMI-mediated.")
+   "- Size pathway: height shifted estimates −15.8% to +25.3%; no share claimed.")
 
 op("T-p28-height",
    "Conditioning on height attenuated the effect by 9.5–33.2% (fracture control −1.7% to −3.0%)",
-   "Conditioning on height attenuated the effect by 13.5–38.5% (fracture control −1.7% to −3.0%)")
+   "Conditioning on height shifted the effect by −15.8% to +25.3% (eight attenuated, two strengthened; fracture control −1.7% to −3.0%)")
 
 op("T-leg-null",
    "red open circles the three null pairs (power 0.14–0.26, excluding only |β|≥0.09)",
@@ -222,7 +222,7 @@ op("T-leg-power",
 
 op("A-t2-heights",
    "β per 1 SD on the as-deposited scale. Height-attributable fraction 9.5–33.2% across the two tabulated baselines (13.5–33.2% vs Table 2 and 9.5–21.2% vs the MVMR-set baseline), a stature-proxy-attributable share; the 67–91% height-independent residual is not resolved into mass versus geometry.",
-   "β per 1 SD on the as-deposited scale. Height-attributable fraction 13.5–38.5% across the ten sites (13.5–33.2% at the five tabulated here, 15.4–28.5% at the five extension sites, Table S9), a stature-proxy-attributable share; the 62–87% height-independent residual is not resolved into mass versus geometry.")
+   "β per 1 SD on the as-deposited scale. On the same-instrument-set baseline height conditioning shifted the estimate by −15.8% to +25.3% (eight attenuated, two strengthened; Table S9), while the published Table 2 baseline gives 13.5–33.2%; no height-independent fraction is claimed.")
 
 # ------------------------------------------------ further compression
 op("T-p22-tail",

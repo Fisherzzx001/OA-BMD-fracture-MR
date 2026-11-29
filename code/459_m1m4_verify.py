@@ -72,19 +72,19 @@ BAD_BODY = [
 ]
 # strings that MUST be present on the manuscript carrier
 GOOD_BODY = [
-    "62–87% height-independent by estimate; BMI leaves it positive (collider-prone bound).",
-    "62–87% is height-independent and not BMI-mediated in MVMR",
+    "no height-independent share is claimed.",
+    "height and BMI conditioning leave the joint estimate positive (collider-prone bounds)",
     "The absolute per-SD scale is bounded by the BMD",
     "The positive control was directionally concordant",
     "within three analysis-defined families",
     "correction family 1 of three analysis-defined multiplicity families",
-    "62–87% is height-independent by point estimate and not BMI-mediated (collider-prone bound)",
+    "height and BMI were conditioned separately (collider-prone bound)",
     "only partly bounds the absolute per-SD scale",
-    "a stature-proxy-attributable share",
+    "On the same-set baseline height conditioning shifted it by −15.8% to +25.3%",
 ]
 # reported values that must remain verbatim (independent of this wording edit)
 LOCKED = [
-    "p=0.018", "OR 1.55, 1.48–1.63", "62–87%", "13.5–38.5%",
+    "p=0.018", "OR 1.55, 1.48–1.63", "−15.8% to +25.3%", "13.5–33.2%",
     "α=0.005", "α=0.05/78", "below 10 in every estimable mode",
     "median(GEFOS/deposited β)=0.79", "±20%",
 ]
@@ -141,7 +141,7 @@ def main():
         tag = os.path.basename(dp)
         for s in BAD_BODY:
             ck(norm(s) not in dt, f"C-{tag} BAD absent: {s[:44]}")
-        for s in ["collider-prone", "three analysis-defined", "height-independent by estimate",
+        for s in ["collider-prone", "three analysis-defined", "no height-independent share is claimed",
                   "directionally concordant", "bounded by the BMD"]:
             ck(s in dt, f"C-{tag} GOOD present: {s}")
 
@@ -163,7 +163,7 @@ def main():
            f"D-{name} dual copies byte-identical")
     ck("only partly bounds the absolute per-SD scale" in read(S34[0]),
        "D-S34 conclusion anchor language downgraded")
-    ck("a stature-proxy-attributable share" in body,
+    ck("no height-independent share is claimed" in body,
        "D-embedded S9 note lower-bound language downgraded")
 
     # ---- E. structural integrity + reported values unchanged ----

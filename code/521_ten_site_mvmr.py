@@ -225,8 +225,9 @@ def main():
     for r in rows_b:
         if r["site"] in PUB_B and abs(r["theta_bmd"] - PUB_B[r["site"]]) > 0.0015:
             bad.append(("S16", r["site"], round(r["theta_bmd"], 4), PUB_B[r["site"]]))
-    print("REPRODUCTION GATE (|delta| <= 0.0015 vs Tables S9/S16):",
-          "PASS" if not bad else "FAIL %s" % bad)
+    if bad:
+        raise SystemExit("REPRODUCTION GATE FAILED (|delta| > 0.0015 vs Tables S9/S16): %s" % bad)
+    print("REPRODUCTION GATE: PASS")
 
     summary = {
         "second_exposure": {"height": "GIANT/Yengo 2022 EUR (cm)",
@@ -234,7 +235,8 @@ def main():
         "estimator": "MVMR-IVW, w=1/se_o^2, multiplicative random effects",
         "instrument_rule": "BMD site instruments UNION independent height/BMI GWS instruments (1-Mb clumped)",
         "n_config": {"height": N_H, "bmi": N_BMI},
-        "reproduction_gate": "PASS" if not bad else bad,
+        "reproduction_gate_status": "PASS",
+        "published_vs_recomputed_delta": bad,
         "n_sites": {"height": len(rows_h), "bmi": len(rows_b)},
         "cond_F_below_10": {"height": [r["site"] for r in rows_h if r["cond_F"] < 10],
                             "bmi": [r["site"] for r in rows_b if r["cond_F"] < 10]},

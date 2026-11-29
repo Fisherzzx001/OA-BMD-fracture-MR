@@ -92,7 +92,7 @@ S28_OPS = [
     ("The formal conditional MVMR corroborates the single-variable geometry arm:",
      "The formal conditional MVMR is consistent in sign but non-informative for direction, and therefore does not corroborate the single-variable geometry arm:"),
     ("the manuscript's height conditioning (9.5-33.2% attenuation)",
-     "the manuscript's height conditioning (13.5–38.5% attenuation)"),
+     "the manuscript's height conditioning (same-set shift −15.8% to +25.3%)"),
     ("the separately deposited recomputed Sanderson conditional F is below the conventional strength threshold in every estimable mode",
      "the tabulated Sanderson conditional F is below the conventional strength threshold in every estimable mode (0.59–5.97)"),
 ]

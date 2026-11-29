@@ -96,7 +96,7 @@ ck("its null Egger intercept (p=0.558) supports balanced pleiotropy" in md,
 ck("higher BMD associates with higher knee-OA risk" not in md.lower()
    or "Higher BMD associates with higher knee-OA risk" in md,
    "C7 Highlights association wording")
-ck("height-independent by point estimate" in md
+ck("no height-independent share is claimed" in md
    and "genome-wide significance at the strongest locus needs ~4×10⁶ participants (S8)" in md,
    "C8 uncertainty pointers landed")
 reg = READ("docs/Supplementary/01_predictions_and_falsification.md")
@@ -118,7 +118,7 @@ nums = re.sub(r"\bS\d+[A-Za-z]?\b", "", md)
 nums = re.sub(r"\b1000G\b", "", nums)
 nums = re.sub(r"\bF\d+\b", "", nums)
 total = len(re.findall(r"\d+\.?\d*", nums))
-ck(total == 4215, "D2 numeric multiset locked", str(total))
+ck(total == 4201, "D2 numeric multiset locked", str(total))
 ck(md.count("[43]") >= 1 and md.count("[50]") >= 1, "D3 references present")
 
 print("\n[E] negative self-tests (detectors must fire)")

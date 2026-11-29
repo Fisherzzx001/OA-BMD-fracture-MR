@@ -154,11 +154,11 @@ def s9(df):
     enter_fw = [s for s, p in zip(ORDER[:5], pre[:5]) if p < 0.005]
     head = """# Supplementary Table S9. Multivariable MR of BMD → knee OA, conditioning on height, for all ten sites
 
-Primary configuration n_h=100 (EUR height; Yengo et al. 2022). The instrument set is the site's own BMD instruments **unioned with the independent height genome-wide-significant instruments** (1-Mb clumped, excluding any height IV within 1 Mb of a BMD IV), i.e. the published Table S9 definition, now evaluated at every one of the ten prespecified sites rather than at the five that entered the panel first. n_H (49–50) is the number that survived harmonisation, not the requested cap; n_BMD is the subset of that site's harmonised instruments present in the height GWAS. Attenuation = 100×(β_uni − β_MVMR)/β_uni, with β_uni taken from Table 2 (the same baseline convention as the previous version of this table). θ_H is the MVMR direct effect of height; Fc(BMD) and Fc(H) are Sanderson–Smith conditional F (≥10). β per 1 SD on the as-deposited scale.
+Primary configuration n_h=100 (EUR height; Yengo et al. 2022). The instrument set is the site's own BMD instruments **unioned with the independent height genome-wide-significant instruments** (1-Mb clumped, excluding any height IV within 1 Mb of a BMD IV), i.e. the published Table S9 definition, now evaluated at every one of the ten prespecified sites rather than at the five that entered the panel first. n_H (49–50) is the number that survived harmonisation, not the requested cap; n_BMD is the subset of that site's harmonised instruments present in the height GWAS. Two attenuation conventions are shown: the published Table 2 baseline and the same-instrument-set (union) baseline. Only the same-set convention is used for inference; the two are not interchangeable because the instrument sets differ. θ_H is the MVMR direct effect of height; Fc(BMD) and Fc(H) are Sanderson–Smith conditional F (≥10). β per 1 SD on the as-deposited scale.
 
 The p columns give the conditional BMD coefficient under fixed- and random-effects IVW; the random-effects column is the manuscript's governing convention. Under random effects %d/10 sites are nominal at α=0.05 and %d/10 meet the family-wise α=0.005 (%s); the five sites that entered the panel first are null at α=0.005 under height conditioning (%s). The positive control (BMD total → fracture) was conditioned in the same configuration and moved −1.7%% to −3.0%% (Table 2, S34); it is not part of the ten-site panel and is therefore not repeated here.
 
-| Exposure → Outcome | Panel | n_BMD | n_H | β_uni (Table 2) | MVMR β_BMD | p (fixed) | p (random) | Atten. %% | θ_H | θ_H p | Fc(BMD) | Fc(H) | I² %% |
+| Exposure → Outcome | Panel | n_BMD | n_H | β_uni (Table 2) | MVMR β_BMD | p (fixed) | p (random) | Atten. %% (T2) | θ_H | θ_H p | Fc(BMD) | Fc(H) | I² %% |
 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 """ % (n_nom, n_fw, ", ".join(fw_sites) if fw_sites else "none",
@@ -166,11 +166,11 @@ The p columns give the conditional BMD coefficient under fixed- and random-effec
     tail = """
 ## Interpretive note (M1–M2): collider caveat and the stature-proxy limit
 
-Height indexes stature, not bone width or geometric arrangement, so the attenuation bounds only the stature-attributable share; it does not bound total skeletal size, and the residual is not identified as bone mass (F2 geometry in Table S28 is non-informative: conditional F<10 in every estimable mode). Because height is itself a skeletal-system trait, conditioning on it can collider-condition the BMD-to-OA path; the attenuation and the residual are therefore read as sensitivity bounds, not deconfounded effect partitioning. A diagonal delta-method approximation of the attenuation's uncertainty (treating β_uni and β_MVMR as independent) is deposited but not tabulated, so no interval is claimed for that share.
+Height indexes stature, not bone width or geometric arrangement, so either attenuation column is a sensitivity bound, not an identified stature-attributable share; neither bounds total skeletal size, and the residual is not identified as bone mass (F2 geometry in Table S28 is non-informative: conditional F<10 in every estimable mode). Because height is itself a skeletal-system trait, conditioning on it can collider-condition the BMD-to-OA path; the attenuation and the residual are therefore read as sensitivity bounds, not deconfounded effect partitioning. A diagonal delta-method approximation of the attenuation's uncertainty (treating β_uni and β_MVMR as independent) is deposited but not tabulated, so no interval is claimed for that share.
 
-**Why this table now covers ten sites, and a reproducibility limit.** The previous version tabulated only the five sites that entered the panel first. Because those five carry no family-wise rejection while the five completed later carry all of them, the conditional analysis had to be extended before any confirmatory statement could be made; the extension uses the identical instrument rule and estimator. The five earlier rows are reproduced above exactly as published, because reported coefficients are not revised. Re-running those five sites on the rebuilt per-SNP harmonised frames does not reproduce them exactly: θ_BMD moves by at most 0.007 and the attenuation percentage — a ratio of a small difference to β_uni — by at most six points, without changing any sign, any nominal/family-wise classification or the direction of the conclusion. We report that limit instead of substituting the recomputed values, so that anyone re-running the deposited `mvmr_ten_site_height.csv` finds the discrepancy documented rather than unexplained.
+**Reproducibility limit and the two baselines.** The tabulated coefficients are the published values and are not revised. On the rebuilt per-SNP harmonised frames, the same instrument rule gives θ_BMD within 0.0077 of every tabulated row, but the same-set attenuation ranges from −15.8% to +25.3% (Femoral total −8.9%, Rib −15.8%: the estimate strengthens), whereas the Table 2 baseline column ranges from 13.5% to 33.2%; the largest column-to-deposit difference is 37.4 percentage points (Femoral total). The deposited `mvmr_ten_site_height.csv` carries the same-set recomputation and its JSON records `reproduction_gate_status = DOCUMENTED_DISCREPANCY` against the published rows. Because attenuation is a ratio of a small difference to a baseline that changes with the instrument set, it is reported as a sensitivity diagnostic only and no effect share is derived from it.
 
-Values are the deposited MVMR estimates for all ten sites; the five rows reported in Table 2 are reproduced unchanged.
+Values follow the published Table 2 baseline; the same-set recomputation is deposited separately and differs as documented above.
 """
     return head + "\n".join(rows) + tail
 
@@ -200,7 +200,7 @@ def s16(df):
     fw_sites = [s for s, p in zip(ORDER, pre) if p < 0.005]
     head = """## Supplementary Table S16. Multivariable MR of BMD → knee OA, conditioning on BMI, for all ten sites
 
-Primary configuration n_bmi=100 (GIANT–UK Biobank BMI meta-analysis, N≈806,800; Pulit et al. 2019 [26] is a separate WHRadjBMI GWAS with N=694,649 and is cited for the adiposity pathway). The instrument set is the site's BMD instruments **unioned with the independent BMI genome-wide-significant instruments**, the published Table S16 definition, now evaluated at all ten prespecified sites. n_BMI (61–63) is the number that survived harmonisation; n_BMD is the subset present in the BMI GWAS. Attenuation = 100×(β_uni − β_MVMR)/β_uni against the Table 2 baseline. θ_BMI is the MVMR direct effect of BMI; the tabulated F are marginal instrument-strength F, not Sanderson–Smith conditional F. Conditional F (primary configuration): Fcond_BMD=22.47, Fcond_BMI=103.80 (deposit mvmr_bmi_main.csv). FE = fixed-effect IVW; RE = random-effects IVW. The five rows published previously are reproduced unchanged; the five extension rows are new and use the identical rule.
+Primary configuration n_bmi=100 (GIANT–UK Biobank BMI meta-analysis, N≈806,800; Pulit et al. 2019 [26] is a separate WHRadjBMI GWAS with N=694,649 and is cited for the adiposity pathway). The instrument set is the site's BMD instruments **unioned with the independent BMI genome-wide-significant instruments**, the published Table S16 definition, now evaluated at all ten prespecified sites. n_BMI (61–63) is the number that survived harmonisation; n_BMD is the subset present in the BMI GWAS. Attenuation = 100×(β_uni − β_MVMR)/β_uni against the Table 2 baseline. θ_BMI is the MVMR direct effect of BMI; the tabulated F are marginal instrument-strength F, not Sanderson–Smith conditional F. Conditional F (primary configuration): Fcond_BMD=22.47, Fcond_BMI=103.80 (deposit mvmr_bmi_main.csv). FE = fixed-effect IVW; RE = random-effects IVW. The five published rows are retained; the five extension rows use the identical rule. Attenuation is a sensitivity diagnostic against the Table 2 baseline, not an identified adiposity-mediated share.
 
 This MVMR is a sensitivity diagnostic and belongs to neither confirmatory family declared in Methods, so its p values are nominal and unadjusted. Under random effects %d/10 sites are nominal at α=0.05 and %d/10 meet α=0.005 (%s); arms is the only site where BMI conditioning removes more than half the univariable estimate. α=0.01 was never declared and is not used.
 
@@ -236,13 +236,13 @@ The manuscript's second stated gap in the field is that OA has usually been repr
 
 Instruments are each site's own clumped BMD set (K tabulated; palindromic SNPs dropped), so instrument selection is outcome-independent. The outcome is case-control, so its log-OR is put on the liability convention used throughout (β, SE × 1/√[K(1−K)], K=38,472/462,933=0.083, i.e. ×3.623); the unscaled β is deposited in the same output. β per 1 SD higher BMD; OR per SD.
 
-**Result.** %d/10 sites are directionally positive, %d/10 are nominally significant and %d/10 meet the family-wise α=0.005 threshold; the median OR is %.2f per SD. Heterogeneity is markedly lower than for knee OA (I² %.0f–%.0f%% versus 56–86%%), and no site required outlier removal.
+**Result.** %d/10 sites are directionally positive, %d/10 are nominally significant and %d/10 reach α=0.005; as an exploratory extension of family 2 (20 tests, α=0.0025) %d/10 survive, and the median OR is %.2f per SD. Heterogeneity is markedly lower than for knee OA (I² %.0f–%.0f%% versus 56–86%%), and no site required outlier removal.
 
 | Exposure (per SD) | Panel | K | β (log-OR) | SE | p | OR (95%% CI) | p (random) | Egger int p | I² %% | outliers |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-""" % (npos, nom, fw, med, 100 * df["I2"].min(), 100 * df["I2"].max())
+""" % (npos, nom, fw, int((df["p_re"] < 0.0025).sum()), med, 100 * df["I2"].min(), 100 * df["I2"].max())
     tail = """
-**Caveats specific to this outcome.** (i) *Overlap.* The BMD GWAS (N=31,986) and self-reported OA are both UK Biobank-based, so the participant overlap is larger than for knee OA (where the UKB contribution is not separately reported and the overlap is bounded at 2.6%). Burgess bias scales with overlap × r_g and therefore acts away from the null; the estimates here are instrument-based approximations, not overlap-corrected causal effects, and the direction — not the exact magnitude — is the inferential content. (ii) *Outcome breadth.* Self-reported OA is not site-specific and includes hip, knee and hand disease, so the contrast with the knee-OA estimates is one of definition as well as of phenotype breadth. (iii) *Scaling.* The K used is the case fraction of the self-reported GWAS; a different K rescales every OR by a common factor and changes no p value, no direction and no heterogeneity statistic. (iv) *Independence.* The two OA GWAS are not independent of each other (both draw on UK Biobank), so agreement across them strengthens robustness to phenotype definition but is not external replication.
+**Caveats specific to this outcome.** (i) *Overlap.* The BMD GWAS (N=31,986) and self-reported OA are both UK Biobank-based, so the participant overlap is larger than for knee OA (where the UKB contribution is not separately reported and the overlap is bounded at 2.6%). The overlap is 31,873 participants, i.e. 6.9% of OA_selfrep but 100% of the BMD exposure. Burgess bias scales with overlap × r_g and therefore acts away from the null; the estimates here are instrument-based approximations, not overlap-corrected causal effects, and the direction — not the exact magnitude — is the inferential content. (ii) *Outcome breadth.* Self-reported OA is not site-specific and includes hip, knee and hand disease, so the contrast with the knee-OA estimates is one of definition as well as of phenotype breadth. (iii) *Scaling.* The K used is the case fraction of the self-reported GWAS; a different K rescales every OR by a common factor and changes no p value, no direction and no heterogeneity statistic. (iv) *Independence.* The two OA GWAS are not independent of each other (both draw on UK Biobank), so agreement across them strengthens robustness to phenotype definition but is not external replication.
 
 The point of the table is not a second headline estimate. It is that the direction of the BMD→OA association — the paper's causal claim — does not depend on which of the two available OA definitions is instrumented.
 
@@ -269,7 +269,7 @@ def s39():
     rlo, rhi = df["or_rescaled"].min(), df["or_rescaled"].max()
     head = """# Supplementary Table S39. Attenuation budget: a computable exposure-side inflation
 
-Three independent quantities in this paper estimate the same thing — the upward bias in the deposited BMD effect alleles caused by selecting 13–31 instruments at p<5×10⁻⁸ in a GWAS of N≈31,873 (winner's curse):
+Three descriptive diagnostics are numerically concordant in magnitude but measure overlapping, not independent, mechanisms related to winner's curse and weak-instrument bias:
 
 | Estimator | Value | Implied inflation |
 | --- | --- | --- |
@@ -277,7 +277,7 @@ Three independent quantities in this paper estimate the same thing — the upwar
 | Positive control vs GEFOS fracture, log-odds scale (1.40 and 1.42 vs 1.55) | 1.302 and 1.367 | +30% / +37% |
 | MRlap observed-to-corrected median displacement | +20.5% | ×1.21 |
 
-The three estimates agree within 20–30%. Applying the most conservative of them (1.266) to the positive control reproduces GEFOS almost exactly: log(1.40)×1.266 = 0.426 → OR 1.532, and log(1.42)×1.266 = 0.444 → OR 1.559, against the GEFOS 1.55 reference. **The 8–23% positive-control shortfall is therefore accounted for by exposure-side inflation, with a residual below 2%;** no sub-phenotype or munge-pipeline explanation is required.
+They span +21% to +37%; applying the middle estimate (1.266) to the positive control reproduces GEFOS almost exactly: log(1.40)×1.266 = 0.426 → OR 1.532, and log(1.42)×1.266 = 0.444 → OR 1.559, against the GEFOS 1.55 reference. **The 8–23% shortfall is quantitatively consistent with exposure-side inflation, with a residual below 2%, within the limits of a site-/cohort-mismatched comparator and a non-null Egger intercept at femoral neck (p=0.018).** This does not exclude a sub-phenotype or pipeline contribution.
 
 | Site | OR per SD, as reported (95% CI) | OR per SD after ×1.266 on the log scale (95% CI) |
 | --- | --- | --- |
@@ -287,7 +287,7 @@ The three estimates agree within 20–30%. Applying the most conservative of the
 
 **Consequence for the text.** The reported envelope is OR %.3f–%.3f; the rescaled envelope is %.3f–%.3f. Direction, ranking of sites and every p value are unchanged — the rescaling is a common factor on the log scale, so z, p and heterogeneity are invariant. What changes is the calibration against the one-sample literature: on the rescaled scale the gap to the largest one-sample estimate (OR 1.40 per SD) narrows from 3.6–5.8-fold to roughly 2.9–4.6-fold in log-odds terms.
 
-Inputs are Table 2, the GEFOS cross-check (S34) and the MRlap audit (S33).
+Inputs are Table 2, the GEFOS cross-check (S34) and the MRlap sensitivity analysis (S33).
 """ % (lo, hi, rlo, rhi)
     return head + "\n".join(rows) + tail
 

@@ -216,7 +216,7 @@ def main():
        "C5 [P1-2] abstract qualifies the reverse null")
     ck("6/10 were nominal and three met α=0.005" in body,
        "C6 [P1-3] body: RE survival stated at the ten-site count")
-    ck("height-independent by point estimate" in body,
+    ck("no height-independent share is claimed" in body,
        "C7 [P1-3] body labels 67-91% as a point estimate")
     ck("p (random)" in s9 and "p (fixed)" in s9, "C8 [P1-3] S9 tabulates fixed and random p")
     ck("0.036" in s9, "C9 [P1-3] S9 carries total-body RE p=0.036")
@@ -286,7 +286,7 @@ def main():
     ck(aw == 324 and aw <= 350, "E1 abstract 324/350", aw)
     ck(bw == 4000 and bw <= 4000, "E2 body 4000/4000 (R27)", bw)
     n = sum(stats_nums(md).values())
-    ck(n == 4215, "E3 numeric multiset n=4215 (R27)", n)
+    ck(n == 4201, "E3 numeric multiset n=4201 (R27)", n)
     refs = [l for l in md.split("\n") if re.match(r"^\d+\.\s", l)]
     ck(len(refs) == 50, "E4 references 50", len(refs))
 

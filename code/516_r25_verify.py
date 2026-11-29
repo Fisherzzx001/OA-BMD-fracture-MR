@@ -44,7 +44,7 @@ def zones(t):
 za, zb = zones(src)
 ck(len(words(za)) == 324, "A1 abstract 324", len(words(za)))
 ck(len(words(zb)) == 4000, "A2 body 4000 (R26)", len(words(zb)))
-ck(sum(nums(src).values()) == 4215, "A3 digit multiset 4215 (R26 trace cleanup)", sum(nums(src).values()))
+ck(sum(nums(src).values()) == 4201, "A3 digit multiset 4201 (R26 trace cleanup)", sum(nums(src).values()))
 ck(raw(MD) == raw(MIR), "A4 truth source == mirror")
 import re as _re
 _refs = _re.findall(r"^\d+\.\s", src.split("## References")[1], _re.M)
@@ -52,10 +52,10 @@ ck(len(_refs) == 50, "A5 refs == 50", len(_refs))
 
 print("\n[B] R25 scientific wording landed")
 GOOD = [
-    "under random effects 7/10 were nominal and 5/10 family-wise.",
+    "under random effects 7/10 were nominal and 5/10 family-wise (extension-only).",
     "under random effects only the five completed later",
     "shows opposing bone and joint effects",
-    "62–87% height-independent by estimate",
+    "no height-independent share is claimed",
     "The knee-OA null is endpoint-split",
     "site-specific 95% CIs",
     "must satisfy relevance",

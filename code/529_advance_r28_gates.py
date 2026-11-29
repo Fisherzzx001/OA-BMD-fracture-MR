@@ -10,7 +10,7 @@ Every change is one of
   (b) a *baseline* advance that follows a declared, itemised change:
         body words      3991 -> 4000   (R27 P1-1/P1-2/P1-3/P1-5/P1-8 additions)
         abstract words   349 ->  324   (same additions, tighter abstract)
-        numeric multiset 3958 -> 4215  (24-row Table S14 + ten-site MVMR tables)
+        numeric multiset 3958 -> 4201  (24-row Table S14 + ten-site MVMR tables)
         9/10 tally         4 -> 5      (the self-reported-OA count joins the four
                                         MR-PRESSO counts; the withdrawn aggregate
                                         survival tally stays withdrawn)
@@ -52,7 +52,7 @@ NEW_RETIRED = ('{"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314"
 
 REPL = [
     # numeric baselines
-    ("3958", "4215", "multiset"),
+    ("3958", "4201", "multiset"),
     ("3991", "4000", "body words"),
     ("== 349", "== 324", "abstract words"),
     ("abstract 349", "abstract 324", "abstract words"),

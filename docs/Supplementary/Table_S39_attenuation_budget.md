@@ -1,6 +1,6 @@
 # Supplementary Table S39. Attenuation budget: a computable exposure-side inflation
 
-Three independent quantities in this paper estimate the same thing — the upward bias in the deposited BMD effect alleles caused by selecting 13–31 instruments at p<5×10⁻⁸ in a GWAS of N≈31,873 (winner's curse):
+Three descriptive diagnostics are numerically concordant in magnitude but measure overlapping, not independent, mechanisms related to winner's curse and weak-instrument bias:
 
 | Estimator | Value | Implied inflation |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ Three independent quantities in this paper estimate the same thing — the upwar
 | Positive control vs GEFOS fracture, log-odds scale (1.40 and 1.42 vs 1.55) | 1.302 and 1.367 | +30% / +37% |
 | MRlap observed-to-corrected median displacement | +20.5% | ×1.21 |
 
-The three estimates agree within 20–30%. Applying the most conservative of them (1.266) to the positive control reproduces GEFOS almost exactly: log(1.40)×1.266 = 0.426 → OR 1.532, and log(1.42)×1.266 = 0.444 → OR 1.559, against the GEFOS 1.55 reference. **The 8–23% positive-control shortfall is therefore accounted for by exposure-side inflation, with a residual below 2%;** no sub-phenotype or munge-pipeline explanation is required.
+They span +21% to +37%; applying the middle estimate (1.266) to the positive control reproduces GEFOS almost exactly: log(1.40)×1.266 = 0.426 → OR 1.532, and log(1.42)×1.266 = 0.444 → OR 1.559, against the GEFOS 1.55 reference. **The 8–23% shortfall is quantitatively consistent with exposure-side inflation, with a residual below 2%, within the limits of a site-/cohort-mismatched comparator and a non-null Egger intercept at femoral neck (p=0.018).** This does not exclude a sub-phenotype or pipeline contribution.
 
 | Site | OR per SD, as reported (95% CI) | OR per SD after ×1.266 on the log scale (95% CI) |
 | --- | --- | --- |
@@ -26,4 +26,4 @@ The three estimates agree within 20–30%. Applying the most conservative of the
 
 **Consequence for the text.** The reported envelope is OR 1.060–1.150; the rescaled envelope is 1.076–1.194. Direction, ranking of sites and every p value are unchanged — the rescaling is a common factor on the log scale, so z, p and heterogeneity are invariant. What changes is the calibration against the one-sample literature: on the rescaled scale the gap to the largest one-sample estimate (OR 1.40 per SD) narrows from 3.6–5.8-fold to roughly 2.9–4.6-fold in log-odds terms.
 
-Inputs are Table 2, the GEFOS cross-check (S34) and the MRlap audit (S33).
+Inputs are Table 2, the GEFOS cross-check (S34) and the MRlap sensitivity analysis (S33).

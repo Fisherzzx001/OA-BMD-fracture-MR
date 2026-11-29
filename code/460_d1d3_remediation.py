@@ -116,7 +116,7 @@ MRlap observed-versus-corrected differences and to the MR-PRESSO distortion
 tests are unrelated statistics and are unchanged.
 
 **D3 — "causal direction" wording aligned with the title (2026-11-17).** Reverse
-MR is weakly powered (0.14–0.26; excludes only |β|≥0.09) and the reverse
+Reverse precision is described by MDE and 95% CI upper bounds (0.0897/0.0937/0.1047) and the reverse
 Steiger directionality test is non-discriminating; the bidirectional MR
 provided no directional evidence and the abstract already states this. The
 abstract Objective previously said the study "quantified ... causal direction",
@@ -149,7 +149,7 @@ embedded legends, and this dual-copy supplement set:
 3. **"Causal direction" wording (D3).** Abstract Objective changed from
    "quantified genetic sharing and causal direct-
    ion" to "quantified genetic sharing and MR effect estimates", matching the
-   "associated with" title and the underpowered reverse MR (0.14–0.26). No
+   "associated with" title and the reverse MR's limited precision (MDE 0.0896; CI bounds 0.0897–0.1047). No
    reported beta/SE/p/OR/CI changed.
 """
 

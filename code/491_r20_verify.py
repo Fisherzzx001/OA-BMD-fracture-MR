@@ -79,10 +79,13 @@ def main():
                # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
                # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
                # 0.68 PC2 loading) value; each is itemised in docs/170.
-               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2",
+               # R29: share tokens retired when the same-set baseline replaced the
+               # height-independent-share claim (same four tokens as code/457).
+               "15.4", "28.5", "38.5", "87"}
     _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
-    ck(not _lost and sum(nums(src).values()) == 4215,
-       "A1 multiset n=4215, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
+    ck(not _lost and sum(nums(src).values()) == 4201,
+       "A1 multiset n=4201, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
     ck(src.count("9/10") == 5, "A2 '9/10' count == 4 (aggregate withdrawn)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)
     ck(len(words(c0a)) == 324, "A3 abstract word count 345", str(len(words(c0a))))
@@ -124,7 +127,7 @@ def main():
            f"E-cover {rel} nominal/family-wise qualifier")
         ck("was associated with higher knee-OA risk" in t, f"E-cover {rel} causal->association")
         ck("raises knee-OA risk" not in t, f"E-cover {rel} old 'raises' gone")
-        ck("sensitivity bound with random-effects survival at three sites" in t
+        ck("sensitivity bound with random-effects survival at four sites at α=0.005 (eight nominal)" in t
            and "was not BMI-mediated" not in t,
            f"E-cover {rel} BMI claim replaced by sensitivity-bound wording")
         ck("may therefore still contain a BMI-mediated component" not in t, f"E-cover {rel} old BMI claim gone")

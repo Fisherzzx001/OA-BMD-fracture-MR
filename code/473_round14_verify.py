@@ -111,11 +111,14 @@ def main():
                # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
                # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
                # 0.68 PC2 loading) value; each is itemised in docs/170.
-               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}
+               "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2",
+               # R29: share tokens retired when the same-set baseline replaced the
+               # height-independent-share claim (same four tokens as code/457).
+               "15.4", "28.5", "38.5", "87"}
     lost = sorted(set(stats_nums(md)) - set(stats_nums(pre)))
     ck(not sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED) and
-       sum(stats_nums(md).values()) == 4215,
-       "F3 no numeric token lost; multiset n=4215 (R26)",
+       sum(stats_nums(md).values()) == 4201,
+       "F3 no numeric token lost; multiset n=4201 (R26)",
        f"lost={sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED)[:10]} n={sum(stats_nums(md).values())}")
     ck("3.389" in md and "K=0.0964" in md, "F4 locked scale params retained")
     ck("so P6 is unresolved" in md and "positive AND ≥ knee" in md, "F5 P6 verdict retained (R22)")

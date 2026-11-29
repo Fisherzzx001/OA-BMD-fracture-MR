@@ -34,6 +34,7 @@ from r25_canon import canon_r25
 from r26_canon import canon_r26
 from r27_canon import canon_r27
 from r28_canon import canon_r28
+from r29_canon import canon_r29
 MD     = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX   = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -324,10 +325,10 @@ def main():
     # sentence and into Table S12/S37, where they are reported per site; that is
     # the only declared numeric retirement.
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
-                 "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27
+                 "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2", "15.4", "28.5", "38.5", "87"}  # R27 + R29 retired share tokens
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "E no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 4215, "E numeric multiset n=4215 (R27: 24-row S14 + ten-site MVMR tables)",
+    ck(sum(stats_nums(src).values()) == 4201, "E numeric multiset n=4201 (R27: 24-row S14 + ten-site MVMR tables)",
        sum(stats_nums(src).values()))
     if pre_remed is not None:
         # R21: the invariant is stated against the CANON-ADVANCED snapshot, so an
@@ -336,14 +337,14 @@ def main():
         # pre-remediation snapshot predates the R22 canon that creates the
         # "6/10 ... three falling below the SE floor" wording they target.
         canon_pre = canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r18_round(canon_r17_round(canon_r16_round(canon_r15_round(canon_p_round(canon_w_round(pre_remed)))))))))))))))
-        canon_pre = canon_r28(canon_r27(canon_pre))
+        canon_pre = canon_r29(canon_r28(canon_r27(canon_pre)))
         RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
-                 "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27
+                 "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2", "15.4", "28.5", "38.5", "87"}  # R27 + R29 retired share tokens
         lost = sorted(set(stats_nums(canon_pre)) - set(stats_nums(src)) - RETIRED)
         ck(not lost, "E no pre-existing numeric token lost vs pre-remediation",
            f"lost={lost[:12]}")
-        ck(sum(stats_nums(src).values()) == 4215,
-           "E numeric multiset n=4215 (R27: 24-row S14 + ten-site MVMR tables)",
+        ck(sum(stats_nums(src).values()) == 4201,
+           "E numeric multiset n=4201 (R27: 24-row S14 + ten-site MVMR tables)",
            sum(stats_nums(src).values()))
         pra, prb = body_zones(canon_pre); ca, cb = body_zones(src)
         ck(pra == ca, "E abstract zone byte-identical to pre-remediation (+R15..R21 canon)")
