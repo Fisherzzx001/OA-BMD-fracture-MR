@@ -102,7 +102,7 @@ op("code/508_r23_verify.py",
 # ---------------------------------------------------------------- data availability (P0)
 op("code/509_r24_full_remediation.py",
    "The archived code release is v2.8.",
-   "The Zenodo v2.8 archive is a historical snapshot; the analysis reported here is pinned to the repository commit identified in the packaged SOURCE_VERSION.txt with per-file SHA256 hashes.")
+   "The Zenodo v2.9 archive contains the submitted version; the analysis reported here is pinned to the repository commit identified in the packaged SOURCE_VERSION.txt with per-file SHA256 hashes.")
 
 # ---------------------------------------------------------------- figure legend (P1-5)
 op("code/514_r25_text_remediation.py",

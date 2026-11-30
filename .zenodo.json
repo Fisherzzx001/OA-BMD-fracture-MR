@@ -1,11 +1,11 @@
 {
   "title": "Genetically higher BMD is associated with higher knee-osteoarthritis risk yet lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence",
   "upload_type": "software",
-  "publication_date": "2026-11-16",
+  "publication_date": "2026-11-30",
   "description": "Analysis code, configuration, and reproduction material for the manuscript \"Genetically higher BMD is associated with higher knee-osteoarthritis risk yet lower fracture risk: pleiotropy-aware Mendelian-randomisation evidence\" (submitted to Osteoarthritis and Cartilage). The repository contains the full Python/R pipeline (LDSC genetic correlation across 78 phenotype pairs, two-sample Mendelian randomisation with MR-Egger / weighted median / MR-PRESSO / leave-one-out, multivariable MR conditioning on adult height and BMI, colocalisation, MRlap sample-overlap correction, and statistical power) and the derived outputs needed to reproduce every table and figure, including the multivariable-MR height/BMI grid and the colocalisation contrast. Interpretive reading is bounded by pleiotropy-robust estimators: PP.H4>=0.8 is a Bayesian posterior decision rule, sign concordance across estimators is not magnitude robustness, MR-PRESSO removes detected outliers rather than systematic horizontal pleiotropy, and minimum detectable effects are a design-sensitivity quantity distinct from 95% CI exclusion limits. The cross-trait LDSC intercept is an intercept, not a sample-overlap fraction. The Systemic Osteogenic Set-point is a post-hoc interpretive hypothesis, not a demonstrated mechanism. Raw GWAS summary statistics are not redistributed; they are publicly published (cited in the manuscript) and re-derived by the pipeline.",
   "access_right": "open",
   "license": "mit",
-  "version": "v2.8",
+  "version": "v2.9",
   "creators": [
     {
       "name": "Zheng, Zhenxin",
@@ -52,5 +52,5 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Submission v2.8 (2026-11-16). Versioned snapshot of the analysis code, configuration and derived outputs accompanying the manuscript. Concept DOI: https://doi.org/10.5281/zenodo.23400860 (resolves to the most recent version; earlier version archives remain available). No reported beta/SE/p/OR/CI changed in this archive; no statistical analysis was re-run."
+  "notes": "Submission v2.9 (2026-11-30). Versioned snapshot of the analysis code, configuration and derived outputs accompanying the manuscript, including the pinned source-version manifest (SOURCE_VERSION.txt). Concept DOI: https://doi.org/10.5281/zenodo.23400860 (resolves to the most recent version; earlier version archives remain available). No reported beta/SE/p/OR/CI changed in this archive; no statistical analysis was re-run."
 }

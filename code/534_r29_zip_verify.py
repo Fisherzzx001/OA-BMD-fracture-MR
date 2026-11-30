@@ -14,7 +14,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZIP = "Submission_Package_2026-10-17.zip"
-EXPECT_MD5 = "c4f96091ac947756186cbbe682cc3649"
+EXPECT_MD5 = "32d1a07b6bcc7bbf1c1fd971a43ef973"
 MD = "docs/08_投稿稿_OA_BMD_fracture.md"
 MIR = "Manuscript_Ready/01_Manuscript.md"
 COVER = ["docs/cover_letter_OAC.md", "Manuscript_Ready/02_Cover_letter.md"]
@@ -155,11 +155,14 @@ ck(sv_bytes == raw("submission_package/SOURCE_VERSION.txt"),
    "R34-1 zip SOURCE_VERSION == package copy")
 ck(sv_bytes == raw("Manuscript_Ready/SOURCE_VERSION.txt"),
    "R34-2 zip SOURCE_VERSION == mirror copy")
-ck("Analysis version commit: 88190e9" in sv and "historical snapshot" in sv,
-   "R34-3 analysis version pinned, Zenodo v2.8 disclosed as historical")
+ck("Analysis version commit: 88190e9" in sv and "v2.9" in sv and
+   "v2.8 snapshot is historical" in sv,
+   "R34-3 analysis commit pinned, v2.9 archive and historical v2.8 disclosed")
 ck("Working-tree HEAD" not in sv, "R34-4 no pack-time HEAD claim that ages into error")
-for tok in ("88190e9", "historical snapshot", "SOURCE_VERSION.txt"):
+for tok in ("88190e9", "Zenodo v2.9 archive contains the submitted version", "SOURCE_VERSION.txt"):
     ck(tok in zmd, "R34-5 manuscript carries " + tok)
+ck("Zenodo v2.9 deposit: submitted version" in z.read("MANIFEST.txt").decode("utf-8"),
+   "R34-6 MANIFEST records v2.9 as the submitted deposit")
 R34_GOOD = [
     "no clean BMD-raising intervention has yet established slowed structural progression",
     "overlap-prone OA definition",

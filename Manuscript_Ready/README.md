@@ -9,8 +9,8 @@ archived under the Zenodo concept DOI **<https://doi.org/10.5281/zenodo.23400860
 (preregistration protocol P1–P6 / F1–F10 is archived in the same deposit).
 The independent OSF preregistration is **<https://doi.org/10.17605/OSF.IO/CSMP7>**.
 The analysed source version is pinned to repository commit `88190e9`; the Zenodo
-v2.8 deposit is a historical snapshot of the archive state and is not the
-version analysed here. `SOURCE_VERSION.txt` records the pinned commit and
+v2.9 deposit contains the submitted version, while v2.8 is a historical snapshot.
+`SOURCE_VERSION.txt` records the pinned commit and
 per-file SHA256 values for the packaged source carriers. Later commits change
 wording, verification and packaging only, not any reported statistic.
 

@@ -26,7 +26,7 @@ COVER = ["docs/cover_letter_OAC.md", "Manuscript_Ready/02_Cover_letter.md"]
 ZIP = "Submission_Package_2026-10-17.zip"
 DOCX = ["submission_package/Manuscript.docx",
         "submission_package/Submission_MainText.docx"]
-EXPECT_ZIP_MD5 = "c4f96091ac947756186cbbe682cc3649"
+EXPECT_ZIP_MD5 = "32d1a07b6bcc7bbf1c1fd971a43ef973"
 EXPECT_MEMBERS = 115
 
 PASS = FAIL = 0
@@ -271,9 +271,13 @@ sv = sv_bytes.decode("utf-8")
 ck(sv_bytes == raw("submission_package/SOURCE_VERSION.txt") ==
    raw("Manuscript_Ready/SOURCE_VERSION.txt"),
    "F2-1 SOURCE_VERSION byte-identical in package, mirror and zip")
-ck("Analysis version commit: 88190e9" in sv and "historical snapshot" in sv,
-   "F2-2 analysis commit pinned, Zenodo v2.8 declared historical")
+ck("Analysis version commit: 88190e9" in sv and "v2.9" in sv and
+   "v2.8 snapshot is historical" in sv,
+   "F2-2 analysis commit pinned, v2.9 archive and historical v2.8 disclosed")
 ck("Working-tree HEAD" not in sv, "F2-3 no pack-time HEAD claim")
+ck("Zenodo v2.9 archive contains the submitted version" in body and
+   "Zenodo v2.9 archive contains the submitted version" in mirror_body,
+   "F2-3b truth/mirror carry v2.9 archive statement")
 R34_POS = [
     "no clean BMD-raising intervention has yet established slowed structural progression",
     "overlap-prone", "direction-concordant", "scale-matched CI bounds",

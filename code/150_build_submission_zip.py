@@ -125,7 +125,7 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
         f"References: 50 (OAC cap 50)\n"
         f"Display items: Figure 1-5 + Table 1-3 = 8 (OAC cap 8)\n"
         f"Analysis version commit: 88190e9 (per-file SHA256 in SOURCE_VERSION.txt)\n"
-        f"Zenodo v2.8 deposit: historical snapshot, not the analysed version\n"
+        f"Zenodo v2.9 deposit: submitted version; earlier v2.8 is a historical snapshot\n"
         f"--- table source data ---\n"
         f"AUTHORITATIVE MR table: mr_results_corrected.csv (Table 2 source)\n"
         f"Result tables and per-SNP harmonised instrument tables are the authoritative inputs to the reported analyses.\n"

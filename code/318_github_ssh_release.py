@@ -9,7 +9,7 @@ Design (no secrets are ever printed or persisted):
   * classic PAT is read from C:/Users/Administrator/github_token.doc (scope: repo)
   * a TEMPORARY ed25519 deploy key (write access) is registered via the REST API
   * git pushes over GitHub SSH-on-443 through code/317_ssh_proxy_relay.py
-  * an annotated tag (default v2.1, override with RELEASE_TAG env var) is pushed
+  * an annotated tag (default v2.9, override with RELEASE_TAG env var) is pushed
     and a GitHub Release is published, which is what the GitHub-Zenodo
     integration listens for
   * the deploy key is ALWAYS deleted in `finally` (phases share a state file)
@@ -43,7 +43,7 @@ KEY = os.path.join(TMP, "id_ed25519")
 SSH_CONFIG = os.path.join(TMP, "ssh_config")
 RELAY = os.path.join(ROOT, "code", "317_ssh_proxy_relay.py")
 OWNER, REPO = "Fisherzzx001", "OA-BMD-fracture-MR"
-TAG = os.environ.get("RELEASE_TAG", "v2.8")
+TAG = os.environ.get("RELEASE_TAG", "v2.9")
 REMOTE = "_ssh_release_tmp"
 API = "https://api.github.com"
 
@@ -224,26 +224,19 @@ def push():
             need_create = True
     if need_create:
         tag_msg = (
-            "Submission v2.8 (2026-11-16): second-pass remediation of five MAJOR statistical "
-            "defects (N3-N7) plus a new eighth gate for cross-table numerical consistency. "
-            ".zenodo.json version was bumped to v2.8 BEFORE tagging so the Zenodo record "
-            "carries the correct version label. N3: PP.H4>=0.8 is a posterior decision rule, "
-            "not multiplicity control; Wilcoxon p unadjusted/exploratory. N4: weighted-median "
-            "magnitude shrinkage at arms/legs (0.35/0.43) and legs CI crossing zero disclosed; "
-            "sign concordance is not robustness evidence. N5: MR-PRESSO outlier removal is not "
-            "removal of systematic pleiotropy; S11/S20 demoted to comparison grids. N6: "
-            "MDE=2.8xSE is design sensitivity, not an exclusion bound; exclusion limits are "
-            "95% CI upper bounds 0.0897/0.0937/0.1047; observed-power fallacy, random-effects "
-            "SE, forward/reverse beta incommensurability and Steiger clarified. N7: lambda is a "
-            "cross-trait LDSC intercept, not an overlap fraction, 8/10 negative; Pearson "
-            "r -0.23 shows the away-from-null shift is winner's-curse driven. New code/448 "
-            "(141 cross-carrier assertions) and code/450 (65 numerical-consistency assertions "
-            "with five negative self-tests). Two local commits since tag v2.7 (d745824, "
-            "4537d4c) plus this release-preparation commit. Wording, table-definition and "
-            "interpretive changes only: no reported beta/SE/p/OR/CI changed, no statistical "
-            "analysis re-run. Nine checks green (148 346/3992 / 149b SAFE / 182 79/79 / "
-            "310 99/99 / 331 31/31 / 334 18/18 / 336 docx 3987 / 448 141/141 / 450 65/65). "
-            "Concept DOI: https://doi.org/10.5281/zenodo.23400860")
+            "Submission v2.9 (2026-11-30): pin the analysed source version and align "
+            "evidence language to its strength. .zenodo.json version was bumped to v2.9 "
+            "BEFORE tagging so the Zenodo record carries the correct version label. "
+            "The archive now contains SOURCE_VERSION.txt with the pinned analysis commit "
+            "88190e9 and per-file SHA256 for 13 key source files; Zenodo v2.8 remains a "
+            "historical snapshot. Evidence language downgraded across all carriers: "
+            "self-reported OA is overlap-prone and direction-concordant (not replication), "
+            "FinnGen is within-ancestry consistency (not replication), the SOS framework "
+            "is exploratory (not a falsifiable discriminator), and pleiotropy-robust "
+            "readings are sign concordance only. F1 criterion change is disclosed as a "
+            "protocol deviation. No reported beta/SE/p/OR/CI changed and no statistical "
+            "analysis was re-run. 34/34 gates green; OAC 4000/4000 + 324/350; "
+            "multiset 4254. Concept DOI: https://doi.org/10.5281/zenodo.23400860")
         rc, out, err = git(["tag", "-a", TAG, "-m", tag_msg])
         print("[push] tag created at HEAD:", rc, err)
     rc, out, err = git(["push", REMOTE, TAG], env=env, timeout=300)
@@ -257,7 +250,7 @@ def push():
         print(f"[push] release for {TAG} already exists (id={rel.get('id')})")
     else:
         bodytxt = (
-            "## Submission v2.8 (2026-11-16) - second-pass MAJOR statistics remediation + eighth gate"
+            "## Submission v2.9 (2026-11-30) - source-version pin and evidence-language alignment"
             ""
             "This is a **substantive** archive, not a metadata-only re-archive. `.zenodo.json`"
             "was bumped to v2.8 **before** tagging, so the GitHub-Zenodo integration mints a"

@@ -53,11 +53,17 @@ for old, new in _m.R34_CANON:
     edit(MIR, old, new)
 
 # ---------------------------------------------------------------- P0: version archive
-DA_OLD = "The archived code release is v2.8."
-DA_NEW = ("The Zenodo v2.8 archive is a historical snapshot; the analysis reported here is "
+# R35/v2.9: the submitted analysis is now archived as Zenodo v2.9; the v2.8
+# snapshot remains historical.  The commit pin is retained because no reported
+# statistic changed.  v2.8 -> v2.9 is a one-for-one numeric-token swap, so the
+# 4254 multiset invariant is untouched.
+DA_OLD = ("The Zenodo v2.8 archive is a historical snapshot; the analysis reported here is "
           "pinned to repository commit 88190e9 (with per-file SHA256 in SOURCE_VERSION.txt), "
           "and later commits change wording, verification and packaging only, not any "
           "reported statistic.")
+DA_NEW = ("The Zenodo v2.9 archive contains the submitted version; the analysis reported here "
+          "is pinned to repository commit 88190e9 (with per-file SHA256 in SOURCE_VERSION.txt), "
+          "and no reported statistic changed between the archived versions.")
 edit(MD, DA_OLD, DA_NEW)
 edit(MIR, DA_OLD, DA_NEW)
 
@@ -149,8 +155,9 @@ def source_version_text():
     lines = [
         "SOURCE VERSION PIN — OA_B_PROJECT submission",
         "Analysis version commit: 88190e9",
-        "Zenodo archive v2.8 (DOI 10.5281/zenodo.23400860) is a historical snapshot;",
-        "it does not regenerate the current tables or figures. Commits after the",
+        "Zenodo archive v2.9 (DOI 10.5281/zenodo.23400860) contains the submitted version;",
+        "the earlier v2.8 snapshot is historical and does not regenerate the current",
+        "tables or figures. Commits after the",
         "analysis version change wording, verification gates and packaging only,",
         "and do not alter any reported statistic.",
         "",

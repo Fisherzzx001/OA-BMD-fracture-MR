@@ -80,9 +80,12 @@ blob = json.dumps(zj, ensure_ascii=False)
 for tok in ("Reviewer-2", "MAJOR statistical defects", "SHA256", "code/448", "code/450",
             "Nine verification checks", "d745824", "4537d4c", "3997", "remediation"):
     ck(tok not in blob, f"B1 public metadata free of {tok!r}")
-ck(zj["version"] == "v2.8", "B2 version not bumped without authorisation", zj["version"])
+ck(zj["version"] == "v2.9", "B2 version pinned to authorised v2.9", zj["version"])
 ck("Osteoarthritis and Cartilage" in zj["description"], "B3 scientific description retained")
 ck("23400860" in zj["notes"], "B4 concept DOI retained")
+ck("Submission v2.9 (2026-11-30)" in zj["notes"] and
+   zj["publication_date"] == "2026-11-30", "B5 v2.9 date and notes aligned")
+ck("SOURCE_VERSION.txt" in zj["notes"], "B6 source-version pin disclosed publicly")
 
 print("\n[C] cross-carrier science")
 md, mir = READ(MD), READ(MIR)

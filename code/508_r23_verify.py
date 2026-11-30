@@ -107,7 +107,7 @@ ck("below 10 in every estimable mode" in md, "E7 conditional F threshold")
 ck(os.path.exists("code/output/genetics/RG_H2_SCALE_README.md"), "E8 placeholder-N note")
 ck("4,000 / 4,000" in read("SUBMISSION.md") and "324 / 350" in read("SUBMISSION.md"),
    "E9 SUBMISSION counts")
-ck('"version": "v2.8"' in read(".zenodo.json"), "E10 zenodo version unpinned by R24")
+ck('"version": "v2.9"' in read(".zenodo.json"), "E10 zenodo version pinned to v2.9")
 
 print("\n[F] NEGATIVE self-checks (detectors fire on injected pre-R23 defects)")
 probe = md.replace("all ten entered the prespecified family-2 panel",
