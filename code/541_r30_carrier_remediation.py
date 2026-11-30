@@ -68,7 +68,7 @@ op("docs/Supplementary/Table_S16_mvmr_bmi.md",
    "Values follow the published Table 2 baseline; the separately recomputed harmonised estimates and their differences are deposited.")
 op("docs/Supplementary/Table_S38_selfrep_mr.md",
    "The point of the table is not a second headline estimate. It is that the direction of the BMD→OA association — the paper's causal claim — does not depend on which of the two available OA definitions is instrumented.",
-   "The table tests direction across OA definitions; its OR is descriptive and not overlap-corrected.")
+   "The table tests direction across OA definitions; its OR is descriptive, overlap-prone and uncorrected.")
 op("docs/Supplementary/Table_S39_attenuation_budget.md",
    "# Supplementary Table S39. Attenuation budget: a computable exposure-side inflation",
    "# Supplementary Table S39. Attenuation budget: descriptive diagnostics")

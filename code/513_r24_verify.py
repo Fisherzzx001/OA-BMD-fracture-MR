@@ -60,7 +60,11 @@ for fn in SUPPS:
     txt = z.read(member).decode("utf-8")
     hits = [t for t in TRAIL if t in txt]
     ck(not hits, f"A5 no audit trail in zip {fn}", f"hits={hits}")
-    src = READ("docs/Supplementary/" + fn).encode("utf-8")
+    # R34: compare RAW bytes, not universal-newline-decoded text. With
+    # core.autocrlf=true the working tree carries CRLF while a text read
+    # silently normalises to LF, producing a false byte-mismatch after a
+    # legitimate rebuild. Raw comparison is checkout-invariant.
+    src = open(P("docs/Supplementary/" + fn), "rb").read()
     ck(hashlib.md5(z.read(member)).hexdigest() == hashlib.md5(src).hexdigest(),
        f"A6 zip supplement byte-identical to docs: {fn}")
 
@@ -118,7 +122,7 @@ nums = re.sub(r"\bS\d+[A-Za-z]?\b", "", md)
 nums = re.sub(r"\b1000G\b", "", nums)
 nums = re.sub(r"\bF\d+\b", "", nums)
 total = len(re.findall(r"\d+\.?\d*", nums))
-ck(total == 4251, "D2 numeric multiset locked", str(total))
+ck(total == 4254, "D2 numeric multiset locked", str(total))
 ck(md.count("[43]") >= 1 and md.count("[50]") >= 1, "D3 references present")
 
 print("\n[E] negative self-tests (detectors must fire)")

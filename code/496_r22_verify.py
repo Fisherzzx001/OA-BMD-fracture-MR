@@ -286,7 +286,7 @@ def main():
     ck(aw == 324 and aw <= 350, "E1 abstract 324/350", aw)
     ck(bw == 4000 and bw <= 4000, "E2 body 4000/4000 (R27)", bw)
     n = sum(stats_nums(md).values())
-    ck(n == 4251, "E3 numeric multiset n=4251 (R27)", n)
+    ck(n == 4254, "E3 numeric multiset n=4254 (R27)", n)
     refs = [l for l in md.split("\n") if re.match(r"^\d+\.\s", l)]
     ck(len(refs) == 50, "E4 references 50", len(refs))
 

@@ -206,11 +206,11 @@ EDITS = [
     ),
     # ---- Trim 4: L99 F8 sentence ----
     (
-        "The sex-stratified F8 MR was positive in both sexes (F-vs-M p=0.029 and 0.006), with no "
+        "The sex-stratified F8 MR was positive in both sexes (F-vs-M p=0.029 and 0.006; direction only), with no "
         "reversal — direction, not magnitude, consistency.",
         "The sex-stratified F8 MR was positive in both sexes (F-vs-M p=0.029 and 0.006; direction, "
         "not magnitude, consistent).",
-        "The sex-stratified F8 MR was positive in both sexes (F-vs-M p=0.029 and 0.006), with no "
+        "The sex-stratified F8 MR was positive in both sexes (F-vs-M p=0.029 and 0.006; direction only), with no "
         "reversal — direction, not magnitude, consistency.",
         "The sex-stratified F8 MR was positive in both sexes (F-vs-M p=0.029 and 0.006; direction, "
         "not magnitude, consistent).",

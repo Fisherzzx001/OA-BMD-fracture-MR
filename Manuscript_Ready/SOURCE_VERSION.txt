@@ -1,0 +1,21 @@
+SOURCE VERSION PIN — OA_B_PROJECT submission
+Analysis version commit: 88190e9
+Zenodo archive v2.8 (DOI 10.5281/zenodo.23400860) is a historical snapshot;
+it does not regenerate the current tables or figures. Commits after the
+analysis version change wording, verification gates and packaging only,
+and do not alter any reported statistic.
+
+SHA256 (first 16 hex) of key source files as packaged:
+  d4e71ea487c19d70  docs/08_投稿稿_OA_BMD_fracture.md
+  d4e71ea487c19d70  Manuscript_Ready/01_Manuscript.md
+  a1d496a3818655e3  build_submission.py
+  2a0ce69b06cbd65b  build_maintext.py
+  f22e83168c6143eb  build_figures_v17.py
+  b13760552f1b049c  code/21_mr_corrected_N.py
+  320cf0eb65a3473a  code/495_site_homogeneity_ten.py
+  2a4f1f1546928a02  code/524_r27_supp_tables.py
+  5984ddef94ebd3ce  code/525_r27_maintext.py
+  8ec24d6dd7dea429  code/547_r32_carrier_remediation.py
+  77085f79ff27a21b  code/r32_canon.py
+  2e4bc71d9835cb46  code/r34_canon.py
+  711b34f964e6f5d8  code/553_r34_carrier_remediation.py

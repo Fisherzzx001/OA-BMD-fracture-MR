@@ -135,10 +135,10 @@ op("N6b mirror", MIRROR,
    "fixed-effect intervals span the full ten-site panel")
 op("N3 P1-1 Fig3 legend", MD,
    "Solid arrows denote MR causal effects (BMD protects against fracture; BMD raises knee OA under pleiotropy-robust estimators)",
-   "Solid arrows denote MR-supported associations (BMD inversely associated with fracture; BMD positively associated with knee OA under pleiotropy-robust estimators)")
+   "Solid arrows denote MR-supported associations (BMD inversely associated with fracture; BMD positively associated with knee OA with estimator sign concordance only)")
 op("N3b mirror", MIRROR,
    "Solid arrows denote MR causal effects (BMD protects against fracture; BMD raises knee OA under pleiotropy-robust estimators)",
-   "Solid arrows denote MR-supported associations (BMD inversely associated with fracture; BMD positively associated with knee OA under pleiotropy-robust estimators)")
+   "Solid arrows denote MR-supported associations (BMD inversely associated with fracture; BMD positively associated with knee OA with estimator sign concordance only)")
 op("N4 P1-1 GA legend (x2)", MD,
    "higher BMD protects against fracture yet raises knee-OA risk",
    "higher BMD associates with lower fracture yet higher knee-OA risk", 2)

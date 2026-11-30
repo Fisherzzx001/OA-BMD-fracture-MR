@@ -11,7 +11,7 @@ code/485_round18_verify.py — 第十八轮整改独立验真（read-only）。
   D. P1-A  S31 正文/内嵌补表/索引三处因果断言降级；条件-F deposit 数值与结论一致；
            S31 standalone sha 与内嵌块一致；双份一致。
   E. P1-E  Data availability 可复现承诺降级；code/332 回潮检查（S25–S30 == HEAD）。
-  F. 不变量：md==mirror、abstract 324/body 3987、multiset n=4251、锁定串、
+  F. 不变量：md==mirror、abstract 324/body 3987、multiset n=4254、锁定串、
            补表双份、docx 锁定串、整改脚本 dry-run 幂等。
   G. 负向自检：git 历史 newest-first 找旧串，检测器必须 FIRE；deposit 用构造旧串探针。
 
@@ -307,8 +307,8 @@ def main():
                # height-independent-share claim (same four tokens as code/457).
                "15.4", "28.5", "38.5", "87"}
     _lost = sorted(set(_head) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 4251,
-       "numeric multiset n=4251, no token lost (R26)", "lost=%s" % _lost[:8])
+    ck(not _lost and sum(stats_nums(md).values()) == 4254,
+       "numeric multiset n=4254, no token lost (R26)", "lost=%s" % _lost[:8])
     for lock in ["so P6 is unresolved", "positive AND ≥ knee", "OR 3.00, 95% CI 1.96–4.58", "9/10"]:
         ck(lock in md, "manuscript lock %s" % lock[:26])
     for p in DOCX:

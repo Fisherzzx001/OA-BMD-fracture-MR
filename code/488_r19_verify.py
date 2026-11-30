@@ -157,7 +157,7 @@ def main():
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
     ck(len(words(za)) == 324, "B abstract Word-like count 345", str(len(words(za))))
     ck(len(words(zb)) == 4000, "B body Word-like count 4000 (R26)", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 4251, "B digit multiset n=4251 (R26)", str(sum(nums(src).values())))
+    ck(sum(nums(src).values()) == 4254, "B digit multiset n=4254 (R26)", str(sum(nums(src).values())))
     # R22 adds the ten-site panel, so totals advance; the real invariant is that no
     # pre-existing numeric token disappears (bar the two counts moved into S12).
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",

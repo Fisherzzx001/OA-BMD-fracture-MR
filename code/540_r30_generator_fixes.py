@@ -149,7 +149,7 @@ op("code/524_r27_supp_tables.py",
 
 op("code/524_r27_supp_tables.py",
    "The point of the table is not a second headline estimate. It is that the direction of the BMD→OA association — the paper's causal claim — does not depend on which of the two available OA definitions is instrumented.",
-   "The table tests direction across OA definitions; its OR is descriptive and not overlap-corrected.")
+   "The table tests direction across OA definitions; its OR is descriptive, overlap-prone and uncorrected.")
 
 op("code/524_r27_supp_tables.py",
    "# Supplementary Table S39. Attenuation budget: a computable exposure-side inflation",

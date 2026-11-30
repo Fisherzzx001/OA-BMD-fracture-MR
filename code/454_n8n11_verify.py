@@ -127,7 +127,7 @@ def main():
     print("\n[N8 within-ancestry / not-replication wording]")
     n8_new = [
         "is direction-consistent in a fully European knee-OA GWAS (FinnGen, S35; not replication)",
-        "confirmed direction at all five sites",
+        "showed direction at all five sites",
         "not an independent replication",
     ]
     for s in n8_new:
@@ -176,7 +176,12 @@ def main():
         from docx import Document
         t = "\n".join(x.text for x in Document(p).paragraphs)
         name = os.path.basename(p)
-        ck("not an independent replication" in t, f"{name}: N8 not-replication wording")
+        # R34 P1-7: the level-appropriate wording is now "within-ancestry
+        # consistency, not replication" in the main text; the stronger
+        # non-independence disclosure remains in S35 (checked above).
+        ck("showed direction at all five sites" in t and
+           "within-ancestry consistency, not replication" in t,
+           f"{name}: N8 within-ancestry / not-replication wording")
         ck("116 independent loci, 93.0%" in t, f"{name}: N11 116 loci / 93.0%")
         ck("±20% scale uncertainty" in t, f"{name}: N10 abstract caveat")
         ck("independently reproduced in a fully European" not in t

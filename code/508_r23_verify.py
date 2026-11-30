@@ -84,7 +84,7 @@ ck("All ten sites belong to the prespecified ten-pair family-2 multiplicity set"
 ck("whose falsification condition was met" not in md and
    "conjunctive ordering rule was non-discriminating" in md, "D4 F1 data-availability verdict")
 ck("established at all ten" not in md
-   and "The effect was consistent across all ten prespecified sites" in md,
+   and "Direction held at all ten sites" in md,
    "D5 conclusion softened")
 for i,x in enumerate(s27):
     ck(not re.search(r"registered rule\s+alone determines that P6 fails", x),

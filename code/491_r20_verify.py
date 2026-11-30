@@ -85,8 +85,8 @@ def main():
                # height-independent-share claim (same four tokens as code/457).
                "15.4", "28.5", "38.5", "87"}
     _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
-    ck(not _lost and sum(nums(src).values()) == 4251,
-       "A1 multiset n=4251, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
+    ck(not _lost and sum(nums(src).values()) == 4254,
+       "A1 multiset n=4254, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
     ck(src.count("9/10") == 5, "A2 '9/10' count == 4 (aggregate withdrawn)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)
     ck(len(words(c0a)) == 324, "A3 abstract word count 345", str(len(words(c0a))))

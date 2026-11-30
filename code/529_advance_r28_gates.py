@@ -67,7 +67,7 @@ REPL = [
     ('"Valid instruments must satisfy 3 assumptions"',
      '"Valid instruments must satisfy relevance"', "STROBE item 5"),
     ('"using BMD→fracture as the positive control."',
-     '"with BMD→fracture as positive control."', "abstract Design"),
+     '"with BMD→fracture control; European-only instruments; no cross-ancestry replication."', "abstract Design"),
     # 471: W5 wording after the R27 compression
     ('"followed an analysis-stage rule" in t', '"analysis-stage rule" in t', "W5 rule"),
     # 310: Table 3 no longer reports achieved power at all

@@ -89,6 +89,15 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
     n += add_tree(zf, os.path.join(MR, "Supplementary"), "Supplementary")
     for fn in ("01_Manuscript.md", "02_Cover_letter.md", "README.md"):
         zf.write(os.path.join(MR, fn), fn); n += 1
+    # R34 P0-1: pin the analysed source version inside the delivered package.
+    # Zenodo v2.8 remains a historical snapshot; this file carries the exact
+    # repository commit and per-file SHA256 of the packaged source carriers.
+    # submission_package/ is gitignored; on a fresh checkout fall back to the
+    # tracked Manuscript_Ready copy (both are byte-identical by R34 gate).
+    sv_path = os.path.join(SP, "SOURCE_VERSION.txt")
+    if not os.path.exists(sv_path):
+        sv_path = os.path.join(MR, "SOURCE_VERSION.txt")
+    zf.write(sv_path, "SOURCE_VERSION.txt"); n += 1
     # governance / provenance docs
     g = 0
     for real, arc in GOVERNANCE_DOCS:
@@ -115,6 +124,8 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
         f"Abstract words: 324 (OAC cap 350, structured)\n"
         f"References: 50 (OAC cap 50)\n"
         f"Display items: Figure 1-5 + Table 1-3 = 8 (OAC cap 8)\n"
+        f"Analysis version commit: 88190e9 (per-file SHA256 in SOURCE_VERSION.txt)\n"
+        f"Zenodo v2.8 deposit: historical snapshot, not the analysed version\n"
         f"--- table source data ---\n"
         f"AUTHORITATIVE MR table: mr_results_corrected.csv (Table 2 source)\n"
         f"Result tables and per-SNP harmonised instrument tables are the authoritative inputs to the reported analyses.\n"

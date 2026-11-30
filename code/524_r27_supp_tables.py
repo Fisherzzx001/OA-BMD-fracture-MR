@@ -244,7 +244,7 @@ Instruments are each site's own clumped BMD set (K tabulated; palindromic SNPs d
     tail = """
 **Caveats specific to this outcome.** (i) *Overlap.* The BMD GWAS (N=31,986) and self-reported OA are both UK Biobank-based, so the participant overlap is larger than for knee OA (where the UKB contribution is not separately reported and the overlap is bounded at 2.6%). The overlap is 31,873 participants, i.e. 6.9% of OA_selfrep but 100% of the BMD exposure. Burgess bias scales with overlap × r_g and therefore acts away from the null; the estimates here are instrument-based approximations, not overlap-corrected causal effects, and the direction — not the exact magnitude — is the inferential content. (ii) *Outcome breadth.* Self-reported OA is not site-specific and includes hip, knee and hand disease, so the contrast with the knee-OA estimates is one of definition as well as of phenotype breadth. (iii) *Scaling.* The K used is the case fraction of the self-reported GWAS; a different K rescales every OR by a common factor and changes no p value, no direction and no heterogeneity statistic. (iv) *Independence.* The two OA GWAS are not independent of each other (both draw on UK Biobank), so agreement across them strengthens robustness to phenotype definition but is not external replication.
 
-The table tests direction across OA definitions; its OR is descriptive and not overlap-corrected.
+The table tests direction across OA definitions; its OR is descriptive, overlap-prone and uncorrected.
 
 Values are the deposited MR estimates for all ten sites.
 """

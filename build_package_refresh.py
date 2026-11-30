@@ -30,6 +30,9 @@ STAGE = os.path.join(PROJ, "build", "pkg_stage")
 REFRESH = [
     ("submission_package/Manuscript.docx", "Manuscript.docx"),
     ("docs/08_投稿稿_OA_BMD_fracture.md", "01_Manuscript.md"),
+    # R34 P0-1: the archive must carry the exact analysed source version;
+    # Zenodo v2.8 stays a historical snapshot and is not re-deposited here.
+    ("Manuscript_Ready/SOURCE_VERSION.txt", "SOURCE_VERSION.txt"),
     ("docs/118_OSF预注册_OA_BMD_fracture.md", "Governance/OSF_preregistration_OA_BMD_fracture.md"),
     ("docs/Supplementary/Table_S9_mvmr_height.md", "Supplementary/Table_S9_mvmr_height.md"),
     ("docs/Supplementary/Table_S14_ancestry.md", "Supplementary/Table_S14_ancestry.md"),

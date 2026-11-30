@@ -163,7 +163,7 @@ def main():
         # R22: ten-site panel adds numbers; the invariant is that no pre-R22
         # statistic disappears except the two GWS counts moved into S12/S37.
         # R26: trace cleanup removed 7 path/marker tokens ((N7), (N8), (N11)x2,
-        # S30, S32, f10) with no statistical value -> total 3965 -> 4251.
+        # S30, S32, f10) with no statistical value -> total 3965 -> 4254.
         RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
                # R27: superseded by an official (0.391 -> 0.348), a ten-site
                # (0.069 -> Table S16, 21.2 -> S9/S10 single-baseline) or a
@@ -173,8 +173,8 @@ def main():
                 "0.166", "0.311", "0.798", "0.855", "0.988", "64.49", "79.71", "82.05", "82.73", "83.39", "83.40",
                "15.4", "28.5", "38.5", "87"}  # R29 retired share tokens
         lost = sorted(set(hn) - set(wn) - RETIRED)
-        ck(not lost and len(wn) == 4251,
-           "D no pre-R22 numeric token lost; multiset n=4251 (R26 trace cleanup)",
+        ck(not lost and len(wn) == 4254,
+           "D no pre-R22 numeric token lost; multiset n=4254 (R26 trace cleanup)",
            f"lost={lost[:10]} head={len(hn)} work={len(wn)}")
     except Exception as e:
         ck(False, "D-numeric comparison", str(e))

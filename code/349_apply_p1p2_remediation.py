@@ -109,7 +109,7 @@ R.append(("P2-5 L89 cross-site concordance",
 # P2-3 L99 — partial calibration in strengths (body)
 R.append(("P2-3 L99 partial calibration strength",
     "an internal BMD–fracture positive control calibrated against GEFOS (OR 1.40–1.42 vs 1.55)",
-    "an internal BMD–fracture positive control partly calibrated against GEFOS (OR 1.40–1.42 vs 1.55)"))
+    "an internal BMD–fracture control partly calibrated against GEFOS (OR 1.40–1.42 vs 1.55)"))
 
 # ---- net-negative compression offsets (body, reported digits preserved) ----
 R.append(("OFFSET L69 intercept power",

@@ -14,7 +14,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZIP = "Submission_Package_2026-10-17.zip"
-EXPECT_MD5 = "722001c4c5fc594d41eb62707612f573"
+EXPECT_MD5 = "c4f96091ac947756186cbbe682cc3649"
 MD = "docs/08_投稿稿_OA_BMD_fracture.md"
 MIR = "Manuscript_Ready/01_Manuscript.md"
 COVER = ["docs/cover_letter_OAC.md", "Manuscript_Ready/02_Cover_letter.md"]
@@ -55,13 +55,14 @@ names = set(z.namelist())
 
 print("[A] archive identity")
 ck(md5(raw(ZIP)) == EXPECT_MD5, "A1 zip md5 == R29 rebuild", md5(raw(ZIP)))
-ck(len(names) == 114, "A2 114 members (R32 Table S22 + four named source files)", len(names))
+ck(len(names) == 115, "A2 115 members (R32 closure + R34 SOURCE_VERSION.txt)", len(names))
 for req in ("Supplementary/Table_S22_pca_null.md",
             "Table_Source_Data/mvmr_ten_site_height.csv",
             "Table_Source_Data/mvmr_bmi_main.csv",
             "Table_Source_Data/instrument_strength_steiger.csv",
-            "Table_Source_Data/r27_pca_null.json"):
-    ck(req in names, "A3 R32 closure member " + req)
+            "Table_Source_Data/r27_pca_null.json",
+            "SOURCE_VERSION.txt"):
+    ck(req in names, "A3 closure member " + req)
 
 print("\n[B] byte equality against truth carriers")
 ck(z.read("01_Manuscript.md") == raw(MD), "B1 zip manuscript == truth source")
@@ -147,6 +148,56 @@ zip_text = "\n".join(z.read(n).decode("utf-8", "replace")
 for s in R32_BAD:
     ck(s not in zip_text, "C8 zip text free of R32 retired " + s[:42])
 
+print("\n[C2] R34 version pin and evidence-language layer")
+sv_bytes = z.read("SOURCE_VERSION.txt")
+sv = sv_bytes.decode("utf-8")
+ck(sv_bytes == raw("submission_package/SOURCE_VERSION.txt"),
+   "R34-1 zip SOURCE_VERSION == package copy")
+ck(sv_bytes == raw("Manuscript_Ready/SOURCE_VERSION.txt"),
+   "R34-2 zip SOURCE_VERSION == mirror copy")
+ck("Analysis version commit: 88190e9" in sv and "historical snapshot" in sv,
+   "R34-3 analysis version pinned, Zenodo v2.8 disclosed as historical")
+ck("Working-tree HEAD" not in sv, "R34-4 no pack-time HEAD claim that ages into error")
+for tok in ("88190e9", "historical snapshot", "SOURCE_VERSION.txt"):
+    ck(tok in zmd, "R34-5 manuscript carries " + tok)
+R34_GOOD = [
+    "no clean BMD-raising intervention has yet established slowed structural progression",
+    "overlap-prone OA definition",
+    "direction-concordant evidence",
+    "scale-matched CI bounds",
+    "no cross-ancestry replication",
+    "within-ancestry consistency, not replication",
+    "direction only, sex contrast",
+    "Only the point estimates in this table are descriptive",
+    "exploratory framework",
+    "Direction held at all ten sites",
+]
+for s in R34_GOOD:
+    ck(s in zmd, "R34-6 zip manuscript carries " + s[:50])
+for name, anchors in {
+        "Table_S33_review_remediation.md": ["p_floor"],
+        "Table_S27_hip_oa_replication.md": ["deviation from the registered point-estimate rule"],
+        "01_predictions_and_falsification.md": [
+            "Deviation from the registered point-estimate rule", "sign concordance only"],
+        "Table_S38_selfrep_mr.md": ["overlap-prone"]}.items():
+    t = z.read("Supplementary/" + name).decode("utf-8")
+    for s in anchors:
+        ck(s in t, "R34-7 zip " + name + " carries " + s[:42])
+R34_BAD = [
+    "no trial has shown that raising BMD slows structural progression",
+    "confirmed direction at all five sites",
+    "reproduced direction at all ten sites",
+    "pleiotropy-aware evidence links genetically higher BMD",
+    "falsifiable discriminator",
+    "pleiotropy-robust estimators",
+    "reached PP.H4\u22650.8 (median 0.005, 0/31)",
+    "both positive, sex contrast opposite by OA definition",
+    "are regenerated deterministically from the public source statistics",
+    "Working-tree HEAD at packaging",
+]
+for s in R34_BAD:
+    ck(s not in zip_text, "R34-8 zip text free of " + s[:46])
+
 print("\n[D] docx layer")
 d1 = docx_text(z.read("Manuscript.docx"))
 # The main-text docx is shipped alongside the archive, not inside it.
@@ -164,6 +215,12 @@ for tag, dt in (("Manuscript.docx", d1), ("Submission_MainText.docx", d2)):
        "D5 " + tag + " carries R32 cross-reference fix")
     ck("Design sensitivity" in dt and "Statistical power of the two-sample MR design" not in dt,
        "D6 " + tag + " carries R32 figure-name fix")
+    ck("direction-concordant evidence" in dt and
+       "no clean BMD-raising intervention has yet established slowed structural progression" in dt,
+       "D7 " + tag + " carries R34 evidence-level language")
+    ck("pleiotropy-aware evidence links" not in dt and
+       "confirmed direction at all five sites" not in dt,
+       "D8 " + tag + " free of R34 retired overclaims")
 
 print("\n[E] delivery docs")
 man = z.read("MANIFEST.txt").decode("utf-8")
@@ -184,6 +241,17 @@ ck(not retired_probe(all_carriers), "F1 all retired strings absent across reader
 for s in BAD:
     ck(retired_probe("probe :: " + s + " :: tail") == [s],
        "F2 detector live for " + s[:40])
+
+
+def r34_probe(t):
+    return [s for s in R34_BAD if s in t]
+
+
+ck(not r34_probe(all_carriers), "F3 R34 retired strings absent across reader-facing carriers",
+   r34_probe(all_carriers))
+for s in R34_BAD:
+    ck(r34_probe("probe :: " + s + " :: tail") == [s],
+       "F4 R34 detector live for " + s[:40])
 
 print("\n" + "=" * 62)
 print("RESULT: %d PASS / %d FAIL" % (PASS, FAIL))

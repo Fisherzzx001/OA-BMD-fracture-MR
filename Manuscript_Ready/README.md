@@ -8,6 +8,11 @@
 archived under the Zenodo concept DOI **<https://doi.org/10.5281/zenodo.23400860>**
 (preregistration protocol P1–P6 / F1–F10 is archived in the same deposit).
 The independent OSF preregistration is **<https://doi.org/10.17605/OSF.IO/CSMP7>**.
+The analysed source version is pinned to repository commit `88190e9`; the Zenodo
+v2.8 deposit is a historical snapshot of the archive state and is not the
+version analysed here. `SOURCE_VERSION.txt` records the pinned commit and
+per-file SHA256 values for the packaged source carriers. Later commits change
+wording, verification and packaging only, not any reported statistic.
 
 ## Contents
 
@@ -18,6 +23,7 @@ The independent OSF preregistration is **<https://doi.org/10.17605/OSF.IO/CSMP7>
 | `Figures/Main/` | Figure 1–5 and Graphical Abstract (7 files) |
 | `Figures/Supplementary/` | Supplementary Figures S1–S24 (32 files, PNG/PDF/TIF) |
 | `Supplementary/` | Independent supplementary tables S8–S17, S22, S25–S39; Table S10 (MVMR grid); Table S11 (SOS predictions and falsifying tests); STROBE-MR checklist. |
+| `SOURCE_VERSION.txt` | Pinned analysis commit and per-file SHA256 of the packaged source carriers. |
 
 ## Verification state at build time
 

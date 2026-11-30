@@ -149,7 +149,7 @@ MD_EDITS = [
      "P2-5 body attenuation sign"),
     # further word-neutral/saving compressions
     ("They constitute an interpretive framework, not the central hypothesis of this study.",
-     "They are an interpretive framework, not the central hypothesis.",
+     "They are an exploratory framework, not the central hypothesis.",
      "compression: SOS framework"),
     ("The pipeline detected colocalisation where expected: at WNT16, BMD versus fracture gave PP.H4=0.999–1.000.",
      "At WNT16, BMD versus fracture colocalised as expected (PP.H4=0.999–1.000).",

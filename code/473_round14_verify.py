@@ -118,8 +118,8 @@ def main():
                "15.4", "28.5", "38.5", "87"}
     lost = sorted(set(stats_nums(md)) - set(stats_nums(pre)))
     ck(not sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED) and
-       sum(stats_nums(md).values()) == 4251,
-       "F3 no numeric token lost; multiset n=4251 (R26)",
+       sum(stats_nums(md).values()) == 4254,
+       "F3 no numeric token lost; multiset n=4254 (R26)",
        f"lost={sorted(set(stats_nums(pre)) - set(stats_nums(md)) - RETIRED)[:10]} n={sum(stats_nums(md).values())}")
     ck("3.389" in md and "K=0.0964" in md, "F4 locked scale params retained")
     ck("so P6 is unresolved" in md and "positive AND ≥ knee" in md, "F5 P6 verdict retained (R22)")

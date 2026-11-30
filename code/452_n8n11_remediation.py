@@ -36,7 +36,7 @@ BODY = [
      "is direction-consistent in a fully European knee-OA GWAS (FinnGen, S35; not replication), so"),
     ("N8-L69-replication",
      "A EUR-only knee-OA MR (FinnGen) replicated the positive direction at all five sites (OR/SD 1.06–1.12; S35).",
-     "A EUR-only knee-OA MR (FinnGen) confirmed the direction at all five sites (OR/SD 1.06–1.12; S35, not independent replication)."),
+     "A EUR-only knee-OA MR (FinnGen) showed the direction at all five sites (OR/SD 1.06–1.12; S35, within-ancestry consistency, not replication)."),
     ("N9-L412-direction",
      "The conditional BMD coefficients are therefore direction-indicative, not magnitude-precise;",
      "The conditional BMD coefficients are therefore non-informative for direction;"),

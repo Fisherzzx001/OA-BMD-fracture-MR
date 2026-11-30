@@ -22,6 +22,10 @@ figure (24.3% × |r_g|). Literal
 1/F) carries a 1/F attenuation that the overlap × r_g shortcut omits, so all
 three entries are conservative ceilings and even 34–36% is a worst-case bound.
 
+## Part A2 — SE floor criterion for the MRlap difference test
+
+The observed-versus-corrected difference test uses the variance-ratio floor p_floor = 2[1 − Φ(|Δ| / |SE_c − SE_o|)], from Var(Δ)=SE_c²+SE_o²−2ρ·SE_c·SE_o with ρ≤1 (deposit `code/output/mrlap_p_floor_audit.json`). Three pairs fall below this floor (p_reported < p_floor) and are excluded, leaving 6/10 nominal rather than 9/10 raw. The floor is a mathematical bound on the reported p-value, not a power calculation.
+
 ## Part B — MRlap-corrected positive control vs GEFOS
 
 MRlap re-clumps to 48 (total-body) / 34 (femoral-neck) instruments on its own

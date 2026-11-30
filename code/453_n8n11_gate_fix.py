@@ -23,7 +23,7 @@ G310 = os.path.join(ROOT, "code", "310_assert_no_regression.py")
 
 # 1) 310 lock string
 L310_OLD = "A EUR-only knee-OA MR (FinnGen) replicated the positive direction at all five sites"
-L310_NEW = "A EUR-only knee-OA MR (FinnGen) confirmed the direction at all five sites"
+L310_NEW = "A EUR-only knee-OA MR (FinnGen) showed the direction at all five sites"
 
 # 2) one-word body trim (applies to md/mirror and docx)
 TRIM_OLD = "116 independent loci gave 93.0% (S36)."

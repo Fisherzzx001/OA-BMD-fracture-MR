@@ -49,7 +49,7 @@ op("B-abs-design",
 
 op("B-abs-mr",
    "MR ran in twelve phenotypes with clumped instruments (ten BMD sites, knee OA, any-fracture), using BMD→fracture as the positive control.",
-   "MR ran in 13 phenotypes (ten BMD sites, knee and hip OA, any-fracture), with BMD→fracture as positive control.")
+   "MR ran in 13 phenotypes (ten BMD sites, knee and hip OA, any-fracture), with BMD→fracture control; European-only instruments; no cross-ancestry replication.")
 
 op("C-abs-verb-ci",
    "Genetically higher BMD raised knee-OA risk directionally at all ten sites — OR 1.060–1.150 across sites (fixed-effect 95% CIs 1.025–1.188) — and protected against fracture (OR 1.40, 95% CI 1.34–1.46 per SD lower BMD; p=3.7×10⁻⁵¹).",
@@ -61,11 +61,11 @@ op("D-abs-i2",
 
 op("A-abs-mvmr",
    "Conditioning on height attenuated the OA effect by 9.5–33.2% (a stature proxy only); BMI conditioning left it positive and fixed-effect-significant at all five sites but random-effects-significant at three (−3.8% to +45.9%, one strengthened), so 67–91% of the joint effect is independent of height conditioning and not BMI-mediated in MVMR, though not resolved into bone mass versus other skeletal pathways.",
-   "Height conditioning shifted it by −15.8% to +25.3% (eight attenuated, two strengthened), leaving 6/10 nominal and 3/10 family-wise; BMI left 8/10 and 4/10, so no height-independent share is claimed. A second OA definition (self-reported) reproduced direction at all ten sites (9/10 at α=0.005, exploratory; median OR 1.14).")
+   "Height conditioning shifted it by −15.8% to +25.3% (eight attenuated, two strengthened), leaving 6/10 nominal and 3/10 family-wise; BMI left 8/10 and 4/10, so no height-independent share is claimed. A second, overlap-prone OA definition (self-reported) was direction-concordant at ten sites (9/10 at α=0.005, exploratory; median OR 1.14).")
 
 op("C-abs-power",
    "Reverse estimates were non-significant and underpowered (power 0.14–0.26).",
-   "Reverse estimates excluded only |β| above their CI bounds.")
+   "Reverse estimates excluded only |β| above scale-matched CI bounds.")
 
 op("C-abs-mrlap",
    "MRlap moved ten from the null (median 20.5%); two reverse pairs nominal on that wider set only; none reversed.",
@@ -73,11 +73,11 @@ op("C-abs-mrlap",
 
 op("A-abs-budget",
    "These estimates do not support changing prescribing practice; one placebo-controlled strontium trial reported structural benefit, though strontium's DXA artefact and cardiovascular restriction qualify it; a romosozumab trial raised BMD without slowing osteophyte progression; three years is not lifelong exposure.",
-   "These estimates do not support changing prescribing practice: no trial has shown that raising BMD slows structural progression.")
+   "These estimates do not support changing prescribing practice: no clean BMD-raising intervention has yet established slowed structural progression.")
 
 op("A-abs-conclusion",
    "One genetically indexed bone phenotype shows opposing bone and joint effects, 67–91% height-independent by estimate; BMI leaves it positive (collider-prone bound). The joint effect is modest per SD (OR 1.06–1.10 at the five prespecified sites, ±20% scale uncertainty) at a ubiquitous exposure.",
-   "One genetically indexed bone phenotype shows opposing bone and joint effects; height and BMI conditioning leave the joint estimate positive (collider-prone bounds). The joint effect is modest per SD (OR 1.06–1.15 at the ten prespecified sites, ±20% scale uncertainty; 1.08–1.19 under a bounded inflation of 27%) at a ubiquitous exposure.")
+   "One genetically indexed bone phenotype shows opposing bone and joint effects; height and BMI conditioning leave the joint estimate positive (collider-prone bounds). The joint effect is modest per SD (OR 1.06–1.15 at ten sites, ±20% scale uncertainty; 1.08–1.19 under bounded inflation of 27%) at a ubiquitous exposure.")
 
 # =================================================================== methods
 op("B-met-datasets",
@@ -110,7 +110,7 @@ op("A-met-budget",
 
 op("A-met-selfrep",
    "**Colocalisation.** Bayesian coloc.abf [22] tested",
-   "**Second OA definition.** The same instrument sets were run against self-reported OA (38,472 cases) with identical harmonisation and estimator, scaled by its own case fraction (K=0.083) and not overlap-corrected (Table S38).\n\n**Colocalisation.** Bayesian coloc.abf [22] tested")
+   "**Second OA definition.** The same instrument sets were run against self-reported OA (38,472 cases) with identical harmonisation and estimator, scaled by its own case fraction (K=0.083), overlap-prone, uncorrected (Table S38).\n\n**Colocalisation.** Bayesian coloc.abf [22] tested")
 
 # =================================================================== results
 op("T-res-ancestry",
@@ -123,7 +123,7 @@ op("B-res-pca",
 
 op("A-res-selfrep",
    "The positive control was comparably heterogeneous (I² 78–83%); its null Egger intercept (p=0.558) supports balanced pleiotropy, so I² inflates the SE rather than the point estimate.",
-   "The positive control was comparably heterogeneous (I² 78–83%); its null Egger intercept (p=0.558) supports balanced pleiotropy, so I² inflates the SE rather than the point estimate. Against self-reported OA the direction held at every site, 9/10 at exploratory α (median OR 1.14; I² 21–45%; Table S38).")
+   "The positive control was comparably heterogeneous (I² 78–83%); its null Egger intercept (p=0.558) supports balanced pleiotropy, so I² inflates the SE rather than the point estimate. An overlap-prone second OA definition held direction at every site, 9/10 at α=0.005, exploratory (median OR 1.14; I² 21–45%; Table S38).")
 
 op("A-res-mvmr",
    "How much of the BMD→OA effect is skeletal size? Height conditioning attenuated it 9.5–33.2% across two univariable baselines (13.5–33.2% vs primary Table 2; 9.5–21.2% vs MVMR-set; primary n_h=100/EUR; Tables S9/S10, Fig. S10), leaving 67–91% height-independent (point-estimate decomposition; intervals in S9; under random effects only total-body survives, p=0.036).",
@@ -156,7 +156,7 @@ op("D-res-fract-power",
 # ================================================================ discussion
 op("A-dis-counts",
    "pleiotropy-aware evidence links genetically higher BMD to higher knee-OA risk (7/10 nominal under random-effects IVW; 5/10 family-wise, extension-only) and lower fracture risk.",
-   "pleiotropy-aware evidence links genetically higher BMD to higher knee-OA risk (7/10 nominal and 5/10 family-wise under random-effects IVW; 6/10 and 3/10 after height, 8/10 and 4/10 after BMI; 10/10 in direction for self-reported OA) and lower fracture risk.")
+   "direction-concordant evidence links genetically higher BMD to higher knee-OA risk (7/10 nominal and 5/10 family-wise under random-effects IVW; 6/10 and 3/10 after height, 8/10 and 4/10 after BMI; 10/10 concordant in overlap-prone self-reported OA) and lower fracture risk.")
 
 op("B-dis-dims",
    "BMD and the two OA definitions occupy two distinct genetic dimensions (PC1 bone-mass/fracture axis versus PC2 OA axis; Fig. S22, exploratory, OA h² 0.035)",
@@ -180,7 +180,7 @@ op("T-lim-deferred",
 
 op("A-conclusion",
    "**Conclusion.** Genetically higher BMD tracks lower fracture and, on the pleiotropy-aware evidence, higher knee-OA risk (7/10 nominal under random-effects IVW; 5/10 family-wise, extension-only). The effect was observed consistently at all ten prespecified sites (areal BMD); 67–91% is height-independent by point estimate, not BMI-mediated (collider-prone sensitivity bound); F2 non-informative under weak conditional instruments (conditional F<10 in every estimable mode (below 4 in most); Table S28, Part B); and reverse causation and an OA→fracture pathway were not supported in MR (reverse estimates exclude only |β| above 0.090–0.105; the positive knee-OA × fracture r_g is genetic correlation, not causation). The joint-endpoint effect is modest in individual terms (OR 1.060–1.150 per SD higher BMD, fixed-effect 95% CIs 1.025–1.188, ±20% scale) but attaches to a ubiquitous, modifiable exposure;",
-   "**Conclusion.** Genetically higher BMD tracks lower fracture and, on the pleiotropy-aware evidence, higher knee-OA risk (7/10 nominal and 5/10 family-wise under random-effects IVW; 6/10 and 3/10 after height, 8/10 and 4/10 after BMI), a direction reproduced by the self-reported OA definition (10/10). The effect was observed consistently at all ten prespecified sites (areal BMD); 62–87% is height-independent by point estimate and not BMI-mediated (collider-prone bound); the F2 geometry arm is non-informative because its conditional instruments are weak — the cross-exposure F in Table S28 Part B is an instrument-correlation diagnostic, not a conditional F, and the Sanderson F beside it is below 10 in most modes; and reverse causation and an OA→fracture pathway were not supported in MR. The joint-endpoint effect is modest in individual terms (OR 1.060–1.150 per SD higher BMD, site-specific 95% CIs, ±20% scale; 1.076–1.194 under the bounded inflation) but attaches to a ubiquitous, modifiable exposure;")
+   "**Conclusion.** Genetically higher BMD tracks lower fracture and, on the direction-concordant evidence, higher knee-OA risk (7/10 nominal and 5/10 family-wise under random-effects IVW; 6/10 and 3/10 after height, 8/10 and 4/10 after BMI), a direction concordant in the overlap-prone self-reported definition (10/10). Direction held at all ten sites (areal BMD); 62–87% is height-independent by point estimate and not BMI-mediated (collider-prone bound); the F2 geometry arm is non-informative because its conditional instruments are weak — the cross-exposure F in Table S28 Part B is an instrument-correlation diagnostic, not a conditional F, and the Sanderson F beside it is below 10 in most modes; and reverse causation and an OA→fracture pathway were not supported in MR. The joint-endpoint effect is modest in individual terms (OR 1.060–1.150 per SD higher BMD, site-specific 95% CIs, ±20% scale; 1.076–1.194 under the bounded inflation) but attaches to a ubiquitous, modifiable exposure;")
 
 # ================================================== trims paid for above
 op("T-p11-assumptions",
@@ -235,7 +235,7 @@ op("T-p31-paradox",
 
 op("T-p31-sos",
    "A post-hoc interpretive hypothesis, the Systemic Osteogenic Set-point (SOS; Figs. S21, S23), repackages this descriptive pattern plus one falsifiable single-set-point discriminator (a hypothesis, not a demonstrated mechanism): one latent set-point, read through a shared set of inherited variants, must fix opposite signs at whole-bone and joint endpoints.",
-   "A post-hoc hypothesis, the Systemic Osteogenic Set-point (SOS; Figs. S21, S23), adds one falsifiable discriminator: a single latent set-point, read through shared inherited variants, must fix opposite signs at whole-bone and joint endpoints.")
+   "A post-hoc interpretive hypothesis, the Systemic Osteogenic Set-point (SOS; Figs. S21, S23), adds one exploratory discriminator: a single latent set-point, read through shared inherited variants, must fix opposite signs at whole-bone and joint endpoints.")
 
 op("T-p31-rho",
    "yet unable to separate a weak set-point from two near-independent modules — the point estimate is negative (set-point direction) but the interval spans zero, so it indicates uncertainty, not refutation.",

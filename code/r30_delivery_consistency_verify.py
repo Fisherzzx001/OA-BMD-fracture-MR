@@ -205,10 +205,11 @@ for rel in ("code/465_p0p1p2_verify.py", "code/467_y1y4_verify.py",
     ck("from r30_canon import canon_r30" in rd(rel), rel + " imports r30 canon")
     ck("from r31_canon import canon_r31" in rd(rel), rel + " imports r31 canon")
     ck("from r32_canon import canon_r32" in rd(rel), rel + " imports r32 canon")
-ck("canon_r32(canon_r31(canon_r30(canon_r29(canon_r28(canon_r27(canon_pre))))))" in
-   rd("code/469_z1z2_invariant_verify.py"), "469 r32 canon applied outermost")
-ck("canon_r32(canon_r31(canon_r30(" in rd("code/465_p0p1p2_verify.py"), "465 r32 canon applied")
-ck("canon_r32(canon_r31(canon_r30(" in rd("code/467_y1y4_verify.py"), "467 r32 canon applied")
+    ck("from r34_canon import canon_r34" in rd(rel), rel + " imports r34 canon")
+ck("canon_r34(canon_r32(canon_r31(canon_r30(canon_r29(canon_r28(canon_r27(canon_pre)))))))" in
+   rd("code/469_z1z2_invariant_verify.py"), "469 r34 canon applied outermost")
+ck("canon_r34(canon_r32(" in rd("code/465_p0p1p2_verify.py"), "465 r34 canon applied")
+ck("canon_r34(canon_r32(" in rd("code/467_y1y4_verify.py"), "467 r34 canon applied")
 # R31 positive anchors: the delivered captions must match the redrawn figures.
 for rel, t in texts:
     if rel.endswith("08_投稿稿_OA_BMD_fracture.md"):

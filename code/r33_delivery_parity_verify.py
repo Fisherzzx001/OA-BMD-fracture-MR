@@ -26,8 +26,8 @@ COVER = ["docs/cover_letter_OAC.md", "Manuscript_Ready/02_Cover_letter.md"]
 ZIP = "Submission_Package_2026-10-17.zip"
 DOCX = ["submission_package/Manuscript.docx",
         "submission_package/Submission_MainText.docx"]
-EXPECT_ZIP_MD5 = "722001c4c5fc594d41eb62707612f573"
-EXPECT_MEMBERS = 114
+EXPECT_ZIP_MD5 = "c4f96091ac947756186cbbe682cc3649"
+EXPECT_MEMBERS = 115
 
 PASS = FAIL = 0
 
@@ -265,10 +265,53 @@ for ln in sha_lines:
         bad_hash.append(rel)
 ck(not bad_hash, "F6 every MANIFEST SHA256 matches the zip member", bad_hash[:4])
 
+print("\n[F2] R34 version pin and evidence-language parity")
+sv_bytes = zmap["SOURCE_VERSION.txt"]
+sv = sv_bytes.decode("utf-8")
+ck(sv_bytes == raw("submission_package/SOURCE_VERSION.txt") ==
+   raw("Manuscript_Ready/SOURCE_VERSION.txt"),
+   "F2-1 SOURCE_VERSION byte-identical in package, mirror and zip")
+ck("Analysis version commit: 88190e9" in sv and "historical snapshot" in sv,
+   "F2-2 analysis commit pinned, Zenodo v2.8 declared historical")
+ck("Working-tree HEAD" not in sv, "F2-3 no pack-time HEAD claim")
+R34_POS = [
+    "no clean BMD-raising intervention has yet established slowed structural progression",
+    "overlap-prone", "direction-concordant", "scale-matched CI bounds",
+    "no cross-ancestry replication", "within-ancestry consistency, not replication",
+    "direction only, sex contrast", "Only the point estimates in this table are descriptive",
+    "Direction held at all ten sites",
+]
+for s in R34_POS:
+    ck(s in body and s in mirror_body,
+       "F2-4 truth/mirror carry " + s[:46])
+for p in DOCX:
+    dt = docx_text(raw(p))
+    ck("direction-concordant evidence" in dt and "overlap-prone" in dt,
+       "F2-5 " + os.path.basename(p) + " carries R34 downgraded language")
+R34_BAD = [
+    "no trial has shown that raising BMD slows structural progression",
+    "confirmed direction at all five sites", "reproduced direction at all ten sites",
+    "pleiotropy-aware evidence links genetically higher BMD",
+    "falsifiable discriminator", "pleiotropy-robust estimators",
+    "reached PP.H4\u22650.8 (median 0.005, 0/31)",
+    "both positive, sex contrast opposite by OA definition",
+    "Working-tree HEAD at packaging",
+]
+for s in R34_BAD:
+    hits = [t[:40] for t in reader_texts if s in t]
+    ck(not hits, "F2-6 reader-facing carriers free of " + s[:44], hits[:2])
+ck("sign concordance only" in rd("docs/Supplementary/01_predictions_and_falsification.md")
+   and "sign concordance only" in
+   rd("Manuscript_Ready/Supplementary/01_predictions_and_falsification.md"),
+   "F2-7 S11 destructive pleiotropy claim downgraded in both copies")
+
 print("\n[G] negative self-tests — detectors still fire")
 for s in BAD:
     ck(any(s in ("probe :: " + s + " :: tail") for _ in [0]),
        "G1 retired-string detector live for " + s[:40])
+for s in R34_BAD:
+    ck(s in ("probe :: " + s + " :: tail"),
+       "G4 R34 retired-string detector live for " + s[:40])
 mutated = list(s9)
 mutated[1] = ("BMD mutant",) + mutated[1][1:]
 ck(mutated != s9 and table_rows("\n".join("| " + " | ".join(r) + " |" for r in mutated)) != s9,
