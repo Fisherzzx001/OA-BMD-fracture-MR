@@ -694,8 +694,21 @@ def fig8():
     axb.set_yticklabels(pw.pair.values, fontsize=6.4)
     axb.axvline(1.96, color=C["grey"], lw=1.0, ls=(0, (5, 2.5)))
     axb.axvline(2.80, color=C["orange"], lw=1.1, ls=(0, (1.5, 2)))
-    axb.text(1.99, -0.2, "95% CI", fontsize=6.2, color=C["grey"])
-    axb.text(2.90, -0.2, "MDE", fontsize=6.2, color=C["orange"])
+    # R31: at y=-0.2 the two 6.2-pt labels sat inside the bottom bar and their
+    # glyph boxes overlapped ("95%MDE").  Anchor them above the bar area and
+    # point them away from each other.
+    axb.set_ylim(-0.65, len(pw) + 0.55)
+    # R31: inline labels at the two thresholds collided ("95%MDE" in the first
+    # rendition, then one crossed the y spine).  A frameless two-entry key in
+    # the empty upper-right corner names both lines without collisions.
+    from matplotlib.lines import Line2D
+    axb.legend(handles=[
+        Line2D([0], [0], color=C["grey"], lw=1.0, ls=(0, (5, 2.5)),
+               label="95% CI  (|z| = 1.96)"),
+        Line2D([0], [0], color=C["orange"], lw=1.1, ls=(0, (1.5, 2)),
+               label="MDE  (|z| = 2.80)"),
+    ], loc="upper right", frameon=False, fontsize=5.8, handlelength=1.7,
+        borderaxespad=0.2, labelspacing=0.30)
     axb.set_xlim(0, 17)
     axb.set_xlabel("Observed |β| / SE (standardised)", fontsize=8)
     axb.set_title("Observed |z| vs design thresholds", fontsize=8.5, pad=6)

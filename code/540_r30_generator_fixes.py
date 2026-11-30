@@ -124,7 +124,7 @@ op("code/521_ten_site_mvmr.py",
 # ---------------------------------------------------------------- main text sources
 op("code/525_r27_maintext.py",
    "9/10 meeting family-wise significance (median OR 1.14; I² 21–45%; Table S38).",
-   "9/10 at exploratory α (median OR 1.14; I² 21–45%; Table S38).")
+   "9/10 at α=0.005, exploratory (median OR 1.14; I² 21–45%; Table S38).")
 
 op("code/525_r27_maintext.py",
    "That gap is neither sampling error nor a difference of sub-phenotype:",

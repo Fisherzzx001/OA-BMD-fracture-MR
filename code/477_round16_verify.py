@@ -114,7 +114,7 @@ def main():
     ck(md == mir, "A1 md==mirror byte-identical")
     ck(aw == 324, "A2 abstract 324", aw)
     ck(bw == 4000, "A3 body 4000 (R26)", bw)
-    ck(sum(nums.values()) == 4201, "A4 numeric multiset n=4201 (R26 trace cleanup)", sum(nums.values()))
+    ck(sum(nums.values()) == 4202, "A4 numeric multiset n=4202 (R26 trace cleanup)", sum(nums.values()))
     ck("OR 3.00, 95% CI 1.96–4.58" in md, "A5 149b locked OR string")
     ck("carries an OA OR of 3.00" not in md, "A6 old OA-OR mislabel gone")
     ck("so P6 is unresolved" in md, "A7 P6 verdict kept (R22)")

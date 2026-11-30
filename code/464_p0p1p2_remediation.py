@@ -93,7 +93,7 @@ BODY = [
      "Middle panel: five BMD exposures against knee OA (all positive MR-directed effects; causal interpretation is limited by horizontal pleiotropy)."),
     ("P1-2 fig3-noncausal",
      "dashed grey arrows denote non-causal relationships.",
-     "dashed grey arrows denote null or underpowered relationships, not established absence of an effect."),
+     "dashed grey arrows denote null or uninformative relationships, not established absence of an effect."),
 ]
 
 # ---------------------------------------------------------------------------

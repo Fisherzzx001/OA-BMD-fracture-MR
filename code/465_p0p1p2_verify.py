@@ -27,6 +27,7 @@ from r27_canon import canon_r27
 from r28_canon import canon_r28
 from r29_canon import canon_r29
 from r30_canon import canon_r30
+from r31_canon import canon_r31
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 REGISTER = os.path.join(ROOT, "docs", "118_OSF预注册_OA_BMD_fracture.md")
@@ -149,8 +150,8 @@ def main():
     print("\n[D. P1-2 figure-legend causal downgrade]")
     ck("causal interpretation limited by horizontal pleiotropy" in src,
        "D1 fig2 positive-causal -> MR-directed + caveat")
-    ck("dashed grey arrows denote null or underpowered relationships, not established absence of an effect" in src,
-       "D2 fig3 non-causal -> null/underpowered")
+    ck("dashed grey arrows denote null or uninformative relationships, not established absence of an effect" in src,
+       "D2 fig3 non-causal -> null/uninformative")
     for i, d in enumerate(dtexts):
         ck("all positively causal" not in d and "non-causal relationships" not in d,
            f"D-docx{i+1} causal over-claims gone")
@@ -235,8 +236,8 @@ def main():
                "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27, itemised in docs/170
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "I-no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 4201,
-       "I-numeric multiset n=4201 (R27: 24-row S14 + ten-site MVMR tables)",
+    ck(sum(stats_nums(src).values()) == 4202,
+       "I-numeric multiset n=4202 (R27: 24-row S14 + ten-site MVMR tables)",
        sum(stats_nums(src).values()))
 
     print("\n[J. word-count zones untouched vs HEAD]")
@@ -248,7 +249,7 @@ def main():
         leg = t.find("## Figure legends")
         body = "\n".join(l for l in t[ae:leg].splitlines() if not l.strip().startswith("|"))
         return t[t.find("**Objective.**"):ae], body
-    pa, pb = zones(canon_r30(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r29(canon_r28(canon_r27(pre))))))))))))))
+    pa, pb = zones(canon_r31(canon_r30(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r29(canon_r28(canon_r27(pre)))))))))))))))
     ca, cb = zones(src)
     ck(ca == pa, "J-abstract region byte-identical to HEAD (+R19..R21 canon)")
     ck(cb == pb, "J-body region byte-identical to HEAD (+R19..R21 canon)")

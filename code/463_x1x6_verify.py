@@ -246,7 +246,7 @@ def main():
                "15.4", "28.5", "38.5", "87"}
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "H no pre-existing numeric token lost", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 4201, "H numeric multiset n=4201 (R26 trace cleanup)",
+    ck(sum(stats_nums(src).values()) == 4202, "H numeric multiset n=4202 (R26 trace cleanup)",
        sum(stats_nums(src).values()))
 
     print("\n[I] figure script + regenerated figure")

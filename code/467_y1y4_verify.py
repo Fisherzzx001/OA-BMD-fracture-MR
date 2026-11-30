@@ -27,6 +27,7 @@ from r27_canon import canon_r27
 from r28_canon import canon_r28
 from r29_canon import canon_r29
 from r30_canon import canon_r30
+from r31_canon import canon_r31
 SRC = os.path.join(ROOT, "docs", "08_投稿稿_OA_BMD_fracture.md")
 MIRROR = os.path.join(ROOT, "Manuscript_Ready", "01_Manuscript.md")
 DOCX = [os.path.join(ROOT, "submission_package", "Manuscript.docx"),
@@ -179,9 +180,9 @@ def main():
                "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2"}  # R27, itemised in docs/170
     lost = sorted(set(stats_nums(pre)) - set(stats_nums(src)) - RETIRED)
     ck(not lost, "G no pre-existing numeric token lost vs HEAD", f"lost={lost[:12]}")
-    ck(sum(stats_nums(src).values()) == 4201, "G numeric multiset n=4201 (R27: 24-row S14 + ten-site MVMR tables)",
+    ck(sum(stats_nums(src).values()) == 4202, "G numeric multiset n=4202 (R27: 24-row S14 + ten-site MVMR tables)",
        sum(stats_nums(src).values()))
-    pa, pb = body_zones(canon_r30(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r29(canon_r28(canon_r27(pre)))))))))))))); ca, cb = body_zones(src)
+    pa, pb = body_zones(canon_r31(canon_r30(canon_r26(canon_r25(canon_r24(canon_r24(canon_r23(canon_r22(canon_r21(canon_r20(canon_r19(canon_r29(canon_r28(canon_r27(pre))))))))))))))); ca, cb = body_zones(src)
     ck(pa == ca, "G abstract zone byte-identical (+R19..R21 canon)")
     ck(pb == cb, "G body count zone byte-identical (+R19..R21 canon)")
     for s in LOCK:

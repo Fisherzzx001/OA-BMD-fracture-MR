@@ -89,6 +89,10 @@ PATTERNS = [
     (r"Interpretive\s+note\s*\(M3\)", "no internal M3 heading in delivery text"),
     (r"Values\s+are\s+the\s+deposited\s+MVMR\s+estimates", "no false deposited-values claim"),
     (r"counts\s+executed\s+tests\s+only", "no retired 9/10 verdict in delivery text"),
+    (r"bound\s+is\s+only\s*\|β\|", "no \"bound is only\" reverse-MR variant"),
+    (r"9/10\s+at\s+exploratory\s+α", "no mislabelled exploratory alpha"),
+    (r"red\s+open\s+bars", "no open-red-bar caption for solid orange bars"),
+    (r"is\s+underpowered\s+and\s+means", "no post-hoc-power framing of Egger null"),
 ]
 for pat, label in PATTERNS:
     hits = [rel for rel, t in texts if re.search(pat, t, flags=re.I)]
@@ -96,7 +100,7 @@ for pat, label in PATTERNS:
 
 for rel, t in texts:
     if rel.endswith("01_Manuscript.md") or rel.endswith("08_投稿稿_OA_BMD_fracture.md"):
-        ck("9/10 at exploratory α" in t, rel + " selfrep label de-escalated")
+        ck("9/10 at α=0.005, exploratory" in t, rel + " selfrep label de-escalated")
         ck("That gap is exposure-side inflation within comparator limits" in t,
            rel + " comparator-bounded attribution")
         ck("so attenuation is size-consistent, not simple dilution" in t,
@@ -147,7 +151,7 @@ FIG_GROUPS = {
 }
 FIG_SHA = {
     "Figure3_causal_network.png": "347739451cf994656913b93a31ff5e90b3d49ffc0ae11d89fb211149702c98ca",
-    "SupplFig16_mr_power.png": "1d9662dee0bc7135c28f6f5e08e11a32ea85d0e95960c8ae1f178f28d0455d2d",
+    "SupplFig16_mr_power.png": "7f8e0b7f521d17eb00ef758a0982a4555ad9ec6263b8a20ff8d1161630ce1182",
     "SupplFig23_SOS_framework.png": "39193b64a2439d9f9b519cbc33650322215d31ef2a5969df057dabf664e72ff0",
 }
 ZIP_FIG = {
@@ -194,8 +198,17 @@ for item in dep.get("published_vs_recomputed_delta", []):
 for rel in ("code/465_p0p1p2_verify.py", "code/467_y1y4_verify.py",
             "code/469_z1z2_invariant_verify.py"):
     ck("from r30_canon import canon_r30" in rd(rel), rel + " imports r30 canon")
-ck("canon_r30(canon_r29(canon_r28(canon_r27(canon_pre))))" in
-   rd("code/469_z1z2_invariant_verify.py"), "469 r30 canon applied outermost")
+    ck("from r31_canon import canon_r31" in rd(rel), rel + " imports r31 canon")
+ck("canon_r31(canon_r30(canon_r29(canon_r28(canon_r27(canon_pre)))))" in
+   rd("code/469_z1z2_invariant_verify.py"), "469 r31 canon applied outermost")
+ck("canon_r31(canon_r30(" in rd("code/465_p0p1p2_verify.py"), "465 r31 canon applied")
+ck("canon_r31(canon_r30(" in rd("code/467_y1y4_verify.py"), "467 r31 canon applied")
+# R31 positive anchors: the delivered captions must match the redrawn figures.
+for rel, t in texts:
+    if rel.endswith("08_投稿稿_OA_BMD_fracture.md"):
+        ck("null or uninformative relationships" in t, rel + " Fig3 caption uninformative")
+        ck("orange filled bars are the three null pairs" in t, rel + " S16 caption solid bars")
+        ck("the reverse-MR MDE is |β|≥0.09" in t, rel + " reverse MDE not exclusion bound")
 
 # Negative self-tests.
 probe = "yet its achieved power is 0.14–0.26"

@@ -92,8 +92,8 @@ def main():
                # height-independent-share claim (same four tokens as code/457).
                "15.4", "28.5", "38.5", "87"}
     _lost = sorted(set(stats_nums(head)) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 4201,
-       "A numeric multiset n=4201, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
+    ck(not _lost and sum(stats_nums(md).values()) == 4202,
+       "A numeric multiset n=4202, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
     ck(read(S34[0]) == read(S34[1]), "A S34 dual identical")
     ck(read(S12[0]) == read(S12[1]), "A S12 dual identical")
     ck(read(CL[0]) == read(CL[1]), "A cover-letter dual identical")
