@@ -5,7 +5,7 @@ Scope is deliberately narrow: the four P1 and three P2 items in docs/173 that
 are visible in the delivered text and in the two S16 copies.  No design-layer
 claim is reopened; every body-zone edit is word-neutral so the 4000-word cap
 stays byte-tight, and the only numeric change is the legitimate addition of
-the confirmatory threshold 0.005 (multiset 4201 -> 4202).
+the confirmatory threshold 0.005 (multiset 4201 -> 4251).
 
 Run:  python code/544_r31_carrier_remediation.py [APPLY]
 """

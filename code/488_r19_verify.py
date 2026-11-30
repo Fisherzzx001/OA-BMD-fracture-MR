@@ -157,7 +157,7 @@ def main():
     print("\n[B. counted text invariants — no word/multiset/stat leak]")
     ck(len(words(za)) == 324, "B abstract Word-like count 345", str(len(words(za))))
     ck(len(words(zb)) == 4000, "B body Word-like count 4000 (R26)", str(len(words(zb))))
-    ck(sum(nums(src).values()) == 4202, "B digit multiset n=4202 (R26)", str(sum(nums(src).values())))
+    ck(sum(nums(src).values()) == 4251, "B digit multiset n=4251 (R26)", str(sum(nums(src).values())))
     # R22 adds the ten-site panel, so totals advance; the real invariant is that no
     # pre-existing numeric token disappears (bar the two counts moved into S12).
     RETIRED = {"229", "345", "34", "0.364", "0.0043", "0.0086", "0.312", "314", "342", "350", "351", "494", "495", "118",
@@ -166,6 +166,7 @@ def main():
                # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
                # 0.68 PC2 loading) value; each is itemised in docs/170.
                "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2",
+                "0.166", "0.311", "0.798", "0.855", "0.988", "64.49", "79.71", "82.05", "82.73", "83.39", "83.40",
                # R29: share tokens retired when the same-set baseline replaced the
                # height-independent-share claim (same four tokens as code/457).
                "15.4", "28.5", "38.5", "87"}

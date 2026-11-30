@@ -2,32 +2,32 @@
 
 The BMD exposure instruments are European-only, whereas the knee-OA outcome is 87.31% European (multi-ancestry meta-analysis); LDSC uses a European-only reference, so cross-population LD differences between the BMD instruments and the multi-ancestry knee-OA outcome can bias r_g and the MR estimates. This ancestry mismatch is a primary limitation (§4). The OA_knee percentages are taken from the GWAS Catalog entry and the originating Nature report of the multi-ancestry meta-analysis.
 
-| GWAS (phenotype) | Source | N (effective) | Ancestry composition | LDSC reference |
-| --- | --- | --- | --- | --- |
-| BMD total body | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD femoral neck | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD femoral total | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD lumbar spine | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD spine (total) | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD arms | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD legs | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD pelvis | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD rib | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| BMD trunk | Qian et al. 2025 [16] | 31,873 | 100% European (UK Biobank) | 1000G Phase 3 EUR |
-| Knee OA, radiographic (GCST90566800) | GO Consortium 2025 [14] | ≈1,208,397 | Multi-ancestry: EUR 87.31%, EAS 7.09%, AFR 3.08%, SAS 1.09%, HIS 0.91%, ADM 0.53% | 1000G Phase 3 EUR |
-| Self-reported OA (`ukb-b-14486`) | IEU OpenGWAS [15] | 462,933 | European (UK Biobank) | 1000G Phase 3 EUR |
-| Any fracture | GEFOS 2018 [17] | 264,973 | European | 1000G Phase 3 EUR |
-| Hip OA (GCST90566798) | Hatzikotoulas 2025 [14] | 95,395 cases / 1,011,691 controls (EUR) | Mixed-ancestry: EUR plus EAS, AFR, SAS, HIS, admixed | 1000G Phase 3 EUR |
-| Hip-shape mode HSM1 (GCST90482704) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM2 (GCST90482705) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM3 (GCST90482706) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM4 (GCST90482707) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM5 (GCST90482708) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM6 (GCST90482709) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM7 (GCST90482710) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM8 (GCST90482711) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM9 (GCST90482712) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
-| Hip-shape mode HSM10 (GCST90482713) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | European + East Asian | 1000G Phase 3 EUR |
+| GWAS (phenotype) | Source | N (effective) | UK Biobank participants | Ancestry composition | LDSC reference |
+| --- | --- | --- | --- | --- | --- |
+| BMD total body | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD femoral neck | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD femoral total | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD lumbar spine | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD spine (total) | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD arms | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD legs | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD pelvis | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD rib | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| BMD trunk | Qian et al. 2025 [16] | 31,873 | 31,873 (100%) | 100% European (UK Biobank) | 1000G Phase 3 EUR |
+| Knee OA, radiographic (GCST90566800) | GO Consortium 2025 [14] | ≈1,208,397 | includes UKB* | Multi-ancestry: EUR 87.31%, EAS 7.09%, AFR 3.08%, SAS 1.09%, HIS 0.91%, ADM 0.53% | 1000G Phase 3 EUR |
+| Self-reported OA (`ukb-b-14486`) | IEU OpenGWAS [15] | 462,933 | 462,933 (100%) | European (UK Biobank) | 1000G Phase 3 EUR |
+| Any fracture | GEFOS 2018 [17] | 264,973 | 22,330 (1,832 cases + 20,498 controls) | European | 1000G Phase 3 EUR |
+| Hip OA (GCST90566798) | Hatzikotoulas 2025 [14] | 95,395 cases / 1,011,691 controls (EUR) | not separately reported | Mixed-ancestry: EUR plus EAS, AFR, SAS, HIS, admixed | 1000G Phase 3 EUR |
+| Hip-shape mode HSM1 (GCST90482704) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM2 (GCST90482705) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM3 (GCST90482706) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM4 (GCST90482707) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM5 (GCST90482708) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM6 (GCST90482709) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM7 (GCST90482710) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM8 (GCST90482711) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM9 (GCST90482712) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
+| Hip-shape mode HSM10 (GCST90482713) | Faber et al. 2025 [28] | 43,485 (38,175 EUR + 5,310 EAS) | not reported | European + East Asian | 1000G Phase 3 EUR |
 
 The ten hip-shape modes are deposited as GCST90482704–GCST90482713; the mode index follows deposit order. The eleven test-only sets each enter one registered test (§4) and are not part of the 78-pair LDSC matrix or the family-2 MR panel.
 

@@ -18,7 +18,7 @@ import io as _io
 _INL = _io.open("docs/08_投稿稿_OA_BMD_fracture.md", encoding="utf-8").read()
 _P_COLS = [c.strip(" *") for c in
            "| p (fixed) | p (random) |".strip("|").split("|")]
-assert "**p (fixed)**" in _INL and "**p (random)**" in _INL, \
+assert "| p (fixed) | p (random) |" in _INL, \
     "P1-1 inline S9 lacks fixed/random p columns"
 for _fn in ("docs/Supplementary/Table_S9_mvmr_height.md",
             "Manuscript_Ready/Supplementary/Table_S9_mvmr_height.md"):

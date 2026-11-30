@@ -93,6 +93,11 @@ PATTERNS = [
     (r"9/10\s+at\s+exploratory\s+α", "no mislabelled exploratory alpha"),
     (r"red\s+open\s+bars", "no open-red-bar caption for solid orange bars"),
     (r"is\s+underpowered\s+and\s+means", "no post-hoc-power framing of Egger null"),
+    (r"Statistical\s+power\s+of\s+the\s+two-sample\s+MR\s+design", "no retired Figure S16 name"),
+    (r"0\.09\s+is\s+MDE", "no dangling 0.09 legend aside"),
+    (r"Tables\s+3/S13", "no Table 3 cross-reference for per-SNP F"),
+    (r"Two\s+attenuation\s+conventions\s+are\s+shown", "no dual-convention S9 residue"),
+    (r"either\s+attenuation\s+column", "no either-column S9 residue"),
 ]
 for pat, label in PATTERNS:
     hits = [rel for rel, t in texts if re.search(pat, t, flags=re.I)]
@@ -199,10 +204,11 @@ for rel in ("code/465_p0p1p2_verify.py", "code/467_y1y4_verify.py",
             "code/469_z1z2_invariant_verify.py"):
     ck("from r30_canon import canon_r30" in rd(rel), rel + " imports r30 canon")
     ck("from r31_canon import canon_r31" in rd(rel), rel + " imports r31 canon")
-ck("canon_r31(canon_r30(canon_r29(canon_r28(canon_r27(canon_pre)))))" in
-   rd("code/469_z1z2_invariant_verify.py"), "469 r31 canon applied outermost")
-ck("canon_r31(canon_r30(" in rd("code/465_p0p1p2_verify.py"), "465 r31 canon applied")
-ck("canon_r31(canon_r30(" in rd("code/467_y1y4_verify.py"), "467 r31 canon applied")
+    ck("from r32_canon import canon_r32" in rd(rel), rel + " imports r32 canon")
+ck("canon_r32(canon_r31(canon_r30(canon_r29(canon_r28(canon_r27(canon_pre))))))" in
+   rd("code/469_z1z2_invariant_verify.py"), "469 r32 canon applied outermost")
+ck("canon_r32(canon_r31(canon_r30(" in rd("code/465_p0p1p2_verify.py"), "465 r32 canon applied")
+ck("canon_r32(canon_r31(canon_r30(" in rd("code/467_y1y4_verify.py"), "467 r32 canon applied")
 # R31 positive anchors: the delivered captions must match the redrawn figures.
 for rel, t in texts:
     if rel.endswith("08_投稿稿_OA_BMD_fracture.md"):

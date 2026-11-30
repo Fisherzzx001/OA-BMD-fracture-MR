@@ -39,6 +39,10 @@ TABLE_CSVS = [
     "mvmr_height_main.csv", "mvmr_unify_baselines.csv",
     "coloc_screen_all_loci.csv", "plink_benchmark_summary.csv",
     "rg_blocks_summary.csv", "coloc_power.csv",
+    # R32 delivery-parity closure: files explicitly named by S9/S16/S17 and
+    # the Table S22 permutation-null evidence must travel with the archive.
+    "mvmr_ten_site_height.csv", "mvmr_bmi_main.csv",
+    "instrument_strength_steiger.csv", "r27_pca_null.json",
 ]
 
 # Governance / provenance docs (independent OSF preregistration + K-a verification)
@@ -117,7 +121,7 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
         f"Per-SNP harmonised instrument tables delivered: {h}.\n"
         f"--- SHA256 (first 12) ---\n" + "\n".join(manifest_lines) + "\n"
         f"--- counts ---\n"
-        f"Table source CSVs included: {m}\n"
+        f"Table source files included: {m}\n"
         f"Harmonised per-SNP CSVs included: {h}\n"
         f"Total zip entries: {n+m+h+1}\n"
     )

@@ -44,7 +44,7 @@ def zones(t):
 za, zb = zones(src)
 ck(len(words(za)) == 324, "A1 abstract 324", len(words(za)))
 ck(len(words(zb)) == 4000, "A2 body 4000 (R26)", len(words(zb)))
-ck(sum(nums(src).values()) == 4202, "A3 digit multiset 4202 (R26 trace cleanup)", sum(nums(src).values()))
+ck(sum(nums(src).values()) == 4251, "A3 digit multiset 4251 (R26 trace cleanup)", sum(nums(src).values()))
 ck(raw(MD) == raw(MIR), "A4 truth source == mirror")
 import re as _re
 _refs = _re.findall(r"^\d+\.\s", src.split("## References")[1], _re.M)

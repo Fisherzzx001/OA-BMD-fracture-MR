@@ -132,7 +132,7 @@ op("code/525_r27_maintext.py",
 
 op("code/525_r27_maintext.py",
    "red open circles the three null pairs (excluding only |β|≥0.09)",
-   "red open circles the three null pairs (0.09 is MDE, not the exclusion bound)")
+   "orange filled bars are the three null pairs (the MDE is a design-sensitivity quantity, not an exclusion bound)")
 
 op("code/525_r27_maintext.py",
    "Among the first direct MR tests of OA→any-fracture, it excludes large but not moderate effects.",

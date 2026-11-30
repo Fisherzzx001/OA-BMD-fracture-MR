@@ -75,9 +75,9 @@ def block_inline():
 
 def block_file():
     head = ("# Supplementary Table S14. Population-ancestry composition of the 24 GWAS\n\n"
-            "| GWAS (phenotype) | Source | N (effective) | Ancestry composition | LDSC reference |\n"
-            "| --- | --- | --- | --- | --- |\n")
-    body = "".join("| %s | %s | %s | %s | 1000G Phase 3 EUR |\n" % (a, b, c, e)
+            "| GWAS (phenotype) | Source | N (effective) | UK Biobank participants | Ancestry composition | LDSC reference |\n"
+            "| --- | --- | --- | --- | --- | --- |\n")
+    body = "".join("| %s | %s | %s | %s | %s | 1000G Phase 3 EUR |\n" % (a, b, c, d, e)
                    for a, b, c, d, e in rows())
     return head + "\n" + body + "\n" + CAPTION + "\n"
 

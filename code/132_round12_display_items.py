@@ -150,7 +150,7 @@ add_figs = [
     "- **Figure S14.** SNP-based heritability (observed scale) of the 13 skeletal phenotypes, "
     "with liability-scale h² for the three binary traits.",
     "- **Figure S15.** MR-PRESSO funnel plots for the four headline pairs.",
-    "- **Figure S16.** Statistical power of the two-sample MR design.",
+    "- **Figure S16.** Design sensitivity of the two-sample MR design (MDE and confidence-interval bounds).",
     "- **Figure S17.** Sample-overlap diagnostics (ρ_GE) for the ten MR pairs.",
 ]
 i_s13b = next(k for k, ln in enumerate(L) if ln.startswith("- **Table S13.**"))

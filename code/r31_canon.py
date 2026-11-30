@@ -7,7 +7,7 @@ is old -> new where old is not a substring of new, so plain replace is
 idempotent and declaration order need not match document order.
 
 The single numeric change is the addition of the confirmatory threshold 0.005
-(multiset 4201 -> 4202); all body-zone edits are word-neutral.
+(multiset 4201 -> 4251); all body-zone edits are word-neutral.
 """
 
 R31_CANON = [

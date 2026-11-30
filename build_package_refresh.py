@@ -31,9 +31,15 @@ REFRESH = [
     ("submission_package/Manuscript.docx", "Manuscript.docx"),
     ("docs/08_投稿稿_OA_BMD_fracture.md", "01_Manuscript.md"),
     ("docs/118_OSF预注册_OA_BMD_fracture.md", "Governance/OSF_preregistration_OA_BMD_fracture.md"),
+    ("docs/Supplementary/Table_S9_mvmr_height.md", "Supplementary/Table_S9_mvmr_height.md"),
+    ("docs/Supplementary/Table_S14_ancestry.md", "Supplementary/Table_S14_ancestry.md"),
     ("docs/Supplementary/Table_S16_mvmr_bmi.md", "Supplementary/Table_S16_mvmr_bmi.md"),
     ("docs/Supplementary/Table_S16_mvmr_bmi.csv", "Supplementary/Table_S16_mvmr_bmi.csv"),
+    ("docs/Supplementary/Table_S22_pca_null.md", "Supplementary/Table_S22_pca_null.md"),
+    ("code/output/genetics/mvmr_ten_site_height.csv", "Table_Source_Data/mvmr_ten_site_height.csv"),
     ("code/output/genetics/mvmr_bmi_main.csv", "Table_Source_Data/mvmr_bmi_main.csv"),
+    ("code/output/genetics/instrument_strength_steiger.csv", "Table_Source_Data/instrument_strength_steiger.csv"),
+    ("code/output/genetics/r27_pca_null.json", "Table_Source_Data/r27_pca_null.json"),
     ("code/output/genetics/mvmr_bmi_instruments.csv", "Table_Source_Data/mvmr_bmi_instruments.csv"),
     # 2026-10-20 audit fix: package must carry the N-corrected (manuscript-scale) MR values
     # under the same filenames so all in-package references stay valid.
@@ -51,8 +57,8 @@ REFRESH = [
     ("docs/Supplementary/02_mvmr_height_grid.md", "Supplementary/02_mvmr_height_grid.md"),
 ]
 
-README_SUPP_ROW_OLD = "| `Supplementary/` | Table S10 (MVMR grid), Table S11 (predictions and falsifying tests), STROBE-MR checklist (md/docx/pdf) |"
-README_SUPP_ROW_NEW = "| `Supplementary/` | Tables S8\u2013S16 (colocalisation, height MVMR + grid, SOS predictions/falsifying tests, variant selection, instrument strength, ancestry composition, r_g blocks, BMI-MVMR) and the STROBE-MR checklist (md/docx/pdf) |"
+README_SUPP_ROW_OLD = "| `Supplementary/` | Independent supplementary tables S8–S9, S12–S17, S25–S39; Table S10 (MVMR grid); Table S11 (SOS predictions and falsifying tests); STROBE-MR checklist. |"
+README_SUPP_ROW_NEW = "| `Supplementary/` | Independent supplementary tables S8–S17, S22, S25–S39; Table S10 (MVMR grid); Table S11 (SOS predictions and falsifying tests); STROBE-MR checklist. |"
 README_SFIG_ROW_OLD = "| `Figures/Supplementary/` | Supplementary Figures S1\u2013S12 (9 PNG) |"
 README_SFIG_ROW_NEW = "| `Figures/Supplementary/` | Supplementary Figures S1\u2013S17 (PNG, plus vector PDF/TIF under `Vector/`) |"
 

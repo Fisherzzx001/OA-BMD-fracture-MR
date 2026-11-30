@@ -49,7 +49,7 @@ N2_L308_NEW = ("Instrument strength (per-SNP F=(β_e/se_e)², recomputed from th
                "instruments tabulated below; exposure-side F is outcome-independent): "
                "minimum 31.2, median 41.8, mean 64.8, all >10; the matched "
                "total-body pair gives aggregate F 63.8 and R²_exposure 0.063 "
-               "(Tables 3/S13; Qian 2025, N=31,873). Steiger-type directionality +0.312.")
+               "(Table S13; Qian 2025, N=31,873). Steiger-type directionality +0.312.")
 
 
 def edit_text(path, triples):

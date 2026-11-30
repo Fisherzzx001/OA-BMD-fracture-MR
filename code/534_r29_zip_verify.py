@@ -14,7 +14,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZIP = "Submission_Package_2026-10-17.zip"
-EXPECT_MD5 = "ad65544859c0ec0285114021a00dbc07"
+EXPECT_MD5 = "722001c4c5fc594d41eb62707612f573"
 MD = "docs/08_投稿稿_OA_BMD_fracture.md"
 MIR = "Manuscript_Ready/01_Manuscript.md"
 COVER = ["docs/cover_letter_OAC.md", "Manuscript_Ready/02_Cover_letter.md"]
@@ -55,7 +55,13 @@ names = set(z.namelist())
 
 print("[A] archive identity")
 ck(md5(raw(ZIP)) == EXPECT_MD5, "A1 zip md5 == R29 rebuild", md5(raw(ZIP)))
-ck(len(names) == 109, "A2 109 members", len(names))
+ck(len(names) == 114, "A2 114 members (R32 Table S22 + four named source files)", len(names))
+for req in ("Supplementary/Table_S22_pca_null.md",
+            "Table_Source_Data/mvmr_ten_site_height.csv",
+            "Table_Source_Data/mvmr_bmi_main.csv",
+            "Table_Source_Data/instrument_strength_steiger.csv",
+            "Table_Source_Data/r27_pca_null.json"):
+    ck(req in names, "A3 R32 closure member " + req)
 
 print("\n[B] byte equality against truth carriers")
 ck(z.read("01_Manuscript.md") == raw(MD), "B1 zip manuscript == truth source")
@@ -83,7 +89,22 @@ GOOD = [
     "5/10 family-wise (extension-only)",
     "9/10 at \u03b1=0.005, exploratory",
     "CI bounds",
+    "Table S13",
+    "Table S22",
+    "Design sensitivity",
 ]
+NEW_GOOD_SUPP = {
+    "Table_S9_mvmr_height.md": [
+        "One attenuation convention is tabulated",
+        "\u221215.8% to +25.3%",
+    ],
+    "Table_S16_mvmr_bmi.md": [
+        "Fcond_BMD=22.2", "Fcond_BMI=102.8", "distinct from the marginal F",
+    ],
+    "Table_S22_pca_null.md": [
+        "PC1 exceeds the permutation null", "PC2 does not",
+    ],
+}
 for s in GOOD:
     ck(s in zmd, "C1 zip manuscript carries " + s[:44])
 BAD = [
@@ -93,6 +114,13 @@ BAD = [
     "achieved power 0.14",
     "under-powered (power 0.14",
     "9/10 family-wise",
+    "Statistical power of the two-sample MR design",
+    "0.09 is MDE",
+    "Tables 3/S13",
+    "Two attenuation conventions are shown",
+    "either attenuation column",
+    "Fcond_BMD=22.47",
+    "Fcond_BMI=103.80",
 ]
 for s in BAD:
     ck(s not in zmd and s not in zcov, "C2 zip readers free of " + s[:44])
@@ -109,6 +137,15 @@ for name in ("Table_S9_mvmr_height.md", "Table_S38_selfrep_mr.md",
     else:
         ck("This does not exclude a sub-phenotype or pipeline contribution." in t,
            "C6 zip S39 qualified attribution")
+for name, anchors in NEW_GOOD_SUPP.items():
+    t = z.read("Supplementary/" + name).decode("utf-8")
+    for s in anchors:
+        ck(s in t, "C7 zip " + name + " carries " + s[:42])
+R32_BAD = BAD[6:]
+zip_text = "\n".join(z.read(n).decode("utf-8", "replace")
+                     for n in names if n.endswith(".md") or n.endswith(".txt"))
+for s in R32_BAD:
+    ck(s not in zip_text, "C8 zip text free of R32 retired " + s[:42])
 
 print("\n[D] docx layer")
 d1 = docx_text(z.read("Manuscript.docx"))
@@ -122,6 +159,11 @@ for tag, dt in (("Manuscript.docx", d1), ("Submission_MainText.docx", d2)):
        "D2 " + tag + " free of retired share tokens")
 ck("MDE" in dc and "exclusion bounds" in dc, "D3 cover docx carries MDE/exclusion language")
 ck("achieved power" not in dc, "D4 cover docx free of post-hoc power")
+for tag, dt in (("Manuscript.docx", d1), ("Submission_MainText.docx", d2)):
+    ck("Table S13" in dt and "Tables 3/S13" not in dt,
+       "D5 " + tag + " carries R32 cross-reference fix")
+    ck("Design sensitivity" in dt and "Statistical power of the two-sample MR design" not in dt,
+       "D6 " + tag + " carries R32 figure-name fix")
 
 print("\n[E] delivery docs")
 man = z.read("MANIFEST.txt").decode("utf-8")

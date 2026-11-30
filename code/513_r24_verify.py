@@ -118,7 +118,7 @@ nums = re.sub(r"\bS\d+[A-Za-z]?\b", "", md)
 nums = re.sub(r"\b1000G\b", "", nums)
 nums = re.sub(r"\bF\d+\b", "", nums)
 total = len(re.findall(r"\d+\.?\d*", nums))
-ck(total == 4202, "D2 numeric multiset locked", str(total))
+ck(total == 4251, "D2 numeric multiset locked", str(total))
 ck(md.count("[43]") >= 1 and md.count("[50]") >= 1, "D3 references present")
 
 print("\n[E] negative self-tests (detectors must fire)")

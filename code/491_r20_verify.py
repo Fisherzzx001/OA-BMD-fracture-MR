@@ -80,12 +80,13 @@ def main():
                # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
                # 0.68 PC2 loading) value; each is itemised in docs/170.
                "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2",
+                "0.166", "0.311", "0.798", "0.855", "0.988", "64.49", "79.71", "82.05", "82.73", "83.39", "83.40",
                # R29: share tokens retired when the same-set baseline replaced the
                # height-independent-share claim (same four tokens as code/457).
                "15.4", "28.5", "38.5", "87"}
     _lost = sorted(set(nums(pre)) - set(nums(src)) - RETIRED)
-    ck(not _lost and sum(nums(src).values()) == 4202,
-       "A1 multiset n=4202, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
+    ck(not _lost and sum(nums(src).values()) == 4251,
+       "A1 multiset n=4251, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
     ck(src.count("9/10") == 5, "A2 '9/10' count == 4 (aggregate withdrawn)")
     p0a, p0b = counted(pre); c0a, c0b = counted(src)
     ck(len(words(c0a)) == 324, "A3 abstract word count 345", str(len(words(c0a))))

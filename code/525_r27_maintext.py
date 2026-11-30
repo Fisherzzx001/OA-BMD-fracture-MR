@@ -214,7 +214,7 @@ op("T-p28-height",
 
 op("T-leg-null",
    "red open circles the three null pairs (power 0.14–0.26, excluding only |β|≥0.09)",
-   "red open bars are the three null pairs (0.09 is MDE, not the exclusion bound)")
+   "orange filled bars are the three null pairs (the MDE is a design-sensitivity quantity, not an exclusion bound)")
 
 op("T-leg-power",
    "because reverse-MR power is only 0.14–0.26 and the reverse Steiger is underpowered",
@@ -254,12 +254,12 @@ op("T-p12-bounds",
    "Burgess overlap bias is ≤0.7% of the BMD→knee-OA estimate and ≤4.5% of the positive control, so primary IVW estimates are conservative for the combined bias and the joint-endpoint effect survives overlap correction (Table S14).")
 
 op("T-p11-harm",
-   "Harmonisation reduced the analysed sets to 16–31 instruments per forward pair and 69 for knee-OA-as-exposure; 47 of 116 knee-OA instruments (41%) were lost (Fig. S9). The 69 retained instruments were identical across all three knee-OA outcomes and all exceed F>10 (minimum per-SNP F 29.8; Tables 3/S13), so the 41% loss",
-   "Harmonisation left 16–31 instruments per forward pair and 69 for knee-OA-as-exposure (47 of 116, 41%, lost; Fig. S9). The 69 were identical across the three knee-OA outcomes and all exceed F>10 (minimum per-SNP F 29.8; Tables 3/S13), so the loss")
+   "Harmonisation reduced the analysed sets to 16–31 instruments per forward pair and 69 for knee-OA-as-exposure; 47 of 116 knee-OA instruments (41%) were lost (Fig. S9). The 69 retained instruments were identical across all three knee-OA outcomes and all exceed F>10 (minimum per-SNP F 29.8; Table S13), so the 41% loss",
+   "Harmonisation left 16–31 instruments per forward pair and 69 for knee-OA-as-exposure (47 of 116, 41%, lost; Fig. S9). The 69 were identical across the three knee-OA outcomes and all exceed F>10 (minimum per-SNP F 29.8; Table S13), so the loss")
 
 op("T-p21-strength",
    "Every forward BMD instrument exceeded the conventional F>10 threshold (minimum per-SNP F 29.8–31.1; aggregate F 44–74; R²_exposure 0.034–0.063; Tables 3 and S13), so weak-instrument bias does not explain the forward effects.",
-   "Every forward instrument exceeded F>10 (per-SNP F 29.8–31.1; aggregate F 44–74; R²_exposure 0.034–0.063; Tables 3/S13), so weak-instrument bias does not explain the forward effects.")
+   "Every forward instrument exceeded F>10 (per-SNP F 29.8–31.1; aggregate F 44–74; R²_exposure 0.034–0.063; Table S13), so weak-instrument bias does not explain the forward effects.")
 
 op("T-p31-f2",
    "Because areal BMD fuses mass, size and geometry, F2 tests whether geometry transmits the effect: a BMD-plus-hip-shape MVMR is non-informative for direction under weak conditional instruments (Table S28B), so whether geometry absorbs the effect is undetermined; hip-OA estimates are heterogeneous and the volumetric arm is untested.",

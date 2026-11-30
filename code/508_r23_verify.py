@@ -68,7 +68,7 @@ _code = [(i,l) for i,l in enumerate(lines,1)
 ck(not _code, "B code/ paths only in Data availability (here: none)", str(_code[:3]))
 
 print("\n[C] P1-1 -- S9 p columns in all carriers")
-ck("**p (fixed)**" in md and "**p (random)**" in md, "C1 inline S9 p columns")
+ck("| p (fixed) | p (random) |" in md, "C1 inline S9 p columns")
 for i,x in enumerate(s9):
     ck("| p (fixed) |" in x and "| p (random) |" in x, f"C2 standalone S9[{i}] p columns")
 ck(s9[0] == s9[1], "C3 S9 dual byte-identical")
@@ -120,8 +120,8 @@ probe3 = zt.replace("7/10 nominal", "2/5 nominal", 1)
 ck("2/5 nominal" in probe3 and "2/5 nominal" not in zt, "F3 zip detector fires on stale count")
 probe4 = "audit" + manifest
 ck("audit" in probe4 and "audit" not in manifest, "F4 governance detector fires on injected tag")
-probe5 = s9[0].replace("**p (fixed)**", "p fixed", 1)
-ck("**p (fixed)**" not in probe5, "F5 S9 p-column detector fires when removed")
+probe5 = s9[0].replace("| p (fixed) |", "| p fixed |", 1)
+ck("| p (fixed) |" not in probe5, "F5 S9 p-column detector fires when removed")
 
 print("\n" + "="*70)
 print(f"TOTAL: {PASS} PASS / {FAIL} FAIL")

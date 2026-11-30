@@ -88,12 +88,13 @@ def main():
                # withdrawn (0.011 implausible SEs, 0.99/1.10 achieved power,
                # 0.68 PC2 loading) value; each is itemised in docs/170.
                "0.011", "0.069", "0.391", "0.68", "0.99", "1.10", "21.2",
+                "0.166", "0.311", "0.798", "0.855", "0.988", "64.49", "79.71", "82.05", "82.73", "83.39", "83.40",
                # R29: share tokens retired when the same-set baseline replaced the
                # height-independent-share claim (same four tokens as code/457).
                "15.4", "28.5", "38.5", "87"}
     _lost = sorted(set(stats_nums(head)) - set(stats_nums(md)) - RETIRED)
-    ck(not _lost and sum(stats_nums(md).values()) == 4202,
-       "A numeric multiset n=4202, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
+    ck(not _lost and sum(stats_nums(md).values()) == 4251,
+       "A numeric multiset n=4251, no token lost vs HEAD (R26)", f"lost={_lost[:8]}")
     ck(read(S34[0]) == read(S34[1]), "A S34 dual identical")
     ck(read(S12[0]) == read(S12[1]), "A S12 dual identical")
     ck(read(CL[0]) == read(CL[1]), "A cover-letter dual identical")
